@@ -13,6 +13,11 @@ export function testGoogle(): GoogleAccess & { readonly fake: FakeGoogle } {
   const fake = createFakeGoogle({ path: null, now: () => '2026-11-23T01:00:00.000Z' });
   return {
     connection: fake.connection,
+    client: {
+      source: () => Promise.resolve('built-in'),
+      save: () => Promise.resolve(ok(undefined)),
+      clear: () => Promise.resolve(),
+    },
     api: fake.api,
     fake,
     openInBrowser: () => Promise.resolve(true),

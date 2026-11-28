@@ -18,11 +18,14 @@ function unlessEmpty<T extends z.ZodType>(schema: T) {
  * sign-in is protected by PKCE instead. `GOOGLE_FAKE` is read at run time, and only by an
  * unpackaged build: it swaps Google for the in-memory one in `src/google/fake-google.ts`.
  */
+/** A Google OAuth client id, from the build or saved by him in the app (spec 140j). */
+export const googleClientIdSchema = z.string().regex(/^[\w.-]+\.apps\.googleusercontent\.com$/);
+/** Its client secret. */
+export const googleClientSecretSchema = z.string().regex(/^[\w-]{10,100}$/);
+
 export const envSchema = z.object({
-  MAIN_VITE_GOOGLE_CLIENT_ID: unlessEmpty(
-    z.string().regex(/^[\w.-]+\.apps\.googleusercontent\.com$/),
-  ),
-  MAIN_VITE_GOOGLE_CLIENT_SECRET: unlessEmpty(z.string().regex(/^[\w-]{10,100}$/)),
+  MAIN_VITE_GOOGLE_CLIENT_ID: unlessEmpty(googleClientIdSchema),
+  MAIN_VITE_GOOGLE_CLIENT_SECRET: unlessEmpty(googleClientSecretSchema),
   GOOGLE_FAKE: unlessEmpty(z.literal('1')),
 });
 

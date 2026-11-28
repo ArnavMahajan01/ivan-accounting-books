@@ -649,6 +649,18 @@ export function createHandlers({
       await sheetPanel.clearSession();
       return ok({ outcome });
     },
+    'google.getClient': async () => ok({ source: await google.client.source() }),
+    'google.saveClient': async (input) => {
+      const saved = await google.client.save(input);
+      if (!saved.ok) return ok({ kind: 'refused' as const, reason: saved.error });
+      return ok({ kind: 'saved' as const });
+    },
+    'google.clearClient': async () => {
+      await google.client.clear();
+      await sheetPanel.clearSession();
+      const source = await google.client.source();
+      return ok({ source: source === 'saved' ? ('none' as const) : source });
+    },
     'sheetPanel.getSetting': () => open((store) => ok({ on: sheetPanelOn({ db: store.db }) })),
     'sheetPanel.setSetting': ({ on }) =>
       open((store) => {

@@ -10,17 +10,17 @@ The client now owns the Google Cloud project (`decisions/google-project-owner.md
 
 ## Implementation
 
-1. `src/main/google-client.ts`: `loadGoogleClient`, `saveGoogleClient` and `clearGoogleClient`, through the same `TokenCipher` (`safeStorage`, the Mac's Keychain) as `src/google/token-store.ts`. One file, `google-client.bin`, mode 0600, never plain text. Its contents are checked with the rules in `src/shared/env.ts` (`googleClientSchema`): an id ending `.apps.googleusercontent.com`, and the secret's pattern.
-2. Which id is used, in this order (`chooseGoogleClient` in `src/main/google-setup.ts`): **his saved id**, then **an id built into the app** (`.env` at build time: the author's, for development now, or for everyone in a later release), then none ("not set up"). The connection is rebuilt when the saved id changes, without restarting the app.
-3. Each saved Google sign-in records a **project fingerprint**: the first 12 hex characters of the SHA-256 of the client id (`projectFingerprint` in `src/google/oauth.ts`). A sign-in whose fingerprint differs from the id now in use is forgotten, and he is asked to connect again. The fingerprint is not secret, and is never the id itself.
-4. Bridge functions in `src/shared/bridge-contract.ts`, handled in `src/main/handlers.ts`: `google.client.get` returns only `{ source: 'saved' | 'built-in' | 'none' }`, never the id, the secret or the fingerprint; `google.client.save` (validated input, write only); `google.client.clear` (disconnects first, spec 108).
+1. `src/google/client-store.ts` (built there, beside `token-store.ts`, 2026-11-29): `fileClientStore` with `load`, `save` and `clear`, through the same `TokenCipher` (`safeStorage`, the Mac's Keychain) as `src/google/token-store.ts`. One file, `google-client.bin`, mode 0600, never plain text. Its contents are checked with the rules in `src/shared/env.ts` (`googleClientIdSchema`, `googleClientSecretSchema`): an id ending `.apps.googleusercontent.com`, and the secret's pattern.
+2. Which id is used, in this order (`createClientChoice` in `src/google/client-choice.ts`, wired in `src/main/google-setup.ts`): **his saved id**, then **an id built into the app** (`.env` at build time: the author's, for development now, or for everyone in a later release), then none ("not set up"). The connection is rebuilt when the saved id changes, without restarting the app.
+3. Each saved Google sign-in records a **project fingerprint**: the first 12 hex characters of the SHA-256 of the client id (`projectFingerprint` in `src/google/client-store.ts`). A sign-in whose fingerprint differs from the id now in use is forgotten, and he is asked to connect again. The fingerprint is not secret, and is never the id itself.
+4. Bridge functions in `src/shared/bridge-contract.ts`, handled in `src/main/handlers.ts`: `google.getClient` returns only `{ source: 'saved' | 'built-in' | 'none' }`, never the id, the secret or the fingerprint; `google.saveClient` (validated input, write only); `google.clearClient` (disconnects first, spec 108). Named `area.verbNoun` like the rest of the bridge.
 5. Tests next to each file: a wrong id or secret is refused naming the field; the saved id wins over a built-in one; a saved id survives a restart; changing or clearing it forgets the old sign-in; no id or secret is in `logs/app.log`.
 
 ## Rules And Edge Cases
 
 - The id and secret travel one way only: from the screen to the main process. No bridge function returns them, and no screen shows them, even shortened. The fields where he pastes them are masked, with no Show button, and are cleared as soon as Save succeeds or the sheet closes.
 - No Keychain (`safeStorage` unavailable): Save is refused in plain words. Nothing is written in plain text.
-- The log records only `google.client.saved` or `google.client.cleared`, with the source, never the values.
+- The log records nothing of the values: the bridge logs only a refused or failed call's name and code.
 - Restoring a backup (spec 138) and full export (spec 139) do not include `google-client.bin`: it is a setting about this Mac.
 - Honest limit, said in the guide: the id is sent to Google, in the browser's address bar, every time he connects. That is how Google sign-in works, and it is not secret in Google's model. Keeping it out of sight in the app stops it being copied by accident, not by someone determined.
 

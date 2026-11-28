@@ -5,6 +5,7 @@
 import type { RandomSource } from '@shared/ids';
 import { err, ok, type Result } from '@shared/result';
 import type { GoogleStatus } from '@shared/sheets';
+import { projectFingerprint } from './client-store';
 import type { Loopback } from './loopback';
 import {
   authUrl,
@@ -42,7 +43,7 @@ export interface GoogleConnection {
 }
 
 export interface ConnectionDeps {
-  /** Null when the app was built without a Google client id: "not set up" (spec 106). */
+  /** Null when there is no Google client id, saved or built in: "not set up" (specs 106, 140j). */
   readonly config: GoogleClientConfig | null;
   readonly fetch: Fetch;
   readonly store: TokenStore;
@@ -64,11 +65,17 @@ const EXPIRY_MARGIN_MS = 60_000;
 
 export function createConnection(deps: ConnectionDeps): GoogleConnection {
   let saved: SavedSignIn | null = null;
-  // The saved sign-in is read once, before anything else is answered.
+  const project = deps.config === null ? null : projectFingerprint(deps.config.clientId);
+  // The saved sign-in is read once, before anything else is answered. One made with another
+  // Google project cannot be used with this one, so it is forgotten and he connects again.
   const loaded =
     deps.config === null
       ? Promise.resolve()
       : deps.store.load().then((s) => {
+          if (s !== null && s.project !== null && s.project !== project) {
+            deps.store.clear();
+            return;
+          }
           saved = s;
         });
   let needsSignIn = false;
@@ -115,9 +122,10 @@ export function createConnection(deps: ConnectionDeps): GoogleConnection {
         );
         if (!signedIn.ok) return signedIn;
         const email = await deps.emailOf(signedIn.value.accessToken);
-        const kept = await deps.store.save({ refreshToken: signedIn.value.refreshToken, email });
+        const signIn: SavedSignIn = { refreshToken: signedIn.value.refreshToken, email, project };
+        const kept = await deps.store.save(signIn);
         if (!kept.ok) return kept;
-        saved = { refreshToken: signedIn.value.refreshToken, email };
+        saved = signIn;
         needsSignIn = false;
         access = {
           token: signedIn.value.accessToken,

@@ -5,7 +5,8 @@ import { err, ok } from '@shared/result';
 import { handleBridgeCall, registerBridge, type BridgeHandlers } from './bridge';
 import { createTestDatabase } from '@data/test-database';
 import { createHandlers } from './handlers';
-import { importDeps, staticBooks } from './test-books';
+import { createClientChoice, notSetUp } from '@google/client-choice';
+import { importDeps, staticBooks, testGoogle } from './test-books';
 import { fixedClock, parseCalendarDate, parseTimestamp } from '@shared/dates';
 
 const clock = (() => {
@@ -439,5 +440,78 @@ describe('the contract’s input checks', () => {
       ok: false,
       error: { code: 'invalid-input' },
     });
+  });
+});
+
+describe('his own Google client id (spec 140j)', () => {
+  const ID = 'invented-1234.apps.googleusercontent.com';
+  const SECRET = 'GOCSPX-InventedForBridgeTest';
+
+  const handlers = () => {
+    let held: { clientId: string; clientSecret: string } | null = null;
+    const choice = createClientChoice({
+      store: {
+        load: () => Promise.resolve(held),
+        save: (c) => {
+          held = c;
+          return Promise.resolve(ok(undefined));
+        },
+        clear: () => {
+          held = null;
+        },
+      },
+      builtIn: null,
+      connect: (config) => (config === null ? notSetUp : testGoogle().connection),
+    });
+    return createHandlers({
+      ...importDeps,
+      google: { ...testGoogle(), connection: choice.connection, client: choice },
+      app: { getVersion: () => '1.0.0', isPackaged: true },
+      books: staticBooks(ok(createTestDatabase())),
+      clock,
+    });
+  };
+
+  it('saves, says only where the id comes from, and clears', async () => {
+    const h = handlers();
+    expect(await h['google.getClient']({})).toEqual(ok({ source: 'none' }));
+    expect(await h['google.getStatus']({})).toEqual(ok({ kind: 'not-set-up' }));
+    expect(await h['google.saveClient']({ clientId: 'wrong', clientSecret: SECRET })).toEqual(
+      ok({ kind: 'refused', reason: 'bad-id' }),
+    );
+    expect(await h['google.saveClient']({ clientId: ID, clientSecret: SECRET })).toEqual(
+      ok({ kind: 'saved' }),
+    );
+    const source = await h['google.getClient']({});
+    expect(source).toEqual(ok({ source: 'saved' }));
+    expect(JSON.stringify(source)).not.toContain('googleusercontent');
+    expect(await h['google.getStatus']({})).toEqual(ok({ kind: 'not-connected' }));
+    expect(await h['google.clearClient']({})).toEqual(ok({ source: 'none' }));
+    expect(await h['google.getStatus']({})).toEqual(ok({ kind: 'not-set-up' }));
+  });
+
+  it('refuses extra or oversized input, and never logs what was pasted', async () => {
+    const records: LogRecord[] = [];
+    const log = createLogger('bridge', (r) => {
+      records.push(r);
+    });
+    const send = (input: unknown) =>
+      handleBridgeCall(
+        'google.saveClient',
+        { senderUrl: appUrl, input },
+        handlers(),
+        isAllowed,
+        log,
+      );
+    expect(await send({ clientId: ID, clientSecret: SECRET, extra: 1 })).toEqual({
+      ok: false,
+      error: { code: 'invalid-input' },
+    });
+    expect(await send({ clientId: 'x'.repeat(301), clientSecret: SECRET })).toEqual({
+      ok: false,
+      error: { code: 'invalid-input' },
+    });
+    expect(JSON.stringify(records)).not.toContain(SECRET);
+    expect(JSON.stringify(records)).not.toContain('googleusercontent');
   });
 });

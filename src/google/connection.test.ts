@@ -98,6 +98,29 @@ describe('connecting Google (spec 107)', () => {
     expect(await restarted.accessToken()).toEqual({ ok: true, value: 'at2' });
   });
 
+  it('forgets a sign-in made with another Google project, and keeps one from before 140j', async () => {
+    const path = tokenPath();
+    await createConnection(deps(path)).connect();
+    const other = createConnection(
+      deps(path, {
+        config: { clientId: 'another-project.apps.googleusercontent.com', clientSecret: null },
+      }),
+    );
+    expect(await other.status()).toEqual({ kind: 'not-connected' });
+    expect(await fileTokenStore(path, cipher).load()).toBeNull();
+
+    // A sign-in saved before the project was recorded has none, and is used as it is.
+    await fileTokenStore(path, cipher).save({
+      refreshToken: 'rt-old',
+      email: 'owner@example.com',
+      project: null,
+    });
+    expect(await createConnection(deps(path)).status()).toEqual({
+      kind: 'connected',
+      email: 'owner@example.com',
+    });
+  });
+
   it('is "not set up" without a client id, and never opens the browser', async () => {
     const opened: string[] = [];
     const c = createConnection(

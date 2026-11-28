@@ -1142,6 +1142,9 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
       ),
     ),
     'google.disconnect': vi.fn(() => Promise.resolve(ok({ outcome: 'disconnected' as const }))),
+    'google.getClient': vi.fn(() => Promise.resolve(ok({ source: 'built-in' as const }))),
+    'google.saveClient': vi.fn(() => Promise.resolve(ok({ kind: 'saved' as const }))),
+    'google.clearClient': vi.fn(() => Promise.resolve(ok({ source: 'none' as const }))),
     'sheets.publish': vi.fn(() =>
       Promise.resolve(
         ok({

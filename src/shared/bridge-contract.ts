@@ -411,6 +411,12 @@ export const bridgeContract = {
   'google.getStatus': { input: noInput },
   'google.connect': { input: noInput },
   'google.disconnect': { input: noInput },
+  'google.getClient': { input: noInput },
+  // Checked properly in the main process, so a wrong paste gets a sentence naming the field.
+  'google.saveClient': {
+    input: z.object({ clientId: z.string().max(300), clientSecret: z.string().max(200) }).strict(),
+  },
+  'google.clearClient': { input: noInput },
   'sheets.publish': {
     input: z.object({ request: publishRequestSchema, asNew: z.boolean() }).strict(),
   },
@@ -635,6 +641,12 @@ export interface BridgeResults {
     | { readonly kind: 'failed'; readonly reason: ConnectProblem };
   /** `not-revoked`: forgotten on this Mac, but Google could not be reached to take the access back. */
   'google.disconnect': { readonly outcome: 'disconnected' | 'not-revoked' };
+  /** Only where the client id comes from (spec 140j): never the id or the secret. */
+  'google.getClient': { readonly source: 'saved' | 'built-in' | 'none' };
+  'google.saveClient':
+    | { readonly kind: 'saved' }
+    | { readonly kind: 'refused'; readonly reason: 'bad-id' | 'bad-secret' | 'no-keychain' };
+  'google.clearClient': { readonly source: 'built-in' | 'none' };
   'sheets.publish': PublishOutcome;
   /** False when there is no such workbook. */
   'sheets.open': { readonly opened: boolean };

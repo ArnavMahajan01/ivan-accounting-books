@@ -19,6 +19,11 @@ export interface SavedSignIn {
   readonly refreshToken: string;
   /** "Connected as …". Null when Google did not say. */
   readonly email: string | null;
+  /**
+   * The Google project it was made with (`projectFingerprint`, spec 140j). Null in a sign-in
+   * saved before 140j, which is kept as it is.
+   */
+  readonly project: string | null;
 }
 
 export interface TokenStore {
@@ -31,6 +36,11 @@ export interface TokenStore {
 const savedSchema = z.object({
   refreshToken: z.string().min(1),
   email: z.string().nullable(),
+  project: z
+    .string()
+    .regex(/^[0-9a-f]{12}$/)
+    .nullable()
+    .default(null),
 });
 
 export function fileTokenStore(path: string, cipher: TokenCipher): TokenStore {
