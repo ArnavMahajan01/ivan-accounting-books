@@ -2,7 +2,7 @@
   "id": "change-your-settings",
   "title": "Change your settings",
   "group": "Settings and backups",
-  "summary": "How to change the business details, GST basis and BAS frequency, your bank accounts, and how the app looks.",
+  "summary": "How to change the business details, GST basis and BAS frequency, your bank accounts, and how the app looks, and where to read the privacy policy and terms.",
   "sections": [
     {
       "heading": "What Settings shows",
@@ -63,6 +63,12 @@
         {
           "text": "In the Appearance card, choose Same as Mac, Light or Dark. The app changes at once."
         }
+      ]
+    },
+    {
+      "heading": "Privacy and terms",
+      "paragraphs": [
+        "The Privacy and terms card opens the privacy policy and the terms and conditions. The privacy policy says what the app keeps, where, and what leaves your Mac and when. Both work without the internet. Reading them does not mean you have agreed to them."
       ]
     },
     {

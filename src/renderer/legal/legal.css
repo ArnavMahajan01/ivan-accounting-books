@@ -1,0 +1,147 @@
+/* The privacy policy and terms (specs 140h, 140i), on the Help reader's surface and column. */
+
+.legal__header {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal__product {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.legal__title {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.legal__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size-label);
+}
+
+.legal__facts dt {
+  color: var(--color-text-secondary);
+}
+
+.legal__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.legal__selectable,
+.legal__link-url {
+  user-select: text;
+}
+
+.legal__draft {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 3px solid var(--color-warning);
+  background: var(--color-surface-secondary);
+  font-size: var(--font-size-label);
+}
+
+.legal__contents {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal__contents-part {
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+.legal__contents-list {
+  display: grid;
+  /* One column: each heading stays on one line, as every button does. */
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal__contents-item {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font: inherit;
+  font-size: var(--font-size-label);
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.legal__part-title {
+  margin: var(--space-6) 0 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+}
+
+.legal__section {
+  scroll-margin-top: var(--space-6);
+}
+
+.legal__section:focus {
+  /* A section reached from "On this page" takes focus for screen readers; it is not a control. */
+  outline: none;
+}
+
+.legal__bullets {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.legal__links {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.legal__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-label);
+}
+
+.legal__link-label {
+  font-weight: var(--font-weight-medium);
+}
+
+.legal__link-url {
+  flex: 1 1 240px;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.legal__link-status {
+  flex-basis: 100%;
+  color: var(--color-text-secondary);
+}
+
+.legal__footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}

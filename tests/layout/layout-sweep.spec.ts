@@ -47,6 +47,8 @@ const PAGES = [
   ['shared-sheets', '#/shared-sheets'],
   ['accountant-changes', '#/accountant-changes'],
   ['settings', '#/settings'],
+  ['privacy', '#/settings/privacy'],
+  ['terms', '#/settings/terms'],
   ['help', '#/help'],
   ['help-guide', '#/help/import-a-bank-statement'],
 ] as const;

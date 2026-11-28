@@ -12,6 +12,10 @@ import { BankAccountsCard } from '../settings/BankAccountsCard';
 import { BusinessCard } from '../settings/BusinessCard';
 import { GoogleCard } from '../sheets/GoogleCard';
 import { useGoogleState } from '../sheets/google-state';
+import { LegalReader } from '../legal/LegalReader';
+import { legalIdFromHash } from '../legal/legal-documents';
+import { LegalCard } from '../settings/LegalCard';
+import { useHash } from '../use-route';
 import { DeveloperCard } from './DeveloperCard';
 import { describeData, loadDataStatus, loadInfo } from './data-status';
 import { useBridge, useBridgeQuery } from './use-bridge';
@@ -94,7 +98,13 @@ function AboutCard() {
   );
 }
 
+/** Settings, or the privacy policy or terms when the address names one (`#/settings/privacy`). */
 export function SettingsPage() {
+  const legal = legalIdFromHash(useHash());
+  return legal === null ? <SettingsCards /> : <LegalReader key={legal} id={legal} />;
+}
+
+function SettingsCards() {
   const { status: google } = useGoogleState();
   const [version, setVersion] = useState(0);
   const banks = useBridgeQuery<BankAccountsSettings>(loadBanks, `b${String(version)}`).state;
@@ -145,6 +155,7 @@ export function SettingsPage() {
     { id: 'admin', problem: null, node: <AdminDashboardCard /> },
     { id: 'appearance', problem: null, node: <AppearanceCard /> },
     { id: 'about', problem: null, node: <AboutCard /> },
+    { id: 'legal', problem: null, node: <LegalCard /> },
   ];
   const problems = cards.flatMap((c) => (c.problem === null ? [] : [c.problem]));
   // Problems first; otherwise the cards keep their order.

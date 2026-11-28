@@ -302,3 +302,50 @@ describe('Export all data (spec 139)', () => {
     ).toBeTruthy();
   });
 });
+
+describe('Settings, Privacy and terms (specs 140h, 140i)', () => {
+  afterEach(() => {
+    window.location.hash = '';
+  });
+
+  it('opens the privacy policy and the terms from their card', async () => {
+    installBridge();
+    await show();
+    const card = screen.getByRole('region', { name: 'Privacy and terms' });
+    expect(card.textContent).toContain('a draft for review');
+    await userEvent.click(within(card).getByRole('button', { name: 'Terms and conditions' }));
+    expect(window.location.hash).toBe('#/settings/terms');
+    await settle();
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms and conditions' })).toBeTruthy();
+    cleanup();
+    window.location.hash = '';
+    await show();
+    await userEvent.click(screen.getByRole('button', { name: 'Privacy policy' }));
+    expect(window.location.hash).toBe('#/settings/privacy');
+  });
+
+  it('shows a document, its draft label, its sections, and goes back', async () => {
+    const api = installBridge();
+    window.location.hash = '#/settings/privacy';
+    await show();
+    expect(screen.getByRole('heading', { level: 1, name: 'Privacy policy' })).toBeTruthy();
+    expect(screen.getByRole('note').textContent).toContain('Draft for review');
+    const contents = screen.getByRole('navigation', { name: 'On this page' });
+    await userEvent.click(within(contents).getByRole('button', { name: /^13\. Google/ }));
+    expect(document.activeElement?.id).toBe('legal-google-connect');
+    const [copyLink] = screen.getAllByRole('button', {
+      name: 'Copy link: Google API Services User Data Policy',
+    });
+    if (copyLink === undefined) throw new Error('No Copy link button');
+    await userEvent.click(copyLink);
+    expect(api['app.copyText']).toHaveBeenCalledWith({
+      text: 'https://developers.google.com/terms/api-services-user-data-policy',
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Terms and conditions' }));
+    await settle();
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms and conditions' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Back to Settings' }));
+    await settle();
+    expect(screen.getByRole('region', { name: 'Privacy and terms' })).toBeTruthy();
+  });
+});
