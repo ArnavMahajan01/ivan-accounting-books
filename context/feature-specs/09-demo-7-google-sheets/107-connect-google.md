@@ -17,3 +17,5 @@ Signing in once through his normal browser, with the token kept safe on the Mac 
 ## Check When Done
 
 - Connect with the test account, restart, still connected. The token is not in any log or plain file (searched).
+
+> 2026-11-29: the client now owns the Google project and enters its client id in the app (`decisions/google-project-owner.md`, specs 140j and 140k). A build with an id in `.env` still uses it, for development.

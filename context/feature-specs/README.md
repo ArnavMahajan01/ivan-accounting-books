@@ -130,6 +130,7 @@ Internal. Skills for the tools used from the start. The two UI skills were insta
 | 017 | [Skill: SQLite and Migrations](01-agent-skills/017-skill-sqlite.md) |
 | 018 | [Skill: Australian Bookkeeping Rules](01-agent-skills/018-skill-bookkeeping.md) |
 | 019 | [Skill: React Renderer](01-agent-skills/019-skill-react.md) |
+| 019a | [Skill: Product Tour and Motion Design](01-agent-skills/019a-skill-tour-and-motion.md) |
 
 ## 02-demo-1-the-app-opens: Demo 1: The App Opens (020–029)
 
@@ -332,6 +333,23 @@ Settings with status cards, the rest of Help from the Admin Dashboard pattern, b
 | 139e | ["Match Your Bank's Columns" Screen](11-demo-9-settings-help-backup/139e-map-columns-screen.md) |
 | 139f | [guide-import-from-any-bank](11-demo-9-settings-help-backup/139f-guide-any-bank.md) |
 | 140 | [guide-backups-and-settings](11-demo-9-settings-help-backup/140-guide-settings.md) |
+| 140a | [Home Shows Every Job](11-demo-9-settings-help-backup/140a-home-shows-every-job.md) |
+| 140b | [Set Up Your Business, and a Live Getting Started](11-demo-9-settings-help-backup/140b-set-up-your-business.md) |
+| 140c | [Clickable Rows Look Clickable, and Button Icons Line Up](11-demo-9-settings-help-backup/140c-clickable-rows-and-button-icons.md) |
+| 140d | [Help Fits Every Window](11-demo-9-settings-help-backup/140d-help-layout.md) |
+| 140e | [History Says What Changed From and To](11-demo-9-settings-help-backup/140e-history-says-from-and-to.md) |
+| 140f | [A CSV Import Never Picks the Account for Him](11-demo-9-settings-help-backup/140f-csv-account-choice.md) |
+| 140g | [A Credit Card as a Bank Account](11-demo-9-settings-help-backup/140g-credit-card-accounts.md) |
+| 140h | [Privacy Policy in Settings](11-demo-9-settings-help-backup/140h-privacy-policy.md) |
+| 140i | [Terms and Conditions in Settings](11-demo-9-settings-help-backup/140i-terms-and-conditions.md) |
+| 140j | [The Google Client Id Is Entered in the App](11-demo-9-settings-help-backup/140j-google-id-in-the-app.md) |
+| 140k | [Set Up Your Google Project, Step by Step](11-demo-9-settings-help-backup/140k-google-setup-steps.md) |
+| 140l | [The App Remembers Whether the Walkthrough Was Seen](11-demo-9-settings-help-backup/140l-walkthrough-seen.md) |
+| 140m | [The Walkthrough Box: Spotlight, Arrow, Back, Next, Skip](11-demo-9-settings-help-backup/140m-walkthrough-box.md) |
+| 140n | [The First-Launch Walkthrough, Then Google](11-demo-9-settings-help-backup/140n-walkthrough-stops.md) |
+| 140o | [Play the Walkthrough Again, and Its Guide](11-demo-9-settings-help-backup/140o-play-walkthrough-again.md) |
+| 140p | [A Polish Pass Over Every Page](11-demo-9-settings-help-backup/140p-polish-pass.md) |
+| 140q | [Each Workbook Remembers Which Google Project Published It](11-demo-9-settings-help-backup/140q-workbook-project.md) |
 | 141 | [Demo 9: Settings, Help and Backups](11-demo-9-settings-help-backup/141-demo-9.md) |
 
 ## 12-go-live: Go-Live (142–151)
@@ -362,3 +380,4 @@ Security review, signing, updates, moving his real data from QuickBooks, and han
 | F05 | [Receipt Capture](future-ideas/F05-receipt-capture.md) |
 | F06 | [Online Invoice Payments](future-ideas/F06-online-invoice-payments.md) |
 | F07 | [Payroll Totals Import](future-ideas/F07-payroll-totals-import.md) |
+| F08 | [Switching Google Project Keeps the Sheets Up to Date](future-ideas/F08-switch-google-project.md) |
