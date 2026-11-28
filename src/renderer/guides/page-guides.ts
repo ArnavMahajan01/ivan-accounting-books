@@ -6,7 +6,7 @@ import type { PageId } from '@shared/pages';
 export const PAGE_GUIDES: Record<Exclude<PageId, 'help'>, string> = {
   home: 'reading-your-books',
   'to-review': 'review-and-post-bank-lines',
-  bank: 'import-a-westpac-file',
+  bank: 'import-a-bank-statement',
   transactions: 'fix-a-posted-transaction',
   accounts: 'reading-your-books',
   reports: 'read-your-profit-and-loss',

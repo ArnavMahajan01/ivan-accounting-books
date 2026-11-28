@@ -23,13 +23,7 @@ function files(dir: string): string[] {
 
 /** The text with comments taken out, so a comment may name a bank. */
 function code(text: string): string {
-  return (
-    text
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
-      // The import guide's id, until spec 139f renames the guide.
-      .replace(/import-a-westpac-file/g, '')
-  );
+  return text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 }
 
 describe('no bank named in the screens or the import path (spec 139a)', () => {

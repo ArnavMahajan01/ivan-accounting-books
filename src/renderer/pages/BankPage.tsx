@@ -22,7 +22,7 @@ import { loadBank } from './data-status';
 import { useBridgeQuery } from './use-bridge';
 import './BankPage.css';
 
-export const IMPORT_GUIDE_ID = 'import-a-westpac-file';
+export const IMPORT_GUIDE_ID = 'import-a-bank-statement';
 
 const COLUMNS: readonly TableColumn<BankAccountRow>[] = [
   {

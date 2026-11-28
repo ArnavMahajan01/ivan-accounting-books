@@ -70,7 +70,7 @@ describe('the Bank page', () => {
     await open();
     expect(screen.getByText(/No bank lines yet/)).not.toBeNull();
     const link = screen.getByRole('link', { name: 'How to download one' });
-    expect(link.getAttribute('href')).toBe('#/help/import-a-westpac-file');
+    expect(link.getAttribute('href')).toBe('#/help/import-a-bank-statement');
     cleanup();
     installBridge();
     await open();
