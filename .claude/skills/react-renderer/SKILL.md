@@ -61,7 +61,7 @@ Follow `context/ui-context.md`, starting with "How Screens Are Made":
 4. Look at the result in light and dark, at 1100 by 700 and 1440 wide, by keyboard only, with sample data and with empty data.
 5. Keep `PRODUCT.md` and `DESIGN.md` in step with `ui-context.md`, by hand.
 
-Order of authority for the look: the author, then `ui-context.md`, then Impeccable, then UI UX Pro Max, then the wireframe taste file.
+Order of authority for the look: the author, then `ui-context.md`, then Impeccable, then `motion-design` (motion) and `product-tour-onboarding-ui` (the walkthrough), then UI UX Pro Max, then the wireframe taste file. Both new skills keep the limits in their `SOURCE.md` (2026-11-29, spec 019a).
 
 ## Settings in use
 

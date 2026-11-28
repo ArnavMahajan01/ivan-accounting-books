@@ -12,7 +12,7 @@ The author asked on 2026-11-29 for outside skills to help build the walkthrough 
 
 1. **Product tour:** `product-tour-onboarding-ui-stinger` from `github.com/legioncodeinc/vibe-coding-tools` (`plugins/web-development-tools/skills/product-tour-onboarding-ui-stinger`, 20 Markdown and JSON files, no scripts, read via its listing on 2026-11-29). Download into a new empty folder outside the project, read every file, then copy into `.claude/skills/product-tour-onboarding-ui/`. Its licence is AGPL-3.0-or-later: it is used as guidance only, and no text or code from it is copied into `src/`.
 2. **Motion:** `motion-design` from `github.com/LottieFiles/motion-design-skill` (MIT, `SKILL.md` plus 16 reference files, no scripts). The same: read in full, then copy into `.claude/skills/motion-design/`. Its optional Creator MCP server is not installed (it is a network service).
-3. Record the commit, date, licence and files read in `context/decisions/onboarding-and-motion-skills.md`, and the order of authority: the author, then `ui-context.md`, then Impeccable, then these two, then UI UX Pro Max.
+3. Record the commit, date, licence and files read in each skill's `SOURCE.md` (the convention in `.claude/skills/README.md`; corrected 2026-11-29 from a separate decision note), and the order of authority: the author, then `ui-context.md`, then Impeccable, then these two, then UI UX Pro Max.
 4. Add both to the skills list in `context/feature-specs/README.md` and the `react-renderer` skill's "where the look comes from".
 
 ## Rules And Edge Cases
@@ -23,5 +23,5 @@ The author asked on 2026-11-29 for outside skills to help build the walkthrough 
 ## Check When Done
 
 - Both skills are in `.claude/skills/` and appear in the skills list of a new Claude Code session.
-- The decision note names every file read.
+- Each `SOURCE.md` names its commit and every file kept.
 - The checks in `README.md` ("Every Spec") pass.
