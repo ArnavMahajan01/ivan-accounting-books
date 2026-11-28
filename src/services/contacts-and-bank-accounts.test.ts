@@ -7,7 +7,13 @@ import { listContacts } from '@data/contact-repository';
 import type { EntryLineInput } from '@domain/journal';
 import { parseCalendarDate } from '@shared/dates';
 import { asCents } from '@shared/money';
-import { addBankAccount } from './add-bank-account';
+import {
+  addBankAccount,
+  addBankAccountWithNewLedger,
+  nextBankLedgerCode,
+} from './add-bank-account';
+import { accountForRole } from '@data/account-role-repository';
+import { getAccountById } from '@data/account-repository';
 import { addContact } from './add-contact';
 import { addAccount } from './manage-accounts';
 import { deactivateBankAccount, renameBankAccount } from './manage-bank-accounts';
@@ -83,7 +89,7 @@ describe('addBankAccount', () => {
     expect(listAudit(ctx.db, { table: 'bank_account' })).toHaveLength(1);
   });
 
-  it('refuses digits that are not exactly four, a missing or non-asset account, and one linked twice', () => {
+  it('refuses digits that are not exactly four, a missing or income account, and one linked twice', () => {
     const input = { name: 'A', bank: 'Westpac', lastFour: '4821', ledgerAccountId: cheque().id };
     expect(addBankAccount(ctx, { ...input, lastFour: '48210' })).toEqual({
       ok: false,
@@ -105,7 +111,7 @@ describe('addBankAccount', () => {
     const sales = getAccountByCode(ctx.db, '4000');
     expect(addBankAccount(ctx, { ...input, ledgerAccountId: sales?.id ?? '' })).toEqual({
       ok: false,
-      error: 'not-an-asset',
+      error: 'not-a-bank-account',
     });
     expect(addBankAccount(ctx, input).ok).toBe(true);
     expect(addBankAccount(ctx, input)).toEqual({ ok: false, error: 'already-linked' });
@@ -264,5 +270,46 @@ describe('app meta', () => {
     setAppMeta(ctx.db, START_CHOICE_KEY, 'sample');
     expect(getAppMeta(ctx.db, START_CHOICE_KEY)).toBe('sample');
     expect(getAppMeta(ctx.db, 'schema_version')).not.toBeNull();
+  });
+});
+
+describe('credit cards and a new ledger account (spec 140g)', () => {
+  const base = { name: 'Business Visa ··9012', bank: 'Westpac', lastFour: '9012' };
+
+  it('lets a card sit in a liability, and refuses the GST account', () => {
+    const card = getAccountByCode(ctx.db, '2000');
+    expect(card?.type).toBe('liability');
+    expect(addBankAccount(ctx, { ...base, ledgerAccountId: card?.id ?? '' }).ok).toBe(true);
+    const gst = accountForRole(ctx.db, 'gst') ?? '';
+    expect(addBankAccount(ctx, { ...base, lastFour: '1111', ledgerAccountId: gst })).toEqual({
+      ok: false,
+      error: 'not-a-bank-account',
+    });
+  });
+
+  it('makes a ledger account of its own, named after it, with no GST, in one go', () => {
+    const added = addBankAccountWithNewLedger(ctx, base, 'liability');
+    expect(added.ok).toBe(true);
+    if (!added.ok) return;
+    const ledger = getAccountById(ctx.db, added.value.ledgerAccountId);
+    // 2000 is the default chart's card, so the new one is the next free code.
+    expect(ledger).toMatchObject({ code: '2010', name: 'Business Visa ··9012', type: 'liability' });
+    expect(listAudit(ctx.db, { table: 'account', rowId: ledger?.id ?? '' })).toHaveLength(1);
+  });
+
+  it('makes nothing when the bank account is refused', () => {
+    const before = listBankAccounts(ctx.db).length;
+    expect(addBankAccountWithNewLedger(ctx, { ...base, lastFour: '12' }, 'asset')).toEqual({
+      ok: false,
+      error: 'bad-last-four',
+    });
+    expect(listBankAccounts(ctx.db)).toHaveLength(before);
+  });
+
+  it('counts up in tens from 1000 or 2000, and gives up when all ten are taken', () => {
+    expect(nextBankLedgerCode(new Set(['1000', '1010']), 'asset')).toBe('1020');
+    expect(nextBankLedgerCode(new Set(), 'liability')).toBe('2000');
+    const full = new Set(Array.from({ length: 10 }, (_, i) => String(2000 + i * 10)));
+    expect(nextBankLedgerCode(full, 'liability')).toBeNull();
   });
 });

@@ -43,6 +43,7 @@ import {
   type BackupStatus,
   type BankAccountsSettings,
   type BusinessChangeOutcome,
+  type BusinessSetUpOutcome,
   type BusinessView,
   type HelpPrefs,
   type RestoreOutcome,
@@ -463,6 +464,17 @@ export const bridgeContract = {
       })
       .strict(),
   },
+  /** New books (spec 140b): the business and the default chart of accounts, once. */
+  'business.setUp': {
+    input: z
+      .object({
+        name: z.string().max(200),
+        abn: z.string().max(20),
+        gstBasis: z.enum(GST_BASES),
+        basFrequency: z.enum(BAS_FREQUENCIES),
+      })
+      .strict(),
+  },
   'bankAccounts.settings': { input: noInput },
   'bankAccounts.add': {
     input: z
@@ -470,7 +482,8 @@ export const bridgeContract = {
         name: z.string().max(120),
         bank: z.string().max(80),
         lastFour: z.string().max(4),
-        ledgerAccountId: idText('acc'),
+        // An existing account that holds its balance, or a new one made for it (spec 140g).
+        ledgerAccountId: z.union([idText('acc'), z.enum(['new-bank', 'new-card'])]),
       })
       .strict(),
   },
@@ -681,6 +694,7 @@ export interface BridgeResults {
   /** Null before the books are set up. */
   'business.get': BusinessView | null;
   'business.change': BusinessChangeOutcome;
+  'business.setUp': BusinessSetUpOutcome;
   'contacts.merge': ContactMergeOutcome;
   'contacts.keepBoth': ContactMergeOutcome;
   'changes.check': ChangesCheck;

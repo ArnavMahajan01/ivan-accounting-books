@@ -4,6 +4,8 @@
 import { formatDateAU } from '@shared/dates';
 import { assertNever } from '@shared/kinds';
 import { formatCents } from '@shared/money';
+import type { FolderCheck } from '@shared/invoices';
+import type { GoogleStatus } from '@shared/sheets';
 import type { NextStep } from '@shared/views';
 import type { RouteId } from '../routes';
 
@@ -75,5 +77,44 @@ export function describeStep(step: NextStep): StepText {
       };
     default:
       return assertNever(step);
+  }
+}
+
+/** Google asking him to sign in again (spec 140a). Not connected at all is not a job. */
+export function googleStep(status: GoogleStatus): StepText | null {
+  if (status.kind !== 'needs-sign-in') return null;
+  return {
+    title: 'Sign in to Google again',
+    detail:
+      'Your shared sheets cannot be updated, or your accountant’s changes read, until you do.',
+    action: { label: 'Open Settings', route: 'settings' },
+  };
+}
+
+/** New invoices from the Admin Dashboard waiting in the linked folder, or the folder gone (spec 140a). */
+export function invoiceFolderStep(check: FolderCheck): StepText | null {
+  switch (check.kind) {
+    case 'waiting': {
+      const count = check.preview.added.length + check.preview.replaced.length;
+      return {
+        title:
+          count > 0
+            ? `${plural(count, 'document', 'documents')} to add to your books`
+            : 'New documents to add to your books',
+        detail: `They arrived in ${check.folderName} from the Admin Dashboard.`,
+        action: { label: 'See invoices', route: 'invoices' },
+      };
+    }
+    case 'unreadable':
+      return {
+        title: 'The invoices folder cannot be read',
+        detail: `${check.folderName} was moved, renamed or removed.`,
+        action: { label: 'Open Settings', route: 'settings' },
+      };
+    case 'not-linked':
+    case 'nothing-new':
+      return null;
+    default:
+      return assertNever(check);
   }
 }

@@ -4,14 +4,17 @@
 
 import { sumGstInRange, sumLinesByAccount } from '@data/balance-queries';
 import { listAccounts } from '@data/account-repository';
+import { countWaiting } from '@data/accountant-change-repository';
 import { listBankAccounts } from '@data/bank-account-repository';
+import { lastReconciledDate } from '@data/reconcile-repository';
+import { latestBatchForAccount } from '@data/statement-repository';
 import { getBusiness } from '@data/business-repository';
-import { countJournalEntries } from '@data/journal-queries';
+import { countEntriesOnOrBefore, countJournalEntries } from '@data/journal-queries';
 import { summariseLinesToReview } from '@data/statement-repository';
 import { isUpToDate, nextSteps, type NextStepId } from '@domain/next-steps';
 import { invoicesView } from './invoices-view';
-import { basPeriodOf, financialYearOf } from '@domain/periods';
-import { compareDates } from '@shared/dates';
+import { basDueDate, basPeriodOf, financialYearOf } from '@domain/periods';
+import { addDays, compareDates } from '@shared/dates';
 import { addCents, asCents, negateCents, ZERO_CENTS } from '@shared/money';
 import type { HomeSummary } from '@shared/views';
 import { checkBooks } from './check-books';
@@ -26,7 +29,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const AVAILABLE_NEXT_STEPS: ReadonlySet<NextStepId> = new Set<NextStepId>([
   'review-lines',
+  'reconcile',
+  'accountant-changes',
   'back-up',
+  'bas-due',
   'invoices-overdue',
 ]);
 
@@ -43,7 +49,14 @@ export function getHomeSummary(ctx: TodayContext): HomeSummary {
     ]),
   );
   const banks = listBankAccounts(ctx.db).filter((b) => b.active);
-  const bankBalance = banks.reduce(
+  // Money in the bank only: a credit card's balance is what he owes, not money he has (spec 140g).
+  const assetIds = new Set(
+    listAccounts(ctx.db)
+      .filter((a) => a.type === 'asset')
+      .map((a) => a.id as string),
+  );
+  const bankOnly = banks.filter((b) => assetIds.has(b.ledgerAccountId));
+  const bankBalance = bankOnly.reduce(
     (sum, b) => addCents(sum, totals.get(b.ledgerAccountId) ?? ZERO_CENTS),
     ZERO_CENTS,
   );
@@ -68,26 +81,49 @@ export function getHomeSummary(ctx: TodayContext): HomeSummary {
   const gstTotal = sumGstInRange(ctx.db, period.start, periodEnd);
 
   const toReview = summariseLinesToReview(ctx.db);
+
+  // A bank account whose last statement is newer than its last reconciliation (spec 140a).
+  const unreconciled = banks.flatMap((b) => {
+    const closing = latestBatchForAccount(ctx.db, b.id)?.closingBalance ?? null;
+    if (closing === null) return [];
+    const reconciled = lastReconciledDate(ctx.db, b.id);
+    if (reconciled !== null && compareDates(reconciled, closing.date) >= 0) return [];
+    return [{ accountName: b.name, statementDate: closing.date, statementBalance: closing.amount }];
+  });
+
+  // The last BAS period that has ended and is not locked yet: its BAS is the job (spec 140a).
+  const frequency = business?.basFrequency ?? 'quarterly';
+  const ended = basPeriodOf(addDays(period.start, -1), frequency);
+  const lockDate = business?.lockDate ?? null;
+  const basOpen =
+    business !== null &&
+    (lockDate === null || compareDates(lockDate, ended.end) < 0) &&
+    countEntriesOnOrBefore(ctx.db, ended.end) > 0;
+
+  const waiting = countWaiting(ctx.db);
   const steps = nextSteps({
     today,
-    available: AVAILABLE_NEXT_STEPS,
+    // Accountant changes is a job only while some wait, so books that never share see no extra row.
+    available: new Set(
+      [...AVAILABLE_NEXT_STEPS].filter((id) => id !== 'accountant-changes' || waiting > 0),
+    ),
     linesToReview: toReview.count,
     oldestLineToReview: toReview.oldest,
-    unreconciled: [],
+    unreconciled,
     daysSinceBackup: (() => {
       const last = lastBackupAt(ctx);
       return last === null
         ? null
         : Math.max(0, Math.floor((Date.parse(ctx.clock.now()) - Date.parse(last)) / DAY_MS));
     })(),
-    basPeriod: null,
-    accountantChangesWaiting: 0,
+    basPeriod: basOpen ? { label: ended.label, dueDate: basDueDate(ended), ended: true } : null,
+    accountantChangesWaiting: waiting,
     overdueInvoices: invoicesView(ctx).overdue,
   });
 
   return {
     brandNew: countJournalEntries(ctx.db) === 0,
-    bank: { balance: bankBalance, accountCount: banks.length },
+    bank: { balance: bankBalance, accountCount: bankOnly.length },
     linesToReview: toReview,
     gst: {
       owing: negateCents(asCents(gstTotal)),

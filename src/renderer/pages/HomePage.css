@@ -34,6 +34,13 @@
   text-align: end;
 }
 
+/* A step that is done (spec 140b): the tick, in the same place as the number. */
+.home-start__tick {
+  width: var(--size-icon-button);
+  height: var(--size-icon-button);
+  color: var(--color-success);
+}
+
 .home-start__icon {
   width: var(--size-icon-button);
   height: var(--size-icon-button);

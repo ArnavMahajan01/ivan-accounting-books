@@ -307,7 +307,13 @@ const SELF_CHECK_SOURCE = `(async () => {
       payee.focus();
       setValue(payee, 'Ampol Alexandria');
       await wait(150);
-      press(fieldIn('AMPOL ALEXANDRIA', 'From/To for') || payee, 'Enter');
+      const field = fieldIn('AMPOL ALEXANDRIA', 'From/To for') || payee;
+      press(field, 'Enter');
+      // Return saves the payee by moving focus away (blur). The self-check's window may not have
+      // the Mac's focus, and then blur() does nothing: if nothing was saved, send the event React
+      // listens for, once.
+      await wait(1000);
+      if (!noticeSaying('Saved')) field.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
     }
     const saved = await until(() => noticeSaying('Saved'));
     review.payee = saved ? saved.innerText.replace(/\\s+/g, ' ').trim() : '';

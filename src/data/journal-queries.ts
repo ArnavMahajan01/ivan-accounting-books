@@ -82,6 +82,15 @@ export function countJournalEntries(db: Db): number {
   return (db.prepare('SELECT COUNT(*) AS n FROM journal_entry').get() as { n: number }).n;
 }
 
+/** How many entries are dated on or before a day: is there anything in the books by then? */
+export function countEntriesOnOrBefore(db: Db, date: string): number {
+  return (
+    db.prepare('SELECT COUNT(*) AS n FROM journal_entry WHERE entry_date <= ?').get(date) as {
+      n: number;
+    }
+  ).n;
+}
+
 export function countJournalLines(db: Db): number {
   return (db.prepare('SELECT COUNT(*) AS n FROM journal_line').get() as { n: number }).n;
 }

@@ -72,6 +72,8 @@
   --size-focus-ring: 2px;
   --size-window-min-width: 1100px;
   --size-window-min-height: 700px;
+  /* A comfortable line of body text, about 75 characters (a guide's column, spec 140d). */
+  --size-reading-width: 40rem;
 
   /* Motion: about 0.2 s, ease-out, only in answer to an action. */
   --motion-duration: 200ms;

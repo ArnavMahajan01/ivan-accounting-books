@@ -1,17 +1,22 @@
+/* When a long title (a guide's) and the buttons do not fit on one line, the buttons move to the
+   next line instead of lying over the title (spec 140d). */
 .page-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-4);
   min-height: var(--space-7);
   margin-bottom: var(--space-5);
 }
 
 .page-toolbar__start {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
   min-width: 0;
+  max-width: 100%;
 }
 
 .page-toolbar__title {
@@ -19,12 +24,13 @@
   font-size: var(--font-size-page-title);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .page-toolbar__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  flex: none;
+  margin-inline-start: auto;
 }

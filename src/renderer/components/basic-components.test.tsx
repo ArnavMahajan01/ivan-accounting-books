@@ -32,6 +32,19 @@ describe('Button', () => {
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
+  it('draws an icon after the label, level with it, for Next (spec 140c)', () => {
+    render(
+      <Button size="small" iconAfter={Download}>
+        Next
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Next' });
+    const [label, icon] = [...button.children];
+    expect(label?.tagName).toBe('SPAN');
+    expect(icon?.tagName.toLowerCase()).toBe('svg');
+    expect(icon?.getAttribute('class')).toContain('button__icon');
+  });
+
   it('runs its action on click and by keyboard, and not when disabled', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();

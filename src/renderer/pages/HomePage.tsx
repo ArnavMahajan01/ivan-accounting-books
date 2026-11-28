@@ -1,13 +1,16 @@
 import { Upload } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { BooksProblem } from '@shared/kinds';
 import type { HomeSummary } from '@shared/views';
 import { Button } from '../components/Button';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { useImport } from '../import/ImportProvider';
 import { PageToolbar } from '../layout/PageToolbar';
+import { bridge } from '../bridge';
 import { GettingStarted } from './GettingStarted';
 import { HomeNumbers } from './HomeNumbers';
 import { NextStepsList } from './NextStepsList';
+import { googleStep, invoiceFolderStep, type StepText } from './next-step-text';
 import { loadHomeSummary } from './data-status';
 import { useBridge } from './use-bridge';
 import './HomePage.css';
@@ -30,14 +33,41 @@ function HomeSkeleton() {
   );
 }
 
+/**
+ * Jobs the main process knows of and the books do not: Google asking to sign in again, and new
+ * invoices in the linked folder (spec 140a). A call that fails adds nothing.
+ */
+function useOutsideJobs(): readonly StepText[] {
+  const [jobs, setJobs] = useState<readonly StepText[]>([]);
+  useEffect(() => {
+    let live = true;
+    const api = bridge();
+    void Promise.all([api['google.getStatus']({}), api['invoices.checkFolder']({})])
+      .then(([google, folder]) => {
+        if (!live) return;
+        const found = [
+          google.ok ? googleStep(google.value) : null,
+          folder.ok ? invoiceFolderStep(folder.value) : null,
+        ];
+        setJobs(found.filter((j): j is StepText => j !== null));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  return jobs;
+}
+
 function Overview({ summary }: { readonly summary: HomeSummary }) {
+  const extra = useOutsideJobs();
   return (
     <div className="home-overview">
       <section className="page-surface home-todo" aria-labelledby="home-todo-title">
         <h2 id="home-todo-title" className="home-section__title">
           To do
         </h2>
-        <NextStepsList steps={summary.nextSteps} upToDate={summary.upToDate} />
+        <NextStepsList steps={summary.nextSteps} upToDate={summary.upToDate} extra={extra} />
       </section>
       <section className="page-surface home-numbers" aria-labelledby="home-numbers-title">
         <h2 id="home-numbers-title" className="home-section__title">
@@ -79,7 +109,11 @@ export function HomePage() {
         ))}
       {summary.status === 'loading' && <HomeSkeleton />}
       {summary.status === 'ready' &&
-        (summary.value.brandNew ? <GettingStarted /> : <Overview summary={summary.value} />)}
+        (summary.value.brandNew ? (
+          <GettingStarted linesToReview={summary.value.linesToReview.count} />
+        ) : (
+          <Overview summary={summary.value} />
+        ))}
     </>
   );
 }

@@ -169,13 +169,13 @@ function Footer({
           </Button>
           <Button
             size="small"
+            iconAfter={ChevronRight}
             disabled={last >= page.matching}
             onClick={() => {
               onPage(page.offset + page.limit);
             }}
           >
             Next
-            <ChevronRight aria-hidden="true" className="transactions__next-icon" />
           </Button>
         </nav>
       )}

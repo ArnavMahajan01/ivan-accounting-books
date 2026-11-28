@@ -1,4 +1,4 @@
-// A CSV from any bank in the built app (specs 139d, 139e): the first file asks for its account and
+// A CSV from any bank in the built app (specs 139d, 139e, 140f): the first file asks for its account and
 // columns, with a guess; importing saves the columns; the account's next file goes straight to the
 // preview. Invented files and sample books, in a throwaway data folder.
 
@@ -42,6 +42,12 @@ test('a CSV is mapped once, and the next file from that account is not', async (
     await go(page, '#/bank');
     await page.getByRole('button', { name: 'Import file' }).click();
     const sheet = page.getByRole('dialog', { name: 'export-1.csv' });
+    // With two bank accounts the sheet waits for him to say which (spec 140f).
+    await expect(
+      sheet.getByText('Choose which of your bank accounts this file is for.'),
+    ).toBeVisible();
+    await expect(sheet.getByRole('button', { name: 'Nothing to import' })).toBeDisabled();
+    await sheet.getByRole('combobox', { name: 'This file is for' }).selectOption({ index: 1 });
     await expect(sheet.getByText('Check which column is which.')).toBeVisible();
     await expect(sheet.getByRole('combobox', { name: 'Column 3 is' })).toHaveValue('out');
     await expect(sheet.getByText('2 new lines')).toBeVisible();
@@ -53,6 +59,7 @@ test('a CSV is mapped once, and the next file from that account is not', async (
     await choose(second);
     await page.getByRole('button', { name: 'Import file' }).click();
     const next = page.getByRole('dialog', { name: 'export-2.csv' });
+    await next.getByRole('combobox', { name: 'This file is for' }).selectOption({ index: 1 });
     await expect(next.getByText('Read with the columns saved for this account.')).toBeVisible();
     await expect(next.getByRole('combobox', { name: 'Column 1 is' })).toHaveCount(0);
     await expect(next.getByRole('button', { name: 'Import 1 line' })).toBeEnabled();

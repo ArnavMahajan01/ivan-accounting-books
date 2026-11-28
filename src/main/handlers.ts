@@ -73,11 +73,12 @@ import { contactPage, contactsView } from '@services/contacts-view';
 import { addContactByHand, editContact } from '@services/contacts';
 import { contactPairs, keepBoth, mergeContacts } from '@services/merge-contacts';
 import { businessView, changeBusinessSettings, toBusinessView } from '@services/business-settings';
+import { setupBusiness } from '@services/setup-business';
 import { bankAccountsSettings } from '@services/bank-accounts-settings';
 import { csvStart, hasSavedMap, rememberColumnMap, savedMapFor } from '@services/column-maps';
 import { guessColumnMap, looksLikeCsv, splitCsv } from '@import/index';
 import type { ColumnMap } from '@shared/column-map';
-import { addBankAccount } from '@services/add-bank-account';
+import { addBankAccount, addBankAccountWithNewLedger } from '@services/add-bank-account';
 import { deactivateBankAccount, renameBankAccount } from '@services/manage-bank-accounts';
 import type { Appearance, HelpPrefs } from '@shared/settings';
 import type { BackupManager } from './backup-manager';
@@ -754,10 +755,32 @@ export function createHandlers({
             : { kind: 'refused', reason: changed.error },
         );
       }),
+    'business.setUp': (input) =>
+      open((store) => {
+        // Registered for GST is client question 3's assumption, as the sample books are.
+        const set = setupBusiness(
+          { db: store.db, clock, random },
+          { ...input, gstRegistered: true },
+        );
+        return ok(
+          set.ok
+            ? { kind: 'saved', business: toBusinessView(set.value) }
+            : { kind: 'refused', reason: set.error },
+        );
+      }),
     'bankAccounts.settings': () => open((store) => ok(bankAccountsSettings({ db: store.db }))),
     'bankAccounts.add': (input) =>
       open((store) => {
-        const added = addBankAccount({ db: store.db, clock, random }, input);
+        const ctx = { db: store.db, clock, random };
+        const { ledgerAccountId, ...rest } = input;
+        const added =
+          ledgerAccountId === 'new-bank' || ledgerAccountId === 'new-card'
+            ? addBankAccountWithNewLedger(
+                ctx,
+                rest,
+                ledgerAccountId === 'new-bank' ? 'asset' : 'liability',
+              )
+            : addBankAccount(ctx, { ...rest, ledgerAccountId });
         return ok(
           added.ok
             ? { kind: 'saved', id: added.value.id }

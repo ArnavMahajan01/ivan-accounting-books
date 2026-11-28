@@ -63,6 +63,25 @@ export const PAGE_CHECKS = `(() => {
     if (visible(el) && lines(el) > 1) problems.push('the figure "' + label(el) + '" is split over two lines');
   }
 
+  // The title side of a page's toolbar and its buttons must not lie over each other (spec 140d): a
+  // long guide title once ran under All guides, Star and Tags at 1100 wide.
+  const overlaps = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  for (const bar of document.querySelectorAll('.page-toolbar')) {
+    if (!visible(bar)) continue;
+    const start = bar.querySelector('.page-toolbar__start');
+    const actions = bar.querySelector('.page-toolbar__actions');
+    if (!start || !actions || !visible(actions)) continue;
+    const words = [...start.children].filter(visible);
+    const buttons = [...actions.querySelectorAll('button, a, .button')].filter(visible);
+    for (const w of words) {
+      const wr = w.getBoundingClientRect();
+      if (w.scrollWidth > w.clientWidth + 1 && w.clientWidth > 0) problems.push('the toolbar text "' + label(w) + '" runs out of its box');
+      for (const b of buttons) {
+        if (overlaps(wr, b.getBoundingClientRect())) problems.push('the toolbar text "' + label(w) + '" lies under the button "' + label(b) + '"');
+      }
+    }
+  }
+
   for (const el of document.querySelectorAll('body *')) {
     if (!visible(el)) continue;
     const box = el.getBoundingClientRect();

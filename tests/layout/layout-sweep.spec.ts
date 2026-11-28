@@ -48,7 +48,7 @@ const PAGES = [
   ['accountant-changes', '#/accountant-changes'],
   ['settings', '#/settings'],
   ['help', '#/help'],
-  ['help-guide', '#/help/import-a-westpac-file'],
+  ['help-guide', '#/help/import-a-bank-statement'],
 ] as const;
 
 async function problemsOn(

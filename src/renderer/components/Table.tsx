@@ -273,10 +273,14 @@ export function Table<Row>({
                           : key === activeRowKey
                             ? 'table__row table__row--active'
                             : 'table__row',
+                        // A row that opens something says so with the hand and a hover (spec 140c).
+                        onRowClick !== undefined || onRowAction !== undefined
+                          ? 'table__row--clickable'
+                          : '',
                         rowClassName?.(row) ?? '',
                       ]
-                        .join(' ')
-                        .trim()}
+                        .filter((c) => c !== '')
+                        .join(' ')}
                       onFocus={() => {
                         setFocusIndex(index);
                       }}

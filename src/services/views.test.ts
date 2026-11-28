@@ -11,6 +11,7 @@ import { getTransaction } from './get-transaction';
 import { getTrialBalance } from './get-trial-balance';
 import { listTransactions, type TransactionFilters } from './list-transactions';
 import { postEntry } from './post-journal';
+import { lockPeriod } from './quarter-close';
 import { buildSampleBooks } from './sample/build-sample-books';
 import { SAMPLE_FIGURES } from './sample/sample-figures';
 import { setupBusiness } from './setup-business';
@@ -62,9 +63,28 @@ describe('getHomeSummary on the sample books', () => {
     expect(home.nextSteps).toEqual([
       { id: 'review-lines', state: 'done', count: 0, oldest: null },
       { id: 'back-up', state: 'todo', daysSince: null },
+      // Spec 140a: the Jul–Sep 2026 BAS has ended and is not locked yet.
+      {
+        id: 'bas-due',
+        state: 'todo',
+        periodLabel: 'Jul–Sep 2026',
+        dueDate: '2026-10-28',
+        daysToDue: -26,
+        ready: true,
+      },
     ]);
     expect(home.upToDate).toBe(false);
     expect(home.warnings).toEqual([]);
+  });
+
+  it('drops the BAS job once that quarter is locked (spec 140a)', () => {
+    expect(getHomeSummary(ctx).nextSteps.map((s) => s.id)).toContain('bas-due');
+    expect(lockPeriod(ctx, day('2026-09-30')).ok).toBe(true);
+    expect(getHomeSummary(ctx).nextSteps.map((s) => s.id)).not.toContain('bas-due');
+  });
+
+  it('shows accountant changes only while some are waiting (spec 140a)', () => {
+    expect(getHomeSummary(ctx).nextSteps.map((s) => s.id)).not.toContain('accountant-changes');
   });
 
   it('ticks off backing up after a recent backup, and asks again after a week (spec 137)', () => {

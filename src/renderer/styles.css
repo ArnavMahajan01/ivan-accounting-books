@@ -19,6 +19,18 @@ dd {
   text-wrap: pretty;
 }
 
+/* Everything that does something when clicked shows the hand, so a figure, name or tick box inside a
+   row reads as clickable (spec 140c). A component can still set its own, such as grab or default. */
+button:not(:disabled),
+a[href],
+summary,
+select:not(:disabled),
+label:has(input[type='checkbox']:not(:disabled), input[type='radio']:not(:disabled)),
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled) {
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: var(--size-focus-ring) solid var(--color-focus-ring);
   outline-offset: 2px;

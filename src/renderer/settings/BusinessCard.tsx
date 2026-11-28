@@ -5,7 +5,7 @@
 import { Building2 } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import type { BasFrequency, GstBasis } from '@shared/kinds';
-import type { BusinessChangeOutcome, BusinessView } from '@shared/settings';
+import type { BusinessChangeOutcome, BusinessSetUpOutcome, BusinessView } from '@shared/settings';
 import { bridge } from '../bridge';
 import { useBooksState } from '../books-state';
 import { Button } from '../components/Button';
@@ -23,6 +23,13 @@ const REFUSED: Record<Extract<BusinessChangeOutcome, { kind: 'refused' }>['reaso
   unchanged: 'Nothing was changed.',
 };
 
+const SET_UP_REFUSED: Record<Extract<BusinessSetUpOutcome, { kind: 'refused' }>['reason'], string> =
+  {
+    'already-set-up': 'These books already have a business. Use Change… instead.',
+    'empty-name': REFUSED['empty-name'],
+    'bad-abn': REFUSED['bad-abn'],
+  };
+
 export function businessLines(b: BusinessView): [string, string] {
   return [
     `${b.name} · ABN ${formatAbn(b.abn)}`,
@@ -35,26 +42,38 @@ function BusinessSheet({
   onClose,
   onSaved,
 }: {
-  readonly business: BusinessView;
+  /** Null for new books: the sheet sets the business up instead of changing it (spec 140b). */
+  readonly business: BusinessView | null;
   readonly onClose: () => void;
   readonly onSaved: () => void;
 }) {
-  const [name, setName] = useState(business.name);
-  const [abn, setAbn] = useState(formatAbn(business.abn));
-  const [gstBasis, setGstBasis] = useState<GstBasis>(business.gstBasis);
-  const [basFrequency, setBasFrequency] = useState<BasFrequency>(business.basFrequency);
+  const [name, setName] = useState(business?.name ?? '');
+  const [abn, setAbn] = useState(business === null ? '' : formatAbn(business.abn));
+  const [gstBasis, setGstBasis] = useState<GstBasis>(business?.gstBasis ?? 'cash');
+  const [basFrequency, setBasFrequency] = useState<BasFrequency>(
+    business?.basFrequency ?? 'quarterly',
+  );
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const changesPeriods = gstBasis !== business.gstBasis || basFrequency !== business.basFrequency;
+  const changesPeriods =
+    business !== null && (gstBasis !== business.gstBasis || basFrequency !== business.basFrequency);
 
   const save = async () => {
     setBusy(true);
     setProblem(null);
     try {
-      const result = await bridge()['business.change']({ name, abn, gstBasis, basFrequency });
-      if (!result.ok) setProblem('That could not be saved. Try again.');
-      else if (result.value.kind === 'refused') setProblem(REFUSED[result.value.reason]);
-      else onSaved();
+      const input = { name, abn, gstBasis, basFrequency };
+      if (business === null) {
+        const result = await bridge()['business.setUp'](input);
+        if (!result.ok) setProblem('That could not be saved. Try again.');
+        else if (result.value.kind === 'refused') setProblem(SET_UP_REFUSED[result.value.reason]);
+        else onSaved();
+      } else {
+        const result = await bridge()['business.change'](input);
+        if (!result.ok) setProblem('That could not be saved. Try again.');
+        else if (result.value.kind === 'refused') setProblem(REFUSED[result.value.reason]);
+        else onSaved();
+      }
     } finally {
       setBusy(false);
     }
@@ -87,7 +106,7 @@ function BusinessSheet({
 
   return (
     <Sheet
-      title="Business"
+      title={business === null ? 'Set up your business' : 'Business'}
       onClose={onClose}
       actions={
         <>
@@ -169,7 +188,20 @@ export function BusinessCard() {
       {state.status === 'loading' && <p aria-busy="true">Reading…</p>}
       {state.status === 'failed' && <p role="alert">The business details could not be read.</p>}
       {state.status === 'ready' && business === null && (
-        <p className="settings-card__line">Not set up yet.</p>
+        <>
+          <p className="settings-card__line">Not set up yet.</p>
+          <div className="settings-card__actions">
+            <Button
+              variant="main"
+              onClick={() => {
+                setSaved(false);
+                setEditing(true);
+              }}
+            >
+              Set up your business…
+            </Button>
+          </div>
+        </>
       )}
       {business !== null &&
         businessLines(business).map((line, i) => (
@@ -199,7 +231,7 @@ export function BusinessCard() {
           </Button>
         </div>
       )}
-      {editing && business !== null && (
+      {editing && state.status === 'ready' && (
         <BusinessSheet
           business={business}
           onClose={close}

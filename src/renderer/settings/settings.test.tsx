@@ -25,6 +25,28 @@ async function show() {
   await settle();
 }
 
+describe('Settings, Business: new books (spec 140b)', () => {
+  it('offers to set the business up, and saves it through business.setUp', async () => {
+    const api = installBridge({ 'business.get': vi.fn(() => Promise.resolve(ok(null))) });
+    await show();
+    const card = screen.getByRole('region', { name: 'Business' });
+    expect(card.textContent).toContain('Not set up yet.');
+    await userEvent.click(within(card).getByRole('button', { name: 'Set up your business…' }));
+    const sheet = screen.getByRole('dialog', { name: 'Set up your business' });
+    await userEvent.type(within(sheet).getByRole('textbox', { name: 'Business name' }), 'Test Co');
+    await userEvent.type(within(sheet).getByRole('textbox', { name: 'ABN' }), '51 824 753 556');
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Save' }));
+    await settle();
+    expect(api['business.setUp']).toHaveBeenCalledWith({
+      name: 'Test Co',
+      abn: '51 824 753 556',
+      gstBasis: 'cash',
+      basFrequency: 'quarterly',
+    });
+    expect(api['business.change']).not.toHaveBeenCalled();
+  });
+});
+
 describe('Settings, Business (spec 132)', () => {
   it('shows the business in two lines', async () => {
     installBridge();
@@ -98,6 +120,11 @@ describe('Settings, status cards (spec 133)', () => {
       within(sheet).getByRole('textbox', { name: 'Last four digits of the account number' }),
       '1234',
     );
+    // Spec 140g: a new ledger account is offered first; an existing one can still be chosen.
+    const keptIn = within(sheet).getByRole('combobox', { name: 'Its balance is kept in' });
+    expect((keptIn as HTMLSelectElement).value).toBe('new-bank');
+    expect(within(keptIn).queryByRole('option', { name: '2000 Business credit card' })).toBeNull();
+    await userEvent.selectOptions(keptIn, 'acc_savings');
     await userEvent.click(within(sheet).getByRole('button', { name: 'Add' }));
     await settle();
     expect(api['bankAccounts.add']).toHaveBeenCalledWith({
@@ -107,6 +134,34 @@ describe('Settings, status cards (spec 133)', () => {
       ledgerAccountId: 'acc_savings',
     });
     expect(api['bankAccounts.settings']).toHaveBeenCalledTimes(2);
+  });
+
+  it('adds a credit card, its balance in a liability or a new account (spec 140g)', async () => {
+    const api = installBridge();
+    await show();
+    const card = screen.getByRole('region', { name: 'Bank accounts' });
+    await userEvent.click(within(card).getByRole('button', { name: 'Add bank account…' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'A credit card' }));
+    const sheet = screen.getByRole('dialog', { name: 'Add a credit card' });
+    await userEvent.type(within(sheet).getByRole('textbox', { name: 'Name' }), 'Visa');
+    await userEvent.type(within(sheet).getByRole('combobox', { name: 'Bank' }), 'NAB');
+    await userEvent.type(
+      within(sheet).getByRole('textbox', { name: 'Last four digits of the card number' }),
+      '9012',
+    );
+    const keptIn = within(sheet).getByRole('combobox', { name: 'Its balance is kept in' });
+    expect(within(keptIn).getByRole('option', { name: '2000 Business credit card' })).toBeTruthy();
+    expect(
+      within(keptIn).queryByRole('option', { name: '1010 Business savings account' }),
+    ).toBeNull();
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Add' }));
+    await settle();
+    expect(api['bankAccounts.add']).toHaveBeenCalledWith({
+      name: 'Visa',
+      bank: 'NAB',
+      lastFour: '9012',
+      ledgerAccountId: 'new-card',
+    });
   });
 
   it('asks before it stops using a bank account', async () => {

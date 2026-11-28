@@ -81,8 +81,14 @@
   height: var(--size-icon-badge);
 }
 
-.table__row:hover {
-  background: var(--color-surface-secondary);
+/* Only a row that opens something reacts to the pointer, so the hover never promises a click that
+   does nothing (spec 140c). */
+.table__row--clickable {
+  cursor: pointer;
+}
+
+.table__row--clickable:hover {
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-surface));
 }
 
 .table__row:focus-visible {

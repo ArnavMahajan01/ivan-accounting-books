@@ -49,9 +49,20 @@ describe('changing the account of a posted entry (spec 083)', () => {
     expect(balance('2200')).toBe(0);
     const entry = getJournalEntry(books.ctx.db, entryId);
     expect(entry).toMatchObject({ id: entryId, memo: 'WESTPAC FEE', sourceKind: 'bank-line' });
-    expect(getTransaction(books.ctx, entryId)?.history.map((h) => h.kind)).toEqual([
-      'posted',
-      'changed',
+    const history = getTransaction(books.ctx, entryId)?.history ?? [];
+    expect(history.map((h) => h.kind)).toEqual(['posted', 'changed']);
+    // Spec 140e: the history says from what to what, though the GST line went.
+    const from = books.ctx.db
+      .prepare('SELECT name FROM account WHERE code = ?')
+      .pluck()
+      .get('5000') as string;
+    const to = books.ctx.db
+      .prepare('SELECT name FROM account WHERE code = ?')
+      .pluck()
+      .get('6010') as string;
+    expect(history[1]?.changes).toEqual([
+      `Account changed from ${from} to ${to}`,
+      'GST changed from $1.00 to $0.00',
     ]);
   });
 

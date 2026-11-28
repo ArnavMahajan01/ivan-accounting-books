@@ -189,3 +189,27 @@ describe('column alignment and width', () => {
     expect(cells?.[0]?.className).toBe('');
   });
 });
+
+describe('Table: rows that open something (spec 140c)', () => {
+  it('marks rows as clickable only when a row opens something', () => {
+    const { unmount } = render(
+      <Table label="Bank lines" columns={columns} rows={lines} rowKey={(l) => l.id} />,
+    );
+    for (const row of screen.getAllByRole('row').slice(1)) {
+      expect(row.className).not.toContain('table__row--clickable');
+    }
+    unmount();
+    render(
+      <Table
+        label="Bank lines"
+        columns={columns}
+        rows={lines}
+        rowKey={(l) => l.id}
+        onRowClick={vi.fn()}
+      />,
+    );
+    for (const row of screen.getAllByRole('row').slice(1)) {
+      expect(row.className).toContain('table__row--clickable');
+    }
+  });
+});

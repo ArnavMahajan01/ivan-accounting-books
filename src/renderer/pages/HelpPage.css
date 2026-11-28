@@ -124,6 +124,18 @@
   border-radius: var(--radius-control);
 }
 
+/* On the Help page the guide's card is as wide as every other page's, and the text inside it is one
+   centred column of a comfortable length, so a full-screen window has no empty strip beside a narrow
+   card (spec 140d). The side panel's reader is not a help-surface and keeps its own width. */
+.help-reader.help-surface {
+  max-width: none;
+}
+
+.help-reader.help-surface > * {
+  max-width: var(--size-reading-width);
+  margin-inline: auto;
+}
+
 /* Stars and tags (spec 134). */
 .help-filters {
   position: relative;

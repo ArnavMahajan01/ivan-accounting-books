@@ -38,7 +38,9 @@ const REFUSED: Record<string, string> = {
   'empty-bank': 'Type the name of the bank.',
   'bad-last-four': 'Type the last four digits of the account number.',
   'account-not-found': 'Choose the account in your chart that holds its balance.',
-  'not-an-asset': 'The account that holds its balance must be an asset account.',
+  'not-a-bank-account':
+    'Choose an account for a bank account or card, or let the app make a new one for it.',
+  'no-free-code': 'The app could not choose a code for a new account. Add one in Accounts first.',
   'already-linked': 'Another bank account already uses that account.',
   unchanged: 'Nothing was changed.',
   'already-inactive': 'That account is already not in use.',
@@ -60,8 +62,16 @@ function AddSheet({
   const [name, setName] = useState('');
   const [bank, setBank] = useState('');
   const [lastFour, setLastFour] = useState('');
-  const [ledgerAccountId, setLedger] = useState(view.freeLedgers[0]?.id ?? '');
+  // A bank account's balance sits in an asset, a card's in a liability: what he owes (spec 140g).
+  const [kind, setKind] = useState<'bank' | 'card'>('bank');
+  const [ledgerAccountId, setLedger] = useState<string>('new-bank');
   const [problem, setProblem] = useState<string | null>(null);
+  const type = kind === 'bank' ? 'asset' : 'liability';
+  const offered = view.freeLedgers.filter((l) => l.type === type);
+  const chooseKind = (next: 'bank' | 'card') => {
+    setKind(next);
+    setLedger(next === 'bank' ? 'new-bank' : 'new-card');
+  };
 
   const save = async () => {
     setProblem(null);
@@ -78,7 +88,7 @@ function AddSheet({
 
   return (
     <Sheet
-      title="Add a bank account"
+      title={kind === 'bank' ? 'Add a bank account' : 'Add a credit card'}
       onClose={onClose}
       actions={
         <>
@@ -90,6 +100,27 @@ function AddSheet({
       }
     >
       <div className="settings-sheet">
+        <fieldset className="rule-editor__group">
+          <legend>This is</legend>
+          {(
+            [
+              ['bank', 'A bank account'],
+              ['card', 'A credit card'],
+            ] as const
+          ).map(([v, label]) => (
+            <label key={v} className="settings-choice">
+              <input
+                type="radio"
+                name="bank-kind"
+                checked={kind === v}
+                onChange={() => {
+                  chooseKind(v);
+                }}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <label className="rule-editor__field">
           <span>Name</span>
           <input
@@ -117,7 +148,11 @@ function AddSheet({
           </datalist>
         </label>
         <label className="rule-editor__field">
-          <span>Last four digits of the account number</span>
+          <span>
+            {kind === 'bank'
+              ? 'Last four digits of the account number'
+              : 'Last four digits of the card number'}
+          </span>
           <input
             className="review-field"
             inputMode="numeric"
@@ -137,18 +172,16 @@ function AddSheet({
               setLedger(e.target.value);
             }}
           >
-            {view.freeLedgers.map((l) => (
+            <option value={kind === 'bank' ? 'new-bank' : 'new-card'}>
+              Make a new account for it
+            </option>
+            {offered.map((l) => (
               <option key={l.id} value={l.id}>
                 {l.code} {l.name}
               </option>
             ))}
           </select>
         </label>
-        {view.freeLedgers.length === 0 && (
-          <p className="settings-card__line settings-card__line--secondary">
-            Every asset account already has a bank account. Add an account in Accounts first.
-          </p>
-        )}
         <p className="settings-card__line settings-card__line--secondary">
           Only the last four digits are kept. A statement file is matched to its account by them.
         </p>

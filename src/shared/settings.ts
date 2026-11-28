@@ -20,6 +20,11 @@ export type BusinessChangeOutcome =
       readonly reason: 'not-set-up' | 'empty-name' | 'bad-abn' | 'unchanged';
     };
 
+/** Setting up the business in new books (spec 140b). */
+export type BusinessSetUpOutcome =
+  | { readonly kind: 'saved'; readonly business: BusinessView }
+  | { readonly kind: 'refused'; readonly reason: 'already-set-up' | 'empty-name' | 'bad-abn' };
+
 /** The bank accounts card (spec 133). */
 export interface BankAccountsSettings {
   readonly accounts: readonly {
@@ -36,6 +41,8 @@ export interface BankAccountsSettings {
     readonly id: string;
     readonly code: string;
     readonly name: string;
+    /** An asset holds a bank account, a liability a credit card (spec 140g). */
+    readonly type: 'asset' | 'liability';
   }[];
 }
 

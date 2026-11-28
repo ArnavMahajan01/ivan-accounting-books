@@ -37,6 +37,17 @@ export function PageHelpProvider({ children }: { readonly children: ReactNode })
     <PageHelpContext.Provider value={{ open, openId }}>
       {children}
       {guide !== undefined && (
+        // On a narrow window the panel covers part of the page, so the page is dimmed behind it and
+        // a click on it closes the panel, as Escape does (spec 140d). Hidden from 1500 wide.
+        <div
+          className="page-help__scrim"
+          aria-hidden="true"
+          onClick={() => {
+            close();
+          }}
+        />
+      )}
+      {guide !== undefined && (
         <div className="page-help">
           <SidePanel title={guide.title} onClose={close}>
             <div className="page-help__actions">

@@ -16,6 +16,7 @@ import { PreviewBody } from './ImportSheet';
 import './CsvSheet.css';
 
 type View =
+  | { readonly kind: 'choose' }
   | { readonly kind: 'loading' }
   | { readonly kind: 'preview'; readonly preview: ImportPreview; readonly saved: boolean }
   | { readonly kind: 'problem'; readonly text: string };
@@ -30,8 +31,10 @@ export function CsvSheet({
   readonly onConfirm: (preview: ImportPreview) => void;
 }) {
   const width = Math.max(0, ...csv.rows.map((r) => r.length));
-  const first = csv.accounts.find((a) => a.hasMap) ?? csv.accounts[0];
-  const [accountId, setAccountId] = useState(first?.id ?? '');
+  // A CSV names no account, so he chooses it, unless he has only one: a guess once put a file into
+  // the wrong account (spec 140f).
+  const only = csv.accounts.length === 1 ? csv.accounts[0] : undefined;
+  const [accountId, setAccountId] = useState(only?.id ?? '');
   const [editing, setEditing] = useState(false);
   const [roles, setRoles] = useState<Role[]>(rolesOf(csv.guess?.map ?? null, width));
   const [skipRows, setSkipRows] = useState(csv.guess?.map.skipRows ?? 0);
@@ -40,7 +43,7 @@ export function CsvSheet({
   );
   const [dateOrderSure, setDateOrderSure] = useState(csv.guess?.dateOrderSure ?? false);
   const [changed, setChanged] = useState(false);
-  const [view, setView] = useState<View>({ kind: 'loading' });
+  const [view, setView] = useState<View>({ kind: only === undefined ? 'choose' : 'loading' });
   const latest = useRef(0);
 
   const ask = useCallback(
@@ -160,6 +163,11 @@ export function CsvSheet({
               setAccountId(e.target.value);
             }}
           >
+            {accountId === '' && (
+              <option value="" disabled>
+                Choose the account
+              </option>
+            )}
             {csv.accounts.map((a) => (
               <option key={a.id} value={a.id}>
                 {a.name}
@@ -276,6 +284,11 @@ export function CsvSheet({
           </>
         )}
 
+        {view.kind === 'choose' && (
+          <p className="csv-sheet__note">
+            Choose which of your bank accounts this file is for. A CSV file does not say.
+          </p>
+        )}
         {view.kind === 'loading' && <p aria-busy="true">Reading the file…</p>}
         {view.kind === 'problem' && built.ok && (
           <p className="split__problem" role="alert">

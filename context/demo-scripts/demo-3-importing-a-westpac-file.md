@@ -42,7 +42,7 @@ The figures below are read off the screen. The **In your books** balance moves a
 
 From the spec (067) and the open client questions:
 
-- **Question 16:** could he download one Westpac CSV and one OFX file, and send the header row of the CSV only, with no transactions? Until then only OFX works. (**Import file** offers OFX files only.)
+- **Question 16:** could he download one Westpac CSV and one OFX file, and send the header row of the CSV only, with no transactions? Since 2026-11-28 a CSV from any bank can also be imported, with its columns matched once per account (specs 139a to 139f); a Westpac preset waits for this answer.
 - **Question 31:** when he exports OFX from Westpac Online Banking, does it ask for a date format? Could he send the first 30 lines of one OFX file with every description and amount replaced by `XXXX`?
 - **Question 32:** does each line in his file have a number of its own, and does a statement ever list the same line on two files?
 - Is the wording of the sheet clear to him? Is there anything he would want to see before pressing Import?
@@ -52,13 +52,13 @@ From the spec (067) and the open client questions:
 
 The spec allows this only if the author and the client agree: he imports one of his own Westpac files, on his own Mac, into a trial book that is deleted afterwards.
 
-**It cannot be done yet.** The app has no screen for adding his bank account: that is the Bank accounts card in Settings (spec 133, Demo 9). In empty books the file would be turned away as "not one of your bank accounts", because the books know none. The client's own accounts and business are set up at go-live (folder 12). Until then, tell him this, and take the answers to questions 16, 31 and 32 instead. If the author wants to try a real file earlier, that is a change to the plan, so ask first.
+**Possible since 2026-11-29**, on his Mac only, in a separate trial data folder: Start my own books, Set up your business (spec 140b), add his bank account in Settings, Bank accounts (spec 133), then import. Delete the trial folder afterwards. It is still a change to the plan, so ask the author first.
 
 ## Things that look unfinished, on purpose
 
 - Imported lines wait in **To review**, and stay there. Choosing an account and posting them is Demo 4.
 - **Reconciled** says "Not yet". It is Demo 5.
 - The sample books' bank movements are already in the ledger as posted entries, so the imported lines repeat some of them. In his own books they will not, because his lines come from his bank files.
-- No Westpac CSV file can be imported yet.
+- A Westpac CSV imports through the column screen; a ready-made Westpac preset waits for client question 16.
 
 Write his answers in `demo-feedback.md`, under "Demo 3", with the date. Each change he wants becomes a new spec with a letter suffix.

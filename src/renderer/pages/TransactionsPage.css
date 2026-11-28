@@ -130,11 +130,6 @@
   gap: var(--space-2);
 }
 
-.transactions__next-icon {
-  width: var(--size-icon-inline);
-  height: var(--size-icon-inline);
-}
-
 /* Unless the window is wide, the panel floats over the right of the list instead of squeezing the table. */
 @media (max-width: 1499px) {
   .transactions__body > .side-panel {

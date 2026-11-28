@@ -3,6 +3,7 @@
 
 import { z } from 'zod';
 import { getAccountById } from '@data/account-repository';
+import { accountForRole } from '@data/account-role-repository';
 import { listAudit } from '@data/audit-repository';
 import { getBusiness } from '@data/business-repository';
 import { getContactById } from '@data/contact-repository';
@@ -62,6 +63,7 @@ export function getTransaction(ctx: ReadContext, id: string): TransactionDetail 
   const total = sumCents(lines.map((l) => l.debit));
   const gst = sumCents(entry.lines.map((l) => asCents(Math.abs(l.gst))));
 
+  const gstAccount = accountForRole(ctx.db, 'gst');
   const history: TransactionHistoryItem[] = [];
   for (const record of listAudit(ctx.db, { table: 'journal_entry', rowId: id })) {
     if (record.kind === 'entry.post') {
@@ -74,10 +76,12 @@ export function getTransaction(ctx: ReadContext, id: string): TransactionDetail 
         at: record.changedAt,
         changes:
           before.success && after.success
-            ? describeEntryChange(asEntry(entry, before.data), asEntry(entry, after.data), {
-                account: accountName,
-                payee: payeeName,
-              })
+            ? describeEntryChange(
+                asEntry(entry, before.data),
+                asEntry(entry, after.data),
+                { account: accountName, payee: payeeName },
+                gstAccount,
+              )
             : ['The entry was changed'],
       });
     }

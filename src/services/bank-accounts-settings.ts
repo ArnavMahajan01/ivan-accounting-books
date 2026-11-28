@@ -1,5 +1,5 @@
 // Settings, Bank accounts (spec 133): his bank accounts with their bank and last four digits, and
-// the asset accounts a new one can be linked to. Adding, renaming and stopping use the services of
+// the asset and liability accounts a new one can be linked to. Adding, renaming and stopping use the services of
 // spec 055 (`add-bank-account.ts`, `manage-bank-accounts.ts`), each with its audit row.
 
 import { listAccounts } from '@data/account-repository';
@@ -31,8 +31,12 @@ export function bankAccountsSettings(ctx: ReadContext): BankAccountsSettings {
         ledger: { code: ledger?.code ?? '', name: ledger?.name ?? '' },
       };
     }),
-    freeLedgers: accounts
-      .filter((a) => a.type === 'asset' && a.active && !linked.has(a.id))
-      .map((a) => ({ id: a.id, code: a.code, name: a.name })),
+    // Assets for a bank account, liabilities for a card (spec 140g). Accounts with a job of their
+    // own (GST, transfers, receivables, sales) are in `linked` above, so never offered.
+    freeLedgers: accounts.flatMap((a) =>
+      a.active && !linked.has(a.id) && (a.type === 'asset' || a.type === 'liability')
+        ? [{ id: a.id, code: a.code, name: a.name, type: a.type }]
+        : [],
+    ),
   };
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { asCents } from '@shared/money';
 import type { NextStep } from '@shared/views';
 import { date } from '../test-bridge';
-import { describeStep } from './next-step-text';
+import { describeStep, googleStep, invoiceFolderStep } from './next-step-text';
 
 describe('describeStep', () => {
   it('words a review job with its count and oldest date, and sends him to To review', () => {
@@ -79,5 +79,41 @@ describe('describeStep', () => {
       title: '2 changes from your accountant',
       action: { label: 'Review changes', route: 'accountant-changes' },
     });
+  });
+});
+
+describe('jobs from outside the books (spec 140a)', () => {
+  it('asks him to sign in to Google again only when Google says so', () => {
+    expect(googleStep({ kind: 'needs-sign-in', email: null })).toMatchObject({
+      title: 'Sign in to Google again',
+      action: { route: 'settings' },
+    });
+    expect(googleStep({ kind: 'not-connected' })).toBeNull();
+    expect(googleStep({ kind: 'connected', email: 'owner@example.com' })).toBeNull();
+    expect(googleStep({ kind: 'not-set-up' })).toBeNull();
+  });
+
+  it('names new documents in the linked folder, and a folder that cannot be read', () => {
+    const preview = {
+      fileName: 'invoices.json',
+      added: [{} as never, {} as never],
+      already: 0,
+      replaced: [],
+      refused: [],
+      quotes: 0,
+      total: asCents(0),
+      gst: asCents(0),
+    } as never;
+    expect(
+      invoiceFolderStep({ kind: 'waiting', folderName: 'Invoices', previewId: 'pre_1', preview }),
+    ).toMatchObject({
+      title: '2 documents to add to your books',
+      action: { route: 'invoices' },
+    });
+    expect(invoiceFolderStep({ kind: 'unreadable', folderName: 'Invoices' })?.title).toBe(
+      'The invoices folder cannot be read',
+    );
+    expect(invoiceFolderStep({ kind: 'nothing-new', folderName: 'Invoices' })).toBeNull();
+    expect(invoiceFolderStep({ kind: 'not-linked' })).toBeNull();
   });
 });

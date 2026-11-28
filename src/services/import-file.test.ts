@@ -150,8 +150,25 @@ describe('Home after an import', () => {
     expect(home.linesToReview).toEqual({ count: 11, oldest: '2026-11-02' });
     expect(home.nextSteps).toEqual([
       { id: 'review-lines', state: 'todo', count: 11, oldest: '2026-11-02' },
+      // Spec 140a: the file's closing balance is newer than any reconciliation.
+      {
+        id: 'reconcile',
+        state: 'todo',
+        accountName: 'Business One ··4821',
+        statementDate: '2026-11-13',
+        statementBalance: 1491745,
+      },
       // Spec 137: these books have never been backed up.
       { id: 'back-up', state: 'todo', daysSince: null },
+      // Spec 140a: the Jul–Sep 2026 BAS has ended and is not locked yet.
+      {
+        id: 'bas-due',
+        state: 'todo',
+        periodLabel: 'Jul–Sep 2026',
+        dueDate: '2026-10-28',
+        daysToDue: -26,
+        ready: true,
+      },
     ]);
     expect(home.upToDate).toBe(false);
   });

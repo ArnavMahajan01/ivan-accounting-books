@@ -814,7 +814,10 @@ export const BANK_SETTINGS: BankAccountsSettings = {
       ledger: { code: '1000', name: 'Business cheque account' },
     },
   ],
-  freeLedgers: [{ id: 'acc_savings', code: '1010', name: 'Business savings account' }],
+  freeLedgers: [
+    { id: 'acc_savings', code: '1010', name: 'Business savings account', type: 'asset' },
+    { id: 'acc_card', code: '2000', name: 'Business credit card', type: 'liability' },
+  ],
 };
 
 export const BUSINESS: BusinessView = {
@@ -1197,6 +1200,9 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'contacts.add': vi.fn(() => Promise.resolve(ok({ kind: 'saved' as const, id: 'con_new' }))),
     'business.get': vi.fn(() => Promise.resolve(ok(BUSINESS))),
     'business.change': vi.fn(() =>
+      Promise.resolve(ok({ kind: 'saved' as const, business: BUSINESS })),
+    ),
+    'business.setUp': vi.fn(() =>
       Promise.resolve(ok({ kind: 'saved' as const, business: BUSINESS })),
     ),
     'bankAccounts.settings': vi.fn(() => Promise.resolve(ok(BANK_SETTINGS))),
