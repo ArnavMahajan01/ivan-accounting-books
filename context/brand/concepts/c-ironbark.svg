@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ironbark: a cut log's growth rings, one a year, like his financial years, open where the
+       year closes. Stroked arcs for exploration; outline them before any final file. -->
+  <path d="M218.21 95.17 A96 96 0 1 1 189.71 54.46" fill="none" stroke="#000" stroke-width="16"/>
+  <path d="M188.14 106.11 A64 64 0 1 1 169.14 78.97" fill="none" stroke="#000" stroke-width="16"/>
+  <path d="M158.07 117.06 A32 32 0 1 1 148.57 103.49" fill="none" stroke="#000" stroke-width="16"/>
+  <circle cx="128" cy="128" r="10" fill="#000"/>
+</svg>

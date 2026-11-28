@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Evenkeel v2: a long, low hull seen side on, sitting level, its keel straight down; the
+       waterline is a real gap through the hull. v1 (a deep bowl) read as a washbasin. -->
+  <path fill="#000" fill-rule="evenodd" d="
+    M24 104 H232 L208 156 H48 Z
+    M44 120 H212 V128 H44 Z"/>
+  <path fill="#000" d="M112 156 H144 L136 212 H120 Z"/>
+</svg>

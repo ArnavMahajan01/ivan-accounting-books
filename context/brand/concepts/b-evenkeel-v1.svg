@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Evenkeel: a hull sitting exactly level under a straight line, its keel straight down. -->
+  <rect x="28" y="100" width="200" height="12" rx="6" fill="#000"/>
+  <path d="M40 124 H216 A88 88 0 0 1 40 124 Z" fill="#000"/>
+  <rect x="120" y="200" width="16" height="36" rx="2" fill="#000"/>
+</svg>

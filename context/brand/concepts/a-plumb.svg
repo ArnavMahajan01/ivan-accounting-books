@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Plumb: a plumb bob on its line. The bob is two equal halves either side of a level gap:
+       debits and credits, equal, hanging true. -->
+  <rect x="124" y="20" width="8" height="72" fill="#000"/>
+  <path d="M128 92 L184 150 L72 150 Z" fill="#000"/>
+  <path d="M72 162 L184 162 L128 220 Z" fill="#000"/>
+</svg>
