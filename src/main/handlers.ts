@@ -9,6 +9,7 @@ import { err, ok, type Result } from '@shared/result';
 import type {
   BooksState,
   CommitOutcome,
+  CsvPreviewOutcome,
   ImportRefusal,
   PreviewOutcome,
   UndoOutcome,
@@ -17,7 +18,12 @@ import { checkBooks, NOT_OPEN } from '@services/check-books';
 import { dataStatus } from '@services/data-status';
 import { getBankView, getReviewCount } from '@services/get-bank-view';
 import { getHomeSummary } from '@services/get-home-summary';
-import { commitImport, importPreviewView, previewImport } from '@services/import-file';
+import {
+  commitImport,
+  importPreviewView,
+  previewCsvImport,
+  previewImport,
+} from '@services/import-file';
 import { getTransaction } from '@services/get-transaction';
 import { listAccountsWithBalances } from '@services/list-accounts';
 import { listTransactions } from '@services/list-transactions';
@@ -68,6 +74,9 @@ import { addContactByHand, editContact } from '@services/contacts';
 import { contactPairs, keepBoth, mergeContacts } from '@services/merge-contacts';
 import { businessView, changeBusinessSettings, toBusinessView } from '@services/business-settings';
 import { bankAccountsSettings } from '@services/bank-accounts-settings';
+import { csvStart, hasSavedMap, rememberColumnMap, savedMapFor } from '@services/column-maps';
+import { guessColumnMap, looksLikeCsv, splitCsv } from '@import/index';
+import type { ColumnMap } from '@shared/column-map';
 import { addBankAccount } from '@services/add-bank-account';
 import { deactivateBankAccount, renameBankAccount } from '@services/manage-bank-accounts';
 import type { Appearance, HelpPrefs } from '@shared/settings';
@@ -301,12 +310,32 @@ export function createHandlers({
     return result.ok ? ok(books.state()) : err(failure(result.error));
   };
 
+  // CSV files waiting for their account and columns (spec 139d): the text stays in main.
+  const csvFiles = new Map<string, { fileName: string; text: string }>();
+  // A previewed CSV's account and map, so Import can save the map for that account.
+  const csvPreviews = new Map<string, { bankAccountId: string; map: ColumnMap; text: string }>();
+
   const previewPath = async (path: string): Promise<Result<PreviewOutcome, BridgeError>> => {
     const store = books.store();
     if (!store.ok) return err(INTERNAL);
     const file = await files.read(path);
     if (!file.ok) return ok({ kind: 'refused', reason: file.error, lastFour: null });
     const prepared = previewImport({ db: store.value.db }, file.value);
+    if (
+      !prepared.ok &&
+      prepared.error.reason === 'unknown-format' &&
+      looksLikeCsv(file.value.text)
+    ) {
+      const csvId = newId('csv', random);
+      csvFiles.set(csvId, file.value);
+      for (const old of [...csvFiles.keys()].slice(0, Math.max(0, csvFiles.size - 3))) {
+        csvFiles.delete(old);
+      }
+      return ok({
+        kind: 'csv',
+        csv: csvStart({ db: store.value.db }, { csvId, ...file.value }),
+      });
+    }
     if (!prepared.ok) {
       return ok({
         kind: 'refused',
@@ -345,6 +374,37 @@ export function createHandlers({
       return path === null ? ok({ kind: 'cancelled' }) : previewPath(path);
     },
     'bank.previewFile': ({ path }) => previewPath(path),
+    'bank.csvPreview': ({ csvId, bankAccountId, map }) =>
+      open((store): Result<CsvPreviewOutcome, BridgeError> => {
+        const file = csvFiles.get(csvId);
+        if (file === undefined)
+          return ok({ kind: 'refused', reason: 'unreadable-file', lastFour: null });
+        const ctx = { db: store.db };
+        const rows = splitCsv(file.text);
+        const chosen = map ?? savedMapFor(ctx, bankAccountId, rows);
+        if (chosen === null) {
+          const guess = guessColumnMap(rows);
+          return ok({
+            kind: 'needs-map',
+            map: guess?.map ?? null,
+            dateOrderSure: guess?.dateOrderSure ?? false,
+            changed: hasSavedMap(ctx, bankAccountId),
+          });
+        }
+        const prepared = previewCsvImport(ctx, { ...file, bankAccountId, map: chosen });
+        if (!prepared.ok) {
+          return ok({
+            kind: 'refused',
+            reason: prepared.error.reason,
+            lastFour: prepared.error.lastFour,
+          });
+        }
+        const previewId = previews.put(prepared.value);
+        csvPreviews.set(previewId, { bankAccountId, map: chosen, text: file.text });
+        const preview = importPreviewView(prepared.value, previewId);
+        onImport?.('previewed', preview.counts);
+        return ok({ kind: 'preview', preview, map: chosen });
+      }),
     'bank.commitImport': ({ previewId }) =>
       open((store): Result<CommitOutcome, BridgeError> => {
         const prepared = previews.get(previewId);
@@ -358,6 +418,17 @@ export function createHandlers({
             : ok({ kind: 'refused', reason: 'no-such-preview' });
         }
         previews.remove(previewId);
+        // A CSV's columns, confirmed by importing them, are kept for its account's next file.
+        const csv = csvPreviews.get(previewId);
+        if (csv !== undefined) {
+          rememberColumnMap(
+            { db: store.db, clock, random },
+            csv.bankAccountId,
+            csv.map,
+            splitCsv(csv.text),
+          );
+          csvPreviews.delete(previewId);
+        }
         const { added, skipped, rejected, accountName } = saved.value;
         const byRules = postByRules({ db: store.db, clock, random }, saved.value.batch.id);
         onImport?.('imported', { added, skipped, rejected, postedByRules: byRules.posted.length });

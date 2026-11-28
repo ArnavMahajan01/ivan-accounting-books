@@ -12,7 +12,7 @@ export {
   type RejectedLine,
   type RejectionReason,
 } from './statement';
-export { splitCsv, type CsvRow } from './csv';
+export { looksLikeCsv, splitCsv, type CsvRow } from './csv';
 export { columnMapSchema, type ColumnMap } from './column-map';
 export { readCsvWithMap } from './csv-reader';
 export { guessColumnMap, type ColumnGuess } from './column-guess';

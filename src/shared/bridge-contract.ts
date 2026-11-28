@@ -25,6 +25,7 @@ import {
   type ShareRefusal,
 } from './sheets';
 import { reportRequestSchema } from './report-request-schema';
+import { columnMapSchema } from './column-map';
 import { GUIDE_ID } from './guide';
 import type {
   ContactMergeOutcome,
@@ -74,6 +75,7 @@ import {
   type BankView,
   type BooksState,
   type CommitOutcome,
+  type CsvPreviewOutcome,
   type HomeSummary,
   type AccountEditOutcome,
   type DrillView,
@@ -287,6 +289,16 @@ export const bridgeContract = {
   /** Previews a file dropped on the window. The path comes from the preload's `pathForFile`. */
   'bank.previewFile': { input: z.object({ path: z.string().min(1).max(1024) }).strict() },
   'bank.commitImport': { input: z.object({ previewId: idText('pre') }).strict() },
+  /** A CSV held in main, with the account he chose and, once confirmed, its column map. */
+  'bank.csvPreview': {
+    input: z
+      .object({
+        csvId: idText('csv'),
+        bankAccountId: idText('bnk'),
+        map: columnMapSchema.nullable(),
+      })
+      .strict(),
+  },
   'bank.undoImport': { input: z.object({ batchId: idText('imp') }).strict() },
   'review.getCount': { input: noInput },
   'review.list': { input: reviewFiltersSchema },
@@ -559,6 +571,7 @@ export interface BridgeResults {
   'bank.chooseAndPreview': PreviewOutcome;
   'bank.previewFile': PreviewOutcome;
   'bank.commitImport': CommitOutcome;
+  'bank.csvPreview': CsvPreviewOutcome;
   'bank.undoImport': UndoOutcome;
   /** How many imported lines wait for review: the count on the sidebar. */
   'review.getCount': { readonly count: number };

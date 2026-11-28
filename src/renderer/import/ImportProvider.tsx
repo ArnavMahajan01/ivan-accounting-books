@@ -14,9 +14,11 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import type { CsvStart } from '@shared/column-map';
 import type { CommitOutcome, ImportPreview, ImportRefusal } from '@shared/views';
 import { bridge } from '../bridge';
 import { useBooksState } from '../books-state';
+import { CsvSheet } from './CsvSheet';
 import { ImportSheet, type ImportStep } from './ImportSheet';
 import './ImportProvider.css';
 
@@ -43,6 +45,8 @@ function hasFiles(event: DragEvent): boolean {
 export function ImportProvider({ children }: { readonly children: ReactNode }) {
   const { refreshReviewCount, version } = useBooksState();
   const [step, setStep] = useState<ImportStep>({ kind: 'closed' });
+  // A CSV file waiting for its account and columns (spec 139e).
+  const [csv, setCsv] = useState<CsvStart | null>(null);
   // A second click while a file is being chosen or read does nothing. The button is not disabled
   // for it, because a disabled button loses keyboard focus, and the sheet could not give it back.
   const busy = useRef(false);
@@ -53,6 +57,7 @@ export function ImportProvider({ children }: { readonly children: ReactNode }) {
   // Loading or clearing sample data replaces the books, so anything open is closed.
   useEffect(() => {
     setStep({ kind: 'closed' });
+    setCsv(null);
   }, [version]);
 
   const showOutcome = useCallback(
@@ -63,6 +68,9 @@ export function ImportProvider({ children }: { readonly children: ReactNode }) {
         setStep({ kind: 'closed' });
       } else if (result.value.kind === 'refused') {
         setStep({ kind: 'refused', reason: result.value.reason, lastFour: result.value.lastFour });
+      } else if (result.value.kind === 'csv') {
+        setCsv(result.value.csv);
+        setStep({ kind: 'closed' });
       } else {
         setStep({ kind: 'preview', preview: result.value.preview });
       }
@@ -178,6 +186,19 @@ export function ImportProvider({ children }: { readonly children: ReactNode }) {
           <Upload className="drop-overlay__icon" />
           <p>Drop a statement file here to import it</p>
         </div>
+      )}
+      {csv !== null && (
+        <CsvSheet
+          key={csv.csvId}
+          csv={csv}
+          onClose={() => {
+            setCsv(null);
+          }}
+          onConfirm={(preview) => {
+            setCsv(null);
+            confirm(preview);
+          }}
+        />
       )}
       <ImportSheet
         step={step}

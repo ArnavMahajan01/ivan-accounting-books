@@ -1,0 +1,63 @@
+/* "Match your bank's columns" (spec 139e). */
+.csv-sheet {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.csv-sheet__field {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--font-size-label);
+}
+
+.csv-sheet__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.csv-sheet__number {
+  width: 6em;
+}
+
+.csv-sheet__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.csv-sheet__table-wrap {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.csv-sheet__table {
+  border-collapse: collapse;
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.csv-sheet__table th {
+  position: sticky;
+  top: 0;
+  padding: var(--space-2);
+  background: var(--color-surface-secondary);
+  text-align: start;
+}
+
+.csv-sheet__table td {
+  padding: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.csv-sheet__skipped td {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}

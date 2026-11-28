@@ -320,7 +320,9 @@ export function BankPage() {
         <p className="bank__drop-text">
           Drop a statement file from your bank here, or click <strong>Import file</strong>.
         </p>
-        <p className="bank__drop-note">An OFX, QFX or QBO file from any bank, for one account.</p>
+        <p className="bank__drop-note">
+          An OFX, QFX, QBO or CSV file from any bank, for one account.
+        </p>
       </div>
     </>
   );

@@ -47,7 +47,7 @@ describe('the Bank page', () => {
     expect(screen.getByText(/Drop a statement file from your bank here/)).not.toBeNull();
     // It says which kind of file it takes, so he does not have to guess.
     expect(
-      screen.getByText(/An OFX, QFX or QBO file from any bank, for one account/),
+      screen.getByText(/An OFX, QFX, QBO or CSV file from any bank, for one account/),
     ).not.toBeNull();
   });
 

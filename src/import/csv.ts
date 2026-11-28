@@ -53,3 +53,15 @@ export function splitCsv(text: string): CsvRow[] {
   if (cell !== '' || cells.length > 0) endRow();
   return rows;
 }
+
+/** Whether text reads as a table: several rows, most with the same number of cells, 3 or more. */
+export function looksLikeCsv(text: string): boolean {
+  const rows = splitCsv(text.slice(0, 20_000)).slice(0, 20);
+  if (rows.length < 2) return false;
+  const counts = rows.map((r) => r.cells.length);
+  const common =
+    counts.sort(
+      (a, b) => counts.filter((c) => c === b).length - counts.filter((c) => c === a).length,
+    )[0] ?? 0;
+  return common >= 3 && rows.filter((r) => r.cells.length === common).length >= rows.length * 0.6;
+}

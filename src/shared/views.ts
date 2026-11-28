@@ -2,6 +2,7 @@
 // shapes of the results of the bridge functions, written down once here so both sides agree. They
 // hold only what a screen needs to show, never a database row.
 
+import type { ColumnMap, CsvStart } from './column-map';
 import type { InvoiceSuggestion } from './invoices';
 import type { CalendarDate, Timestamp } from './dates';
 import type { AccountType, BooksProblem, EntrySourceKind, TaxTreatment } from './kinds';
@@ -336,7 +337,22 @@ export type PreviewOutcome =
       readonly lastFour: string | null;
     }
   /** The Mac's file chooser was closed without a file. */
-  | { readonly kind: 'cancelled' };
+  | { readonly kind: 'cancelled' }
+  /** A CSV file: it needs its account and columns first (specs 139d, 139e). */
+  | { readonly kind: 'csv'; readonly csv: CsvStart };
+
+/** Previewing a CSV with an account and a column map (spec 139d). */
+export type CsvPreviewOutcome =
+  | { readonly kind: 'preview'; readonly preview: ImportPreview; readonly map: ColumnMap }
+  /** No map yet for this account, or the file's columns changed: he confirms the columns. */
+  | {
+      readonly kind: 'needs-map';
+      readonly map: ColumnMap | null;
+      readonly dateOrderSure: boolean;
+      /** The account had a map, made for a file with other columns. */
+      readonly changed: boolean;
+    }
+  | { readonly kind: 'refused'; readonly reason: ImportRefusal; readonly lastFour: string | null };
 
 export type UndoOutcome =
   | { readonly kind: 'undone'; readonly removed: number; readonly fileName: string }

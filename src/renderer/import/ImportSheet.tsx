@@ -144,7 +144,7 @@ function Lines({ preview }: { readonly preview: ImportPreview }) {
 
 const TONE_ICONS = { ok: CircleCheck, warning: CircleAlert, info: Info } as const;
 
-function PreviewBody({ preview }: { readonly preview: ImportPreview }) {
+export function PreviewBody({ preview }: { readonly preview: ImportPreview }) {
   const { counts } = preview;
   const rejected = preview.lines.filter((l): l is RejectedLineView => l.status === 'rejected');
   const balance = balanceMessage(preview.balance, counts.rejected);

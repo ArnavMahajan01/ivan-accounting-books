@@ -1017,6 +1017,11 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'bank.previewFile': vi.fn(() =>
       Promise.resolve(ok({ kind: 'preview' as const, preview: CLEAN_PREVIEW })),
     ),
+    'bank.csvPreview': vi.fn(() =>
+      Promise.resolve(
+        ok({ kind: 'needs-map' as const, map: null, dateOrderSure: false, changed: false }),
+      ),
+    ),
     'bank.commitImport': vi.fn(() =>
       Promise.resolve(
         ok({

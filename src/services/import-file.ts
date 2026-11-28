@@ -17,7 +17,13 @@ import { checkClosingBalance, type BalanceCheck } from '@domain/balance-check';
 import type { BankAccount } from '@domain/bank-accounts';
 import { lineKeys, markDuplicates, type CheckedLine } from '@domain/duplicates';
 import type { ImportBatch, StatementLine } from '@domain/statement-lines';
-import { readStatement, type ParsedLine, type ParsedStatement } from '@import/index';
+import {
+  readCsvWithMap,
+  readStatement,
+  type ColumnMap,
+  type ParsedLine,
+  type ParsedStatement,
+} from '@import/index';
 import { compareDates, type CalendarDate } from '@shared/dates';
 import { newId } from '@shared/ids';
 import { addCents, negateCents, sumCents, type Cents } from '@shared/money';
@@ -96,16 +102,49 @@ export function previewImport(
     return err(refuse('ambiguous-account', lastFour));
   }
 
-  const keyed = checkAgainstBooks(ctx, account.id, statement.lines);
+  return ok(prepare(ctx, input, account, statement));
+}
 
-  return ok({
+/** What every preview works out once the file is read and its account known. */
+function prepare(
+  ctx: ReadContext,
+  input: { readonly fileName: string; readonly text: string },
+  account: BankAccount,
+  statement: ParsedStatement,
+): PreparedImport {
+  const keyed = checkAgainstBooks(ctx, account.id, statement.lines);
+  return {
     fileName: baseName(input.fileName),
     fileHash: sha256(input.text),
     account,
     statement,
     checked: keyed,
     balance: balanceOf(ctx, account, statement, keyed),
-  });
+  };
+}
+
+/**
+ * A CSV file (spec 139d): it has no account number, so it is for the bank account he chose, read
+ * with the column map he confirmed. From here on it is the same as any statement file.
+ */
+export function previewCsvImport(
+  ctx: ReadContext,
+  input: {
+    readonly fileName: string;
+    readonly text: string;
+    readonly bankAccountId: string;
+    readonly map: ColumnMap;
+  },
+): Result<PreparedImport, PreviewRefusal> {
+  const account = getBankAccountById(ctx.db, input.bankAccountId);
+  if (account === null) return err(refuse('unknown-account'));
+  if (!account.active) return err(refuse('inactive-account', account.lastFour));
+  const read = readCsvWithMap(input.text, input.map);
+  if (!read.ok) return err(refuse(read.error.code));
+  if (read.value.lines.length === 0 && read.value.rejected.length === 0) {
+    return err(refuse('no-transactions'));
+  }
+  return ok(prepare(ctx, input, account, read.value));
 }
 
 function balanceOf(
