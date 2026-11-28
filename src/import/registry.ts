@@ -10,7 +10,8 @@ interface Reader {
   readonly read: (text: string) => Result<ParsedStatement, ReadError>;
 }
 
-// The Westpac CSV reader joins this list when its header row is known (client question 16).
+// A CSV file is read with a column map instead (`csv.ts`, spec 139c), because each bank's
+// layout differs; it is not detected here.
 const READERS: readonly Reader[] = [{ detect: looksLikeOfx, read: readOfx }];
 
 /** Reads a statement file's text with whichever reader recognises it. */

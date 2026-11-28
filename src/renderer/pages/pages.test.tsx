@@ -49,7 +49,7 @@ describe('Home', () => {
     expect(screen.getByRole('heading', { name: 'Getting started' })).not.toBeNull();
     expect(screen.getAllByRole('listitem')).toHaveLength(4);
     expect(
-      screen.getByText(/Download a statement file \(OFX or CSV\) from Westpac Online Banking/),
+      screen.getByText(/Download a statement file \(OFX or CSV\) from your online banking/),
     ).not.toBeNull();
     expect(document.querySelectorAll('.button--main')).toHaveLength(1);
   });

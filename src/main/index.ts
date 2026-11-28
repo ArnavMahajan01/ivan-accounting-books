@@ -432,7 +432,10 @@ if (refusedFlags.length > 0) {
               title: 'Import a bank statement file',
               properties: ['openFile' as const],
               filters: [
-                { name: 'Westpac statement (OFX)', extensions: ['ofx', 'qbo'] },
+                {
+                  name: 'Bank statement (OFX, QFX, QBO, CSV)',
+                  extensions: ['ofx', 'qfx', 'qbo', 'csv'],
+                },
                 { name: 'All files', extensions: ['*'] },
               ],
             };

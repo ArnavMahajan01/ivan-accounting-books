@@ -185,7 +185,7 @@ function Accounts({
       />
       {!hasStatements && (
         <p className="bank__hint">
-          No bank lines yet. Import a file from Westpac Online Banking.{' '}
+          No bank lines yet. Import a statement file from your bank.{' '}
           <a href={guideHref(IMPORT_GUIDE_ID)} className="bank__link">
             How to download one
           </a>
@@ -260,7 +260,7 @@ export function BankPage() {
           <section className="page-surface">
             <EmptyState
               icon={Landmark}
-              message="No bank accounts yet. Your Westpac accounts appear here, and you import their statement files from here."
+              message="No bank accounts yet. Add them in Settings, Bank accounts, then import their statement files here."
             />
           </section>
         ) : (
@@ -318,11 +318,9 @@ export function BankPage() {
       )}
       <div className="bank__drop">
         <p className="bank__drop-text">
-          Drop a Westpac statement file here, or click <strong>Import file</strong>.
+          Drop a statement file from your bank here, or click <strong>Import file</strong>.
         </p>
-        <p className="bank__drop-note">
-          The file must be an OFX file from Westpac Online Banking, for one account.
-        </p>
+        <p className="bank__drop-note">An OFX, QFX or QBO file from any bank, for one account.</p>
       </div>
     </>
   );

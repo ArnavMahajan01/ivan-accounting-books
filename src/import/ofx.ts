@@ -1,4 +1,5 @@
-// Reads an OFX statement, the form Westpac Online Banking exports for one account (research-notes.md).
+// Reads an OFX statement (also named QFX or QBO), the standard form most Australian banks export
+// for one account, Westpac's among them (research-notes.md, decisions/any-bank.md).
 // Both layouts of OFX are read the same way: the older text layout, whose tags are never closed
 // (`<TRNAMT>-12.50`), and the XML layout, whose tags are. Pure, and it never throws (risk U1): a
 // transaction that cannot be read is listed with the line it is on and the reason, and the rest

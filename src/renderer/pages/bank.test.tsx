@@ -44,9 +44,11 @@ describe('the Bank page', () => {
     await open();
     expect(document.querySelectorAll('.button--main')).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'Import file' })).not.toBeNull();
-    expect(screen.getByText(/Drop a Westpac statement file here/)).not.toBeNull();
+    expect(screen.getByText(/Drop a statement file from your bank here/)).not.toBeNull();
     // It says which kind of file it takes, so he does not have to guess.
-    expect(screen.getByText(/must be an OFX file from Westpac Online Banking/)).not.toBeNull();
+    expect(
+      screen.getByText(/An OFX, QFX or QBO file from any bank, for one account/),
+    ).not.toBeNull();
   });
 
   it('opens the Mac file chooser from Import file, and shows nothing when it is closed', async () => {

@@ -111,7 +111,7 @@ export function ReconcileSheet({
   return (
     <Sheet
       title={`Reconcile ${account.name}`}
-      description="Check that your books agree with a statement from Westpac, line for line."
+      description="Check that your books agree with a statement from your bank, line for line."
       onClose={onClose}
       actions={
         <>

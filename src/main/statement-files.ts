@@ -16,7 +16,7 @@ export interface StatementFile {
   readonly text: string;
 }
 
-// Westpac's files say CHARSET:1252, and some exports are UTF-8. Try UTF-8, which refuses bytes
+// Banks' files often say CHARSET:1252 (Westpac's do), and some exports are UTF-8. Try UTF-8, which refuses bytes
 // that are not valid, then fall back to Windows-1252 so a stray accented letter is not lost.
 function decode(bytes: Uint8Array): string {
   try {

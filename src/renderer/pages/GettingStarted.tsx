@@ -19,12 +19,12 @@ const GETTING_STARTED: readonly Step[] = [
   {
     icon: Landmark,
     title: 'Add your bank accounts',
-    detail: 'Your Westpac accounts, by name and last four digits.',
+    detail: 'Your bank accounts, by name and last four digits.',
   },
   {
     icon: Upload,
     title: 'No bank lines yet',
-    detail: 'Download a statement file (OFX or CSV) from Westpac Online Banking, then import it.',
+    detail: 'Download a statement file (OFX or CSV) from your online banking, then import it.',
   },
   {
     icon: Cloud,

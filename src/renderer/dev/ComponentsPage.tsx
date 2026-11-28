@@ -163,7 +163,7 @@ export function ComponentsPage() {
         <h2>Empty state, error, sample data, sheet and confirmation</h2>
         <EmptyState
           icon={Inbox}
-          message="No bank lines yet. Import a file from Westpac Online Banking."
+          message="No bank lines yet. Import a statement file from your bank."
           action={
             <Button variant="main" icon={Upload}>
               Import file

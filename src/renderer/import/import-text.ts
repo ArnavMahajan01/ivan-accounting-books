@@ -19,13 +19,13 @@ export function plural(count: number, one: string, many: string): string {
 export function refusalText(reason: ImportRefusal, lastFour: string | null): string {
   switch (reason) {
     case 'empty':
-      return 'This file is empty. Download the statement again from Westpac Online Banking.';
+      return 'This file is empty. Download the statement again from your online banking.';
     case 'too-large':
       return 'This file is too large to be a bank statement, so it was not opened.';
     case 'unreadable-file':
       return 'The file could not be opened. Check that it is still where it was, then choose it again.';
     case 'unknown-format':
-      return 'This does not look like a Westpac statement file. Download the statement as an OFX file, as the guide shows, and try again.';
+      return 'This does not look like a bank statement file. Download the statement as an OFX or CSV file, as the guide shows, and try again.';
     case 'no-account':
       return 'The file does not say which account it is for, so it cannot be imported.';
     case 'several-accounts':
