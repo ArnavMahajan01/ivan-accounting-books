@@ -9,6 +9,9 @@ import { createTestContext } from '@services/test-context';
 import { createFakeGoogle, type FakeGoogle } from './fake-google';
 import { DRIVE_FOLDER, publishWorkbook } from './publish';
 
+/** An invented project fingerprint (spec 140q). */
+const PROJECT = '0123456789ab';
+
 let ctx: ReturnType<typeof createTestContext>;
 let google: FakeGoogle;
 
@@ -31,7 +34,9 @@ const transactions = {
 };
 
 function publish(request: Parameters<typeof publishWorkbook>[1], asNew = false) {
-  return publishWorkbook({ ctx, api: google.api, connected: true }, request, { asNew });
+  return publishWorkbook({ ctx, api: google.api, connected: true, project: PROJECT }, request, {
+    asNew,
+  });
 }
 
 function published(outcome: PublishOutcome) {
@@ -69,9 +74,13 @@ describe('publishing a report to a new workbook (spec 110)', () => {
   });
 
   it('publishes nothing, and says so, while Google is not connected', async () => {
-    const out = await publishWorkbook({ ctx, api: google.api, connected: false }, pl, {
-      asNew: false,
-    });
+    const out = await publishWorkbook(
+      { ctx, api: google.api, connected: false, project: PROJECT },
+      pl,
+      {
+        asNew: false,
+      },
+    );
     expect(out).toEqual({ kind: 'refused', reason: 'not-connected' });
     expect(google.files()).toEqual([]);
     expect(listSheetLinks(ctx.db)).toEqual([]);
@@ -121,5 +130,43 @@ describe('publishing again into the same workbook (spec 111)', () => {
     const fresh = published(await publish(pl, true));
     expect(fresh).toMatchObject({ linkId: first.linkId, isNew: true });
     expect(fileOf(fresh.linkId).file.trashed).toBe(false);
+  });
+});
+
+describe('each workbook remembers its Google project (spec 140q)', () => {
+  it('a new workbook keeps the project that made it', async () => {
+    const out = published(await publish(pl));
+    expect(getSheetLink(ctx.db, out.linkId)?.project).toBe(PROJECT);
+  });
+
+  it('one from before 140q has none, gets it on the next publish, and a known one never changes', async () => {
+    const out = published(await publish(pl));
+    ctx.db.prepare("UPDATE sheet_link SET project = '' WHERE id = ?").run(out.linkId);
+    expect(getSheetLink(ctx.db, out.linkId)?.project).toBe('');
+    published(await publish(pl));
+    expect(getSheetLink(ctx.db, out.linkId)?.project).toBe(PROJECT);
+    published(
+      await publishWorkbook(
+        { ctx, api: google.api, connected: true, project: 'fedcba987654' },
+        pl,
+        { asNew: false },
+      ),
+    );
+    expect(getSheetLink(ctx.db, out.linkId)?.project).toBe(PROJECT);
+  });
+
+  it('the books refuse a project that is not a fingerprint', () => {
+    expect(() =>
+      ctx.db.prepare("UPDATE sheet_link SET project = 'not-a-print'").run(),
+    ).not.toThrow(); // no rows yet
+    expect(() => {
+      ctx.db
+        .prepare(
+          `INSERT INTO sheet_link (id, file_id, kind, title, request, period_from, period_to,
+             created_at, updated_at, project)
+           VALUES ('shl_x', 'f', 'transactions', 't', '{}', '', '2026-12-31', 'a', 'a', 'abc.apps')`,
+        )
+        .run();
+    }).toThrow(/CHECK/);
   });
 });

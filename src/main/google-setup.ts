@@ -22,7 +22,7 @@ import { fileTokenStore, type TokenCipher } from '@google/token-store';
 export interface GoogleAccess {
   readonly connection: GoogleConnection;
   /** Which client id is used, and saving or removing his own (spec 140j). */
-  readonly client: Pick<ClientChoice, 'source' | 'save' | 'clear'>;
+  readonly client: Pick<ClientChoice, 'source' | 'project' | 'save' | 'clear'>;
   readonly api: GoogleApi;
   /** The in-memory Google, in development only. */
   readonly fake: FakeGoogle | null;

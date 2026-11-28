@@ -137,3 +137,26 @@ describe('runMigrations', () => {
     });
   });
 });
+
+describe('0020: the Google project of each workbook (spec 140q)', () => {
+  it('gives workbooks published before it no project, and keeps them', () => {
+    const db = new Database(':memory:');
+    runMigrations(
+      db,
+      real().filter((m) => m.version < 20),
+      now,
+    );
+    db.prepare(
+      `INSERT INTO sheet_link (id, file_id, kind, title, request, period_from, period_to,
+         created_at, updated_at)
+       VALUES ('shl_before', 'file-1', 'transactions', 'Transactions', '{}', '2026-10-01',
+         '2026-12-31', '2026-11-01T00:00:00.000Z', '2026-11-01T00:00:00.000Z')`,
+    ).run();
+    expect(runMigrations(db, real(), now).ok).toBe(true);
+    expect(schemaVersion(db)).toBe(latest());
+    expect(
+      db.prepare("SELECT file_id, project FROM sheet_link WHERE id = 'shl_before'").get(),
+    ).toEqual({ file_id: 'file-1', project: '' });
+    db.close();
+  });
+});

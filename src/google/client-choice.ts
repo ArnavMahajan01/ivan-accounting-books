@@ -20,6 +20,8 @@ export interface ClientChoice {
   /** Always the connection for the id in use now. */
   readonly connection: GoogleConnection;
   source(): Promise<ClientSource>;
+  /** The fingerprint of the project in use, or '' when none (spec 140q). Never the id. */
+  project(): Promise<string>;
   save(input: {
     readonly clientId: string;
     readonly clientSecret: string;
@@ -95,6 +97,10 @@ export function createClientChoice(deps: ClientChoiceDeps): ClientChoice {
       await ready;
       if (saved) return 'saved';
       return config === null ? 'none' : 'built-in';
+    },
+    async project() {
+      await ready;
+      return config === null ? '' : projectFingerprint(config.clientId);
     },
     async save(input) {
       const checked = checkClient(input);

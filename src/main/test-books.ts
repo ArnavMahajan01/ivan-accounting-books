@@ -15,6 +15,7 @@ export function testGoogle(): GoogleAccess & { readonly fake: FakeGoogle } {
     connection: fake.connection,
     client: {
       source: () => Promise.resolve('built-in'),
+      project: () => Promise.resolve('0123456789ab'),
       save: () => Promise.resolve(ok(undefined)),
       clear: () => Promise.resolve(),
     },

@@ -694,6 +694,7 @@ export function createHandlers({
             ctx: { db: store.value.db, clock, random },
             api: google.api,
             connected: status.kind === 'connected',
+            project: await google.client.project(),
           },
           request,
           { asNew },

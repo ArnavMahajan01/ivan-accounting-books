@@ -27,6 +27,8 @@ export interface SheetLink {
   readonly status: 'ok' | 'missing';
   /** His own tabs at the last publish. */
   readonly keptTabs: readonly string[];
+  /** The Google project that published it (spec 140q): a fingerprint, or '' from before 140q. */
+  readonly project: string;
 }
 
 /** What the columns he may change held when published (Transactions only). */
@@ -70,10 +72,11 @@ const rowSchema = z.object({
   published_values: z.string(),
   kept_tabs: z.string(),
   status: z.enum(['ok', 'missing']),
+  project: z.union([z.literal(''), z.string().regex(/^[0-9a-f]{12}$/)]),
 });
 
 const COLUMNS =
-  'id, file_id, kind, title, request, period_from, period_to, published_at, published_hash, tab_rows, published_values, kept_tabs, status';
+  'id, file_id, kind, title, request, period_from, period_to, published_at, published_hash, tab_rows, published_values, kept_tabs, status, project';
 
 function toLink(row: unknown): SheetLink {
   const r = rowSchema.parse(row);
@@ -91,6 +94,7 @@ function toLink(row: unknown): SheetLink {
     publishedValues: z.record(z.string(), publishedRowSchema).parse(JSON.parse(r.published_values)),
     status: r.status,
     keptTabs: z.array(z.string()).parse(JSON.parse(r.kept_tabs)),
+    project: r.project,
   };
 }
 
@@ -123,7 +127,7 @@ export function findSheetLink(
 
 export function insertSheetLink(db: Db, link: SheetLink, at: string): void {
   db.prepare(
-    `INSERT INTO sheet_link (${COLUMNS}, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO sheet_link (${COLUMNS}, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     link.id,
     link.fileId,
@@ -138,6 +142,7 @@ export function insertSheetLink(db: Db, link: SheetLink, at: string): void {
     JSON.stringify(link.publishedValues),
     JSON.stringify(link.keptTabs),
     link.status,
+    link.project,
     at,
     at,
   );
@@ -146,7 +151,8 @@ export function insertSheetLink(db: Db, link: SheetLink, at: string): void {
 export function updateSheetLink(db: Db, link: SheetLink, at: string): void {
   db.prepare(
     `UPDATE sheet_link SET file_id = ?, title = ?, request = ?, published_at = ?, published_hash = ?,
-       tab_rows = ?, published_values = ?, kept_tabs = ?, status = ?, updated_at = ? WHERE id = ?`,
+       tab_rows = ?, published_values = ?, kept_tabs = ?, status = ?, project = ?, updated_at = ?
+       WHERE id = ?`,
   ).run(
     link.fileId,
     link.title,
@@ -157,6 +163,7 @@ export function updateSheetLink(db: Db, link: SheetLink, at: string): void {
     JSON.stringify(link.publishedValues),
     JSON.stringify(link.keptTabs),
     link.status,
+    link.project,
     at,
     link.id,
   );

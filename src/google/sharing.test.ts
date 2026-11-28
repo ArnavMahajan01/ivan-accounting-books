@@ -14,6 +14,9 @@ import {
   type SharingDeps,
 } from './sharing';
 
+/** An invented project fingerprint (spec 140q). */
+const PROJECT = '0123456789ab';
+
 let ctx: ReturnType<typeof createTestContext>;
 let google: FakeGoogle;
 let deps: SharingDeps;
@@ -29,12 +32,12 @@ beforeEach(async () => {
   await google.connection.connect();
   deps = { ctx, api: google.api, connected: true };
   const a = await publishWorkbook(
-    deps,
+    { ...deps, project: PROJECT },
     { kind: 'report', request: plainRequest('profit-and-loss') },
     { asNew: false },
   );
   const b = await publishWorkbook(
-    deps,
+    { ...deps, project: PROJECT },
     { kind: 'transactions', period: { choice: 'this-quarter', from: null, to: null } },
     { asNew: false },
   );

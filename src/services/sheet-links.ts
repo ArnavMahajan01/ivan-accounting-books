@@ -32,6 +32,8 @@ export function startLink(
   ctx: ServiceContext,
   content: WorkbookContent,
   fileId: string,
+  /** The Google project making the file (spec 140q). */
+  project: string,
 ): SheetLink {
   const link: SheetLink = {
     id: newId('shl', ctx.random),
@@ -47,6 +49,7 @@ export function startLink(
     publishedValues: {},
     status: 'ok',
     keptTabs: [],
+    project,
   };
   ctx.db.transaction(() => {
     const old = findSheetLink(ctx.db, content.kind, content.from, content.to);
@@ -54,7 +57,15 @@ export function startLink(
     if (old !== null) {
       updateSheetLink(
         ctx.db,
-        { ...old, fileId, publishedAt: null, tabRows: {}, publishedValues: {}, status: 'ok' },
+        {
+          ...old,
+          fileId,
+          publishedAt: null,
+          tabRows: {},
+          publishedValues: {},
+          status: 'ok',
+          project,
+        },
         ctx.clock.now(),
       );
       return;
@@ -71,9 +82,12 @@ export function recordPublish(
   content: WorkbookContent,
   hash: string,
   keptTabs: readonly string[],
+  /** The project in use: fills in a link published before 140q, and never changes a known one. */
+  project: string,
 ): SheetLink {
   const after: SheetLink = {
     ...link,
+    project: link.project === '' ? project : link.project,
     title: content.title,
     request: content.pinned,
     publishedAt: ctx.clock.now(),

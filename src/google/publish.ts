@@ -61,10 +61,12 @@ export interface PublishDeps {
   readonly api: GoogleApi;
   /** False when Google is not connected: nothing is tried. */
   readonly connected: boolean;
+  /** The fingerprint of the Google project in use (spec 140q), kept on each link. */
+  readonly project: string;
 }
 
 export async function publishWorkbook(
-  { ctx, api, connected }: PublishDeps,
+  { ctx, api, connected, project }: PublishDeps,
   request: PublishRequest,
   options: { readonly asNew: boolean },
 ): Promise<PublishOutcome> {
@@ -83,7 +85,14 @@ export async function publishWorkbook(
     const kept = await writeInto(api, linked.fileId, content.value, false, linked.tabRows);
     if (!kept.ok) return refused(refusal(kept.error));
     const changes = countChanges(linked.publishedValues, content.value.rows);
-    const after = recordPublish(ctx, linked, content.value, hashOf(content.value), kept.value);
+    const after = recordPublish(
+      ctx,
+      linked,
+      content.value,
+      hashOf(content.value),
+      kept.value,
+      project,
+    );
     return {
       kind: 'published',
       linkId: after.id,
@@ -99,10 +108,10 @@ export async function publishWorkbook(
   const file = await api.createSpreadsheet(content.value.title, folder.value);
   if (!file.ok) return refused(refusal(file.error));
   // Linked before writing, so a write that fails half way is finished by the next publish.
-  const link = startLink(ctx, content.value, file.value);
+  const link = startLink(ctx, content.value, file.value, project);
   const kept = await writeInto(api, file.value, content.value, true, {});
   if (!kept.ok) return refused(refusal(kept.error));
-  const after = recordPublish(ctx, link, content.value, hashOf(content.value), kept.value);
+  const after = recordPublish(ctx, link, content.value, hashOf(content.value), kept.value, project);
   return {
     kind: 'published',
     linkId: after.id,

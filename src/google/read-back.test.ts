@@ -27,7 +27,7 @@ let minute = 0;
 
 async function publish(choice: PeriodChoice) {
   const out = await publishWorkbook(
-    { ctx, api: google.api, connected: true },
+    { ctx, api: google.api, connected: true, project: '0123456789ab' },
     { kind: 'transactions', period: { choice, from: null, to: null } },
     { asNew: false },
   );
