@@ -1,0 +1,21 @@
+﻿OFXHEADER:100
+DATA:OFXSGML
+VERSION:102
+SECURITY:NONE
+ENCODING:UTF-8
+CHARSET:NONE
+COMPRESSION:NONE
+OLDFILEUID:NONE
+NEWFILEUID:NONE
+
+<ofx>
+<creditcardmsgsrsv1><ccstmttrnrs><trnuid>1<ccstmtrs><curdef>AUD
+<ccacctfrom><acctid>XXXXXXXXXXXX4417</ccacctfrom>
+<banktranlist><dtstart>20261101<dtend>20261123
+<stmttrn><trntype>DEBIT<dtposted>20261106<trnamt>-310.40<memo>SOFTWARE SUBSCRIPTION</stmttrn>
+<stmttrn><trntype>PAYMENT<dtposted>20261115<trnamt>500.00<memo>PAYMENT THANK YOU</stmttrn>
+<stmttrn><trntype>DEBIT<dtposted>20261120<trnamt>-18.95<name><memo>CAFÉ ON HARBOUR</stmttrn>
+</banktranlist>
+<ledgerbal><balamt>-829.35<dtasof>20261123</ledgerbal>
+</ccstmtrs></ccstmttrnrs></creditcardmsgsrsv1>
+</ofx>

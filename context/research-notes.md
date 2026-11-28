@@ -57,6 +57,18 @@ Read on 2026-11-21 from westpac.com.au: the business bank feeds page, the Corpor
 - **How to export, read 2026-11-24** from westpac.com.au, "Export Transaction Lists, Payees, and Accounts Online" (the same steps for business and personal customers). Transactions, on a desktop: go to **Overview** and select **Exports and reports**; in the **Transactions** section select **Export**; choose a **date range**, select the **account(s)**, choose a **file format** and a **date format**, then select **Export**. The page says "QBO and OFX formats are only available when you select one account to export". It gives no limit on how far back a date range may go, and does not say what the date format options are or whether they change the dates inside an OFX file (client question 31). The OFX files the app reads follow the public OFX specification, in its text layout and its XML layout (OFX Work Group, financialdataexchange.org). No real Westpac OFX file has been seen, so every test file is invented.
 - **Not found:** any automatic delivery of statement files, any developer API for business customers, and MT940 or BAI2 formats. The Westpac CSV column layout was not found either (client question 16).
 
+## Other Banks' Statement Files (spec 139b, checked 2026-11-28)
+
+What each bank's own help pages say it exports. Searched on 2026-11-28; official pages are named, and third-party claims are marked as such.
+
+- **CommBank (NetBank):** CSV only. CommBank's "Features you can access another way" page says exporting in OFX and QIF is no longer available, and transactions can still be exported as CSV. (Older guides that list OFX are out of date.)
+- **NAB:** Internet Banking exports transaction history as CSV or QIF; NAB Connect (business) as CSV, PDF or QIF. No official NAB page found that offers OFX.
+- **ANZ:** ANZ New Zealand's support page lists QIF and OFX. No official ANZ Australia page found; third-party guides say CSV is offered.
+- **Suncorp:** CSV, OFX, QIF and ASCII.
+- **Westpac:** CSV, QBO, QIF and OFX (as before).
+
+**What this means:** OFX alone does not cover the big banks. CommBank needs CSV, and NAB CSV or QIF. CSV with a column map (specs 139c to 139e) is the route that covers every bank. A QIF reader would be a further, smaller spec if a bank offers nothing better; it is not scheduled.
+
 ## Open Banking (Consumer Data Right)
 
 Read on 2026-11-21 from cdr.gov.au, oaic.gov.au, basiq.io and fiskil.com search results.
@@ -101,3 +113,8 @@ From general knowledge. Each is checked on ato.gov.au at the spec that uses it, 
 - Google Sheets protected ranges: https://developers.google.com/sheets/api/samples/ranges
 - Apps Script Protection: https://developers.google.com/apps-script/reference/spreadsheet/protection
 - Sheets API scopes: https://developers.google.com/sheets/api/scopes
+- CommBank, "Features you can access another way" (OFX and QIF export removed): https://www.commbank.com.au/digital-banking/new-netbank/feature-changes.html (2026-11-28)
+- NAB, "Access your transaction history": https://nab.com.au/ib-content/help/account-information/transaction-history/export-transaction-history-information (2026-11-28)
+- NAB Connect, account transaction reports: https://www.nab.com.au/business/online-banking/nab-connect/help/reports/balances-transactions/account-transaction-reports (2026-11-28)
+- Suncorp, download statements into other file types: https://www.suncorpbank.com.au/help-support/faqs/business-banking/accounts/download-statements-into-other-file-type.html (2026-11-28)
+- ANZ New Zealand, statements and exports: https://anz.co.nz/gopaperless (2026-11-28)
