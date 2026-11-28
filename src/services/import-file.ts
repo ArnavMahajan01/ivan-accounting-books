@@ -84,13 +84,16 @@ export function previewImport(
     return err(refuse('no-transactions'));
   }
 
-  const matches = listBankAccounts(ctx.db).filter((b) => b.lastFour === statement.accountLastFour);
+  // A file with no account number (a CSV) is for the account he chooses (spec 139d).
+  if (statement.accountLastFour === null) return err(refuse('no-account'));
+  const lastFour = statement.accountLastFour;
+  const matches = listBankAccounts(ctx.db).filter((b) => b.lastFour === lastFour);
   const active = matches.filter((b) => b.active);
-  if (matches.length === 0) return err(refuse('unknown-account', statement.accountLastFour));
-  if (active.length === 0) return err(refuse('inactive-account', statement.accountLastFour));
+  if (matches.length === 0) return err(refuse('unknown-account', lastFour));
+  if (active.length === 0) return err(refuse('inactive-account', lastFour));
   const [account, ...others] = active;
   if (account === undefined || others.length > 0) {
-    return err(refuse('ambiguous-account', statement.accountLastFour));
+    return err(refuse('ambiguous-account', lastFour));
   }
 
   const keyed = checkAgainstBooks(ctx, account.id, statement.lines);

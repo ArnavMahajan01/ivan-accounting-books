@@ -108,7 +108,7 @@ export const STATEMENT_LINE_STATUSES = ['to-review', 'posted', 'excluded'] as co
 export type StatementLineStatus = (typeof STATEMENT_LINE_STATUSES)[number];
 
 /** The statement file formats the app can read. A reader adds its own here. */
-export const IMPORT_FORMATS = ['ofx'] as const;
+export const IMPORT_FORMATS = ['ofx', 'csv'] as const;
 export type ImportFormat = (typeof IMPORT_FORMATS)[number];
 
 /** The prefix of each kind of id (context/code-standards.md, "Ids"). Later specs add theirs here. */

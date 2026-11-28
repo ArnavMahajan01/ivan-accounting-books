@@ -69,6 +69,8 @@ export function rejectionProblem(reason: RejectionCode, value: string | null): s
       return `has the amount "${shown}", which is too large`;
     case 'zero-amount':
       return 'has an amount of nothing';
+    case 'two-amounts':
+      return 'has an amount in both the money out and money in columns';
   }
 }
 

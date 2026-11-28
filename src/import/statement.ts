@@ -34,6 +34,8 @@ export const REJECTION_REASONS = [
   'too-many-decimals',
   'amount-too-large',
   'zero-amount',
+  /** A CSV row with an amount in both the money-out and money-in columns (spec 139c). */
+  'two-amounts',
 ] as const;
 export type RejectionReason = (typeof REJECTION_REASONS)[number];
 
@@ -52,7 +54,7 @@ export interface RejectedLine {
 export interface ParsedStatement {
   readonly format: ImportFormat;
   /** The last four digits of the account number. The rest of the number is never kept. */
-  readonly accountLastFour: string;
+  readonly accountLastFour: string | null;
   /** The days the statement says it covers, or the first and last transaction if it does not say. */
   readonly periodFrom: CalendarDate | null;
   readonly periodTo: CalendarDate | null;

@@ -265,6 +265,7 @@ export const REJECTION_CODES = [
   'too-many-decimals',
   'amount-too-large',
   'zero-amount',
+  'two-amounts',
 ] as const;
 export type RejectionCode = (typeof REJECTION_CODES)[number];
 
