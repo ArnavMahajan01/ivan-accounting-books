@@ -353,17 +353,19 @@ Settings with status cards, the rest of Help from the Admin Dashboard pattern, b
 | 140r | [The App's Name and Icon: Plumb](11-demo-9-settings-help-backup/140r-name-and-icon-plumb.md) |
 | 140s | [A More Vibrant Brand Colour](11-demo-9-settings-help-backup/140s-vibrant-brand-colour.md) |
 | 140t | [Bank Statement Files, Bank by Bank](11-demo-9-settings-help-backup/140t-bank-statement-files-by-bank.md) |
+| 140u | [Hover on Everything Clickable, and a Page Fade](11-demo-9-settings-help-backup/140u-hover-and-page-motion.md) |
 | 141 | [Demo 9: Settings, Help and Backups](11-demo-9-settings-help-backup/141-demo-9.md) |
 
 ## 12-go-live: Go-Live (142–151)
 
-Security review, signing, updates, moving his real data from QuickBooks, and handing over. Real client data is used only here, on his Mac.
+Security review, the client's build, and handing over. Real client data is used only here, on his Mac. **2026-11-29 (`decisions/go-live-delivery.md`):** the app reaches him as a DMG handed over in person (144a), so 143 to 145 (paid signing, notarizing, automatic updates) are not scheduled; he starts fresh books and enters his own data, so 146 to 149 (moving from QuickBooks) are not scheduled either.
 
 | # | Spec |
 |---|---|
 | 142 | [Security Review of the Whole App](12-go-live/142-security-review.md) |
 | 143 | [setup-apple-developer-signing](12-go-live/143-setup-signing.md) |
 | 144 | [Signed and Notarized Build](12-go-live/144-signed-build.md) |
+| 144a | [The Client's Build: a DMG Handed Over in Person](12-go-live/144a-client-dmg.md) |
 | 145 | [Automatic Updates](12-go-live/145-auto-update.md) |
 | 146 | [Move From QuickBooks: Accounts and Contacts](12-go-live/146-qb-accounts.md) |
 | 147 | [Move From QuickBooks: Opening Balances](12-go-live/147-qb-opening.md) |
