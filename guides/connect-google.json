@@ -2,8 +2,37 @@
   "id": "connect-google",
   "title": "Connect Google",
   "group": "Google Sheets",
-  "summary": "How to connect your Google account, so you can publish reports to Google Sheets and share them with your accountant.",
+  "summary": "How to make your own free Google project once, then connect your Google account, so you can publish reports to Google Sheets and share them with your accountant.",
   "sections": [
+    {
+      "heading": "Make your Google project (once)",
+      "paragraphs": [
+        "Before you can connect, the app needs a Google project of your own. You make it once, on Google's website. It is free and takes about 30 minutes. Click Settings, then Set up Google… in the Google card: the app shows each step, with Back and Next, and a button that opens the right Google page. Use your business Google account."
+      ],
+      "steps": [
+        {
+          "text": "Make the project: click Open in browser, name it Accounting Books, and click Create. Do not add billing or a payment card. Nothing here costs money."
+        },
+        {
+          "text": "Turn on Drive and Sheets: click Open Drive API and Enable, then Open Sheets API and Enable. Turn on nothing else."
+        },
+        {
+          "text": "Describe the app to Google: app name Accounting Books, your email. Choose Internal if your business has Google Workspace, otherwise External, and add your own email under Test users. Do not click Publish app."
+        },
+        {
+          "text": "Allow only the app's own files: on the Data access page, click Add or remove scopes, paste the permission the app copies for you, and save. Do not add the ones without .file: they would let the app see every file in your Drive."
+        },
+        {
+          "text": "Make the app's key: on the Clients page, click Create client, choose Desktop app, name it Accounting Books, and click Create."
+        },
+        {
+          "text": "Paste the Client ID and Client secret into the app, and click Save. They stay hidden as you paste, and the app keeps them encrypted on your Mac. It never shows them again, not even to you. Do not email them or put them in a document."
+        },
+        {
+          "text": "Click Connect Google, and follow Connect below."
+        }
+      ]
+    },
     {
       "heading": "Connect",
       "steps": [
@@ -11,7 +40,7 @@
           "text": "Click Settings in the sidebar, then Connect Google in the Google card."
         },
         {
-          "text": "Your web browser opens Google's sign-in page. Sign in with your own Google account, the one in your business's Google Workspace."
+          "text": "Your web browser opens Google's sign-in page. Sign in with the same business account you made the project with. If you chose External, Google says it has not verified the app: that is expected, because the app is yours, so click Continue."
         },
         {
           "text": "Google asks whether Accounting Books may see, edit, create and delete only the Google Drive files you use with this app. Leave that ticked, and allow it. The app cannot see any of your other files."
@@ -42,7 +71,10 @@
       "paragraphs": [
         "Signing in was not finished: you closed the browser page or took too long. Click Connect Google and try again.",
         "A banner says Google needs you to sign in again: click Sign in again in Settings, then Sign in again in the Google card. Your sheets are safe in Google Drive.",
-        "The card says Google sign-in is not set up in this copy of the app: ask the person who installed it. Everything else works without Google."
+        "The card says Not set up: click Set up Google… and follow the steps. Everything else works without Google.",
+        "The app says the Client ID or Client secret does not look right: copy it again from Google's window, with nothing before or after it, and click Save.",
+        "You chose External: Google asks you to sign in again every 7 days. Click Sign in again in Settings when the banner shows. With Google Workspace and Internal, it does not.",
+        "To use a different Google project, click Change… in the Google card. To stop using yours, click Remove…: your published sheets stay in your Google Drive."
       ]
     }
   ]

@@ -2,6 +2,7 @@
 // Each function has a name, a Zod schema for its input, and a result type. The main process
 // validates every input against the schema before doing anything.
 
+import { GOOGLE_SETUP_PAGE_NAMES } from './google-setup-pages';
 import { z } from 'zod';
 import type { ReportRequest, ReportView } from './reports';
 import type {
@@ -417,6 +418,7 @@ export const bridgeContract = {
     input: z.object({ clientId: z.string().max(300), clientSecret: z.string().max(200) }).strict(),
   },
   'google.clearClient': { input: noInput },
+  'google.openSetupPage': { input: z.object({ page: z.enum(GOOGLE_SETUP_PAGE_NAMES) }).strict() },
   'sheets.publish': {
     input: z.object({ request: publishRequestSchema, asNew: z.boolean() }).strict(),
   },
@@ -647,6 +649,7 @@ export interface BridgeResults {
     | { readonly kind: 'saved' }
     | { readonly kind: 'refused'; readonly reason: 'bad-id' | 'bad-secret' | 'no-keychain' };
   'google.clearClient': { readonly source: 'built-in' | 'none' };
+  'google.openSetupPage': { readonly opened: boolean };
   'sheets.publish': PublishOutcome;
   /** False when there is no such workbook. */
   'sheets.open': { readonly opened: boolean };

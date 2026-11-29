@@ -1145,6 +1145,7 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'google.getClient': vi.fn(() => Promise.resolve(ok({ source: 'built-in' as const }))),
     'google.saveClient': vi.fn(() => Promise.resolve(ok({ kind: 'saved' as const }))),
     'google.clearClient': vi.fn(() => Promise.resolve(ok({ source: 'none' as const }))),
+    'google.openSetupPage': vi.fn(() => Promise.resolve(ok({ opened: true }))),
     'sheets.publish': vi.fn(() =>
       Promise.resolve(
         ok({

@@ -1,18 +1,26 @@
-// The Google card in Settings (specs 107, 108; wireframe/2111-settings, Option 3): connected or
-// not, in one line, with the one button that changes it. Connecting opens his web browser.
+// The Google card in Settings (specs 107, 108, 140k; wireframe/2111-settings, Option 3): connected
+// or not, in one line, with the one button that changes it. Connecting opens his web browser. With
+// no Google project yet, Set up Google… walks him through making his own.
 
 import { Link2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ConnectProblem } from '@shared/sheets';
 import { bridge } from '../bridge';
 import { Button } from '../components/Button';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { useGoogleState } from './google-state';
+import { GoogleSetupSheet } from './GoogleSetupSheet';
+import { GOOGLE_SETUP_STEPS } from './google-setup-steps';
 import './sheets.css';
 
+/** Change… opens the steps at the one where he pastes the key. */
+const PASTE_STEP = GOOGLE_SETUP_STEPS.findIndex((s) => s.kind === 'paste');
+
+type ClientSource = 'saved' | 'built-in' | 'none';
+
 const PROBLEMS: Record<ConnectProblem, string> = {
-  'not-set-up': 'Google sign-in is not set up in this copy of the app yet.',
+  'not-set-up': 'Google is not set up yet. Set up Google first.',
   cancelled: 'Signing in was not finished, and nothing changed. Try again when you are ready.',
   offline: 'Could not reach Google. Check the internet connection, then try again.',
   'scope-refused':
@@ -28,13 +36,24 @@ export function GoogleCard() {
   const [message, setMessage] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [panelOn, setPanelOn] = useState<boolean | null>(null);
+  const [source, setSource] = useState<ClientSource | null>(null);
+  const [setup, setSetup] = useState<{ startAt?: number } | null>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const loadSource = useCallback(() => {
+    const api = bridge();
+    void api['google.getClient']({}).then((result) => {
+      if (result.ok) setSource(result.value.source);
+    });
+  }, []);
 
   useEffect(() => {
     const api = bridge();
     void api['sheetPanel.getSetting']({}).then((result) => {
       if (result.ok) setPanelOn(result.value.on);
     });
-  }, []);
+    loadSource();
+  }, [loadSource]);
 
   // Ticked at once; put back if it could not be saved.
   const choosePanel = async (on: boolean) => {
@@ -56,6 +75,14 @@ export function GoogleCard() {
     }
   };
 
+  const remove = async () => {
+    setRemoving(false);
+    const result = await bridge()['google.clearClient']({});
+    loadSource();
+    refresh();
+    setMessage(result.ok ? null : 'Your Google project could not be removed. Try again.');
+  };
+
   const disconnect = async () => {
     setConfirming(false);
     const result = await bridge()['google.disconnect']({});
@@ -75,9 +102,13 @@ export function GoogleCard() {
       </h2>
       {status === null && <p aria-busy="true">Checking…</p>}
       {status?.kind === 'not-set-up' && (
-        <p className="settings-card__line settings-card__line--secondary">
-          {PROBLEMS['not-set-up']} Everything else works without it.
-        </p>
+        <>
+          <p className="settings-card__line">Not set up</p>
+          <p className="settings-card__line settings-card__line--secondary">
+            To publish and share sheets, you make your own free Google project once. The app shows
+            you how, step by step. Everything else works without it.
+          </p>
+        </>
       )}
       {status?.kind === 'not-connected' && (
         <>
@@ -111,7 +142,22 @@ export function GoogleCard() {
         </p>
       )}
       {message !== null && <ErrorMessage message={message} />}
+      {source === 'saved' && status?.kind !== 'not-set-up' && (
+        <p className="settings-card__line settings-card__line--secondary">
+          Uses your own Google project. Its key is kept encrypted on this Mac.
+        </p>
+      )}
       <div className="settings-card__actions">
+        {status?.kind === 'not-set-up' && (
+          <Button
+            variant="main"
+            onClick={() => {
+              setSetup({});
+            }}
+          >
+            Set up Google…
+          </Button>
+        )}
         {status?.kind === 'not-connected' && (
           <Button variant="main" disabled={waiting} onClick={() => void connect()}>
             Connect Google
@@ -131,6 +177,24 @@ export function GoogleCard() {
             Disconnect
           </Button>
         )}
+        {source === 'saved' && status?.kind !== 'not-set-up' && (
+          <>
+            <Button
+              onClick={() => {
+                setSetup({ startAt: PASTE_STEP });
+              }}
+            >
+              Change…
+            </Button>
+            <Button
+              onClick={() => {
+                setRemoving(true);
+              }}
+            >
+              Remove…
+            </Button>
+          </>
+        )}
       </div>
       {panelOn !== null && status?.kind !== 'not-set-up' && (
         <label className="settings-card__check">
@@ -144,6 +208,34 @@ export function GoogleCard() {
             Chrome instead.
           </span>
         </label>
+      )}
+      {setup !== null && (
+        <GoogleSetupSheet
+          {...setup}
+          onClose={() => {
+            setSetup(null);
+            loadSource();
+            refresh();
+          }}
+          onConnect={() => {
+            setSetup(null);
+            loadSource();
+            refresh();
+            void connect();
+          }}
+        />
+      )}
+      {removing && (
+        <ConfirmDialog
+          title="Remove your Google project?"
+          change="The app disconnects from Google and forgets your project's key. Your published sheets stay in your Google Drive. To publish again, you set up Google again."
+          confirmLabel="Remove"
+          destructive
+          onConfirm={() => void remove()}
+          onCancel={() => {
+            setRemoving(false);
+          }}
+        />
       )}
       {confirming && (
         <ConfirmDialog

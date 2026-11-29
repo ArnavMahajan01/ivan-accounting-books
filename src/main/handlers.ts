@@ -113,6 +113,7 @@ import {
 } from '@google/sharing';
 import type { ConnectFailure } from '@google/connection';
 import { sheetUrl } from '@google/google-api';
+import { GOOGLE_SETUP_PAGES } from '@shared/google-setup-pages';
 import { publishWorkbook } from '@google/publish';
 import { getSheetLink } from '@services/sheet-links';
 import { previewWorkbook } from '@services/sheet-preview';
@@ -967,6 +968,8 @@ export function createHandlers({
       clipboard.writeText(text);
       return ok({ copied: true });
     },
+    'google.openSetupPage': async ({ page }) =>
+      ok({ opened: await google.openInBrowser(GOOGLE_SETUP_PAGES[page]) }),
     'sheets.open': async ({ linkId }) => {
       const store = books.store();
       if (!store.ok) return err(INTERNAL);

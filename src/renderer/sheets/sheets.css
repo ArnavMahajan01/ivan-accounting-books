@@ -436,3 +436,92 @@
 .sheet-panel__fallback-title {
   font-weight: var(--font-weight-semibold);
 }
+
+/* Set up Google, step by step (spec 140k). */
+.google-setup {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--size-reading-width);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.google-setup__count {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.google-setup__todo {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.google-setup__dont {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-secondary);
+  font-size: var(--font-size-label);
+}
+
+.google-setup__dont-icon {
+  flex-shrink: 0;
+  width: var(--size-icon-inline);
+  height: var(--size-icon-inline);
+  margin-top: calc((1lh - var(--size-icon-inline)) / 2);
+  color: var(--color-warning);
+}
+
+.google-setup__dont-label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.google-setup__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.google-setup__copy {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.google-setup__copy-text {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  overflow-wrap: anywhere;
+}
+
+.google-setup__status,
+.google-setup__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.google-setup__fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.google-setup__field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-label);
+}
