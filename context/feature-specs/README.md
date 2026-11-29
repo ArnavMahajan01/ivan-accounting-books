@@ -350,6 +350,8 @@ Settings with status cards, the rest of Help from the Admin Dashboard pattern, b
 | 140o | [Play the Walkthrough Again, and Its Guide](11-demo-9-settings-help-backup/140o-play-walkthrough-again.md) |
 | 140p | [A Polish Pass Over Every Page](11-demo-9-settings-help-backup/140p-polish-pass.md) |
 | 140q | [Each Workbook Remembers Which Google Project Published It](11-demo-9-settings-help-backup/140q-workbook-project.md) |
+| 140r | [The App's Name and Icon: Plumb](11-demo-9-settings-help-backup/140r-name-and-icon-plumb.md) |
+| 140s | [A More Vibrant Brand Colour](11-demo-9-settings-help-backup/140s-vibrant-brand-colour.md) |
 | 141 | [Demo 9: Settings, Help and Backups](11-demo-9-settings-help-backup/141-demo-9.md) |
 
 ## 12-go-live: Go-Live (142–151)

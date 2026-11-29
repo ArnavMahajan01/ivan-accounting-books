@@ -8,7 +8,7 @@ A calm, Mac-native bookkeeping app: a left sidebar, solid surfaces for every tab
 
 ## Tokens
 
-Defined once in `src/renderer/styles/tokens.css`, light and dark, following the system unless picked in Settings. Confirmed at spec 020 (2026-11-22): deep teal brand, coral accent for the one main action, a quiet blue-grey background, solid white or dark-teal surfaces. Every text pair passes 4.5:1, measured and listed in `context/ui-context.md` ("Theme"). The sidebar glass sits over the app's own background, never the desktop.
+Defined once in `src/renderer/styles/tokens.css`, light and dark, following the system unless picked in Settings. Confirmed at spec 020 (2026-11-22) with a deep teal brand; changed at spec 140s (2026-11-29) to a more vibrant **indigo** brand (`#4F46E5`, `#A5B4FC` in dark), from UI UX Pro Max and judged with Impeccable, with the coral accent kept for the one main action, green for success only, a soft indigo-grey background, and solid white or deep-indigo surfaces. Earlier palettes (Harbour, Violet) are kept in `context/theme-options.css`. Every text pair passes 4.5:1, measured and listed in `context/ui-context.md` ("Theme"). The sidebar glass sits over the app's own background, never the desktop.
 
 - Icons: Lucide (ISC), one stroke set. 16 inline, 20 in buttons and the sidebar, 32 in empty states.
 

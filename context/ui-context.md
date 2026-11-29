@@ -32,23 +32,25 @@ Added 2026-11-22. Every screen is built and checked this way, so the app keeps o
 
 Light and dark. The app follows the system setting until the client picks one in Settings, and remembers the choice (Settings sets `data-theme` on the page). Tokens are defined once in `src/renderer/styles/tokens.css`: colours, type, spacing, radius, sizes and motion. Components use the tokens. No raw colour value anywhere else in `src/renderer/`, which a test checks (`tools/no-raw-colours.test.ts`). `tools/token-preview.html` shows every token (add `?theme=dark`).
 
+**Palette: Indigo** (spec 140s, 2026-11-29): the author asked for a more vibrant colour, chosen with the skills. The brand is UI UX Pro Max's indigo (its "Micro SaaS" palette); the coral main action confirmed at spec 020 is kept, and green stays for success only, as Impeccable's Operate-mode rules ask. Compared with four other candidates on real screens in `context/brand/palette-options.html`. Every pair below was measured on 2026-11-29 and passes 4.5:1. Earlier palettes (Harbour, Violet) are in `context/theme-options.css`.
+
 ### Light
 
 | Role | Token | Value |
 |---|---|---|
-| App background | `--color-background` | `#D7E6EA` |
+| App background | `--color-background` | `#E4E4F7` |
 | Solid surface | `--color-surface` | `#FFFFFF` |
-| Secondary surface (table header, zebra row) | `--color-surface-secondary` | `#F2F7F8` |
+| Secondary surface (table header, zebra row) | `--color-surface-secondary` | `#F5F5FD` |
 | Sidebar glass fill | `--color-glass` | `rgb(255 255 255 / 0.70)` |
 | Sidebar glass border | `--color-glass-border` | `rgb(255 255 255 / 0.55)` |
-| Border | `--color-border` | `#CFDDE1` |
-| Primary text | `--color-text-primary` | `#10212B` |
-| Secondary text | `--color-text-secondary` | `#40535C` |
-| Muted text | `--color-text-muted` | `#53656E` |
-| Brand | `--color-brand` | `#0F5E6E` |
+| Border | `--color-border` | `#D6D6EF` |
+| Primary text | `--color-text-primary` | `#15163A` |
+| Secondary text | `--color-text-secondary` | `#43456B` |
+| Muted text | `--color-text-muted` | `#565880` |
+| Brand | `--color-brand` | `#4F46E5` |
 | Text on brand | `--color-on-brand` | `#FFFFFF` |
 | Accent (the one main action) | `--color-accent` | `#FF7A59` |
-| Text on accent | `--color-on-accent` | `#10212B` |
+| Text on accent | `--color-on-accent` | `#15163A` |
 | Success | `--color-success` | `#0F7B55` |
 | Warning | `--color-warning` | `#B45309` |
 | Error | `--color-error` | `#B3261E` |
@@ -57,19 +59,19 @@ Light and dark. The app follows the system setting until the client picks one in
 
 | Role | Token | Value |
 |---|---|---|
-| App background | `--color-background` | `#0A1A20` |
-| Solid surface | `--color-surface` | `#12242B` |
-| Secondary surface | `--color-surface-secondary` | `#1A2F37` |
-| Sidebar glass fill | `--color-glass` | `rgb(18 40 47 / 0.60)` |
+| App background | `--color-background` | `#0C0D1F` |
+| Solid surface | `--color-surface` | `#15162E` |
+| Secondary surface | `--color-surface-secondary` | `#1E1F3D` |
+| Sidebar glass fill | `--color-glass` | `rgb(21 22 46 / 0.60)` |
 | Sidebar glass border | `--color-glass-border` | `rgb(255 255 255 / 0.10)` |
-| Border | `--color-border` | `#2A424B` |
-| Primary text | `--color-text-primary` | `#F1F6F7` |
-| Secondary text | `--color-text-secondary` | `#B7C7CC` |
-| Muted text | `--color-text-muted` | `#8FA3AA` |
-| Brand | `--color-brand` | `#6CCBD9` |
-| Text on brand | `--color-on-brand` | `#0A1A20` |
+| Border | `--color-border` | `#2F3157` |
+| Primary text | `--color-text-primary` | `#F1F2FB` |
+| Secondary text | `--color-text-secondary` | `#C0C2DD` |
+| Muted text | `--color-text-muted` | `#9698BB` |
+| Brand | `--color-brand` | `#A5B4FC` |
+| Text on brand | `--color-on-brand` | `#0C0D1F` |
 | Accent | `--color-accent` | `#FF8A6B` |
-| Text on accent | `--color-on-accent` | `#10212B` |
+| Text on accent | `--color-on-accent` | `#15163A` |
 | Success | `--color-success` | `#4CC38A` |
 | Warning | `--color-warning` | `#F0A94B` |
 | Error | `--color-error` | `#FF7B72` |
