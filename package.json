@@ -13,6 +13,7 @@
     "dev": "node tools/dev-app.ts && env -u ELECTRON_RUN_AS_NODE ELECTRON_EXEC_PATH=\"$PWD/.dev-app/Plumb Dev.app/Contents/MacOS/Electron\" electron-vite dev",
     "build": "electron-vite build",
     "package": "npm run build && electron-builder --mac --arm64 && node tools/check-package.ts",
+    "package:client": "electron-vite build --mode client && electron-builder --mac dmg --arm64 && node tools/check-package.ts --client",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/renderer",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

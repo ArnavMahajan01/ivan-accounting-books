@@ -84,6 +84,7 @@ Created at spec 001 (`context/rules/code-rules.md`, "Scripts"). Update this tabl
 | Run in development | `npm run dev` | Yes: the app with the ` Dev` name and data folder |
 | Build | `npm run build` | Yes: main, preload and renderer into `out/` |
 | Package the Mac app | `npm run package` | Yes: `release/mac-arm64/Plumb.app`, then the package contents check |
+| Build the client's DMG | `npm run package:client` | Yes: `release/Plumb-<version>-arm64.dmg`, with no sample data switch and no built-in Google client id, then the package check with `--client` (spec 144a) |
 | Test (all) | `npm test` | Yes |
 | Test while editing | `npm run test:watch` | Yes |
 | End-to-end test of the packaged app | `npm run test:e2e` | Yes: packages first, then Playwright (`tests/e2e/`) |

@@ -3,4 +3,6 @@
 interface ImportMetaEnv {
   readonly MAIN_VITE_GOOGLE_CLIENT_ID?: string;
   readonly MAIN_VITE_GOOGLE_CLIENT_SECRET?: string;
+  /** '1' in the client's build only (`--mode client`, spec 144a). */
+  readonly MAIN_VITE_CLIENT_BUILD?: string;
 }

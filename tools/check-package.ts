@@ -1,16 +1,25 @@
 // Fails the build if private or development files got into the packaged app (spec 014).
 // Run by `npm run package` after electron-builder. Prints paths and reasons, never contents.
-// Usage: node tools/check-package.ts [path/to/App.app]
+// Usage: node tools/check-package.ts [--client] [path/to/App.app]
+// --client (the client's build, spec 144a) also fails if any built file holds a Google client id:
+// he uses his own Google project, never a built-in one.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative } from 'node:path';
 import { extractFile, listPackage, statFile } from '@electron/asar';
-import { findPackageProblems, type PackagedFile } from './package-problems.ts';
+import {
+  findClientIdProblems,
+  findPackageProblems,
+  type PackagedFile,
+} from './package-problems.ts';
 
 const productName = (JSON.parse(readFileSync('package.json', 'utf8')) as { productName: string })
   .productName;
-const appPath = process.argv[2] ?? join('release', 'mac-arm64', `${productName}.app`);
+const args = process.argv.slice(2);
+const client = args.includes('--client');
+const appPath =
+  args.find((a) => !a.startsWith('--')) ?? join('release', 'mac-arm64', `${productName}.app`);
 
 function* filesOnDisk(dir: string, root: string): Generator<PackagedFile> {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -63,6 +72,12 @@ const problems = findPackageProblems(
   })(),
   homedir(),
 );
+
+if (client) {
+  problems.push(
+    ...findClientIdProblems(filesInArchive(join(appPath, 'Contents', 'Resources', 'app.asar'))),
+  );
+}
 
 if (problems.length > 0) {
   console.error(`Package check failed: ${String(problems.length)} problem(s) in ${appPath}`);

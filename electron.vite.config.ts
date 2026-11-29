@@ -8,9 +8,19 @@ import { contentSecurityPolicy } from './src/main/csp';
 const refreshPreamble = react.preambleCode.replace('__BASE__', '/');
 const refreshPreambleHash = `sha256-${createHash('sha256').update(refreshPreamble).digest('base64')}`;
 
-export default defineConfig({
+// `--mode client` is the build handed to the client (`npm run package:client`, spec 144a): no
+// sample data switch, and no built-in Google client id, whatever `.env` holds. He uses his own
+// Google project (decisions/google-project-owner.md), so the author's test id never reaches his Mac.
+const clientDefines = {
+  'import.meta.env.MAIN_VITE_CLIENT_BUILD': JSON.stringify('1'),
+  'import.meta.env.MAIN_VITE_GOOGLE_CLIENT_ID': 'undefined',
+  'import.meta.env.MAIN_VITE_GOOGLE_CLIENT_SECRET': 'undefined',
+};
+
+export default defineConfig(({ mode }) => ({
   main: {
     resolve: { tsconfigPaths: true },
+    ...(mode === 'client' ? { define: clientDefines } : {}),
   },
   preload: {
     resolve: { tsconfigPaths: true },
@@ -32,4 +42,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

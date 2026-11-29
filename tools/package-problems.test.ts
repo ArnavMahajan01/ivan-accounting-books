@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { findPackageProblems, type PackagedFile } from './package-problems.ts';
+import {
+  findClientIdProblems,
+  findPackageProblems,
+  type PackagedFile,
+} from './package-problems.ts';
 
 const home = '/Users/sample-developer';
 function file(path: string, content = 'ok', inDependency = false): PackagedFile {
@@ -64,4 +68,18 @@ describe('findPackageProblems', () => {
       ]);
     },
   );
+});
+
+describe('findClientIdProblems (spec 144a)', () => {
+  it('finds a Google client id in the app’s own files, not in dependencies', () => {
+    const id = '123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com';
+    expect(
+      findClientIdProblems([
+        file('/app.asar/out/main/index.js', `const id = "${id}";`),
+        file('/app.asar/node_modules/x/readme.md', id, true),
+        file('/app.asar/out/renderer/index.js', 'It ends with “.apps.googleusercontent.com”.'),
+        file('/app.asar/out/main/fake.js', 'in-memory.apps.googleusercontent.com'),
+      ]),
+    ).toEqual([{ path: '/app.asar/out/main/index.js', reason: 'google-client-id' }]);
+  });
 });

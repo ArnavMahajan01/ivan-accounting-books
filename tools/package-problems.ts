@@ -13,7 +13,7 @@ export interface PackagedFile {
 
 export interface PackageProblem {
   readonly path: string;
-  readonly reason: 'home-path' | 'env-file' | 'forbidden-folder';
+  readonly reason: 'home-path' | 'env-file' | 'forbidden-folder' | 'google-client-id';
 }
 
 const FORBIDDEN_FOLDERS = new Set(['tests', 'tools', 'references', 'wireframe', 'context']);
@@ -32,6 +32,25 @@ export function findPackageProblems(
       problems.push({ path: file.path, reason: 'forbidden-folder' });
     }
     if (file.read().includes(home)) problems.push({ path: file.path, reason: 'home-path' });
+  }
+  return problems;
+}
+
+// A real Google OAuth client id: the project number, a dash, a long random part, then the domain.
+// The app's own in-memory id and its help text name the domain without that shape.
+const GOOGLE_CLIENT_ID = /\d{6,}-[a-z0-9]{16,}\.apps\.googleusercontent\.com/;
+
+/**
+ * The client's build (spec 144a) holds no Google client id in the app's own files: he uses his own
+ * Google project, entered in the app, never one built in (decisions/google-project-owner.md).
+ */
+export function findClientIdProblems(files: Iterable<PackagedFile>): PackageProblem[] {
+  const problems: PackageProblem[] = [];
+  for (const file of files) {
+    if (file.inDependency) continue;
+    if (GOOGLE_CLIENT_ID.test(file.read().toString('latin1'))) {
+      problems.push({ path: file.path, reason: 'google-client-id' });
+    }
   }
   return problems;
 }
