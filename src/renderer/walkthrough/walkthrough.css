@@ -1,0 +1,159 @@
+/* The walkthrough box (spec 140m). The lit cut-out is a transparent box whose shadow is the scrim,
+   so the rest of the window is dimmed and the part a stop is about stays bright. Moving to the
+   next stop slides the cut-out and the box with the motion tokens, which reduced motion turns
+   off (tokens.css). Motion: Corporate, transform only (.claude/skills/motion-design/SOURCE.md). */
+
+.walkthrough {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.walkthrough__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+.walkthrough__hole {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 0 0 var(--size-focus-ring) var(--color-brand),
+    0 0 0 100vmax var(--color-scrim);
+  pointer-events: none;
+  transition:
+    transform var(--motion-duration) var(--motion-easing),
+    width var(--motion-duration) var(--motion-easing),
+    height var(--motion-duration) var(--motion-easing);
+}
+
+.walkthrough__box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* About 23rem: room for a title and three short lines. Measured in WalkthroughBox.tsx. */
+  width: calc(var(--size-reading-width) * 0.575);
+  max-width: calc(100vw - var(--space-6));
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-dialog);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  transition: transform var(--motion-duration) var(--motion-easing);
+  animation: walkthrough-in var(--motion-duration) var(--motion-easing);
+}
+
+.walkthrough__box:focus-visible {
+  outline: none;
+}
+
+.walkthrough__box--centred {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes walkthrough-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A small square turned 45 degrees on the side facing the cut-out. */
+.walkthrough__arrow {
+  position: absolute;
+  width: var(--space-4);
+  height: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transform: rotate(45deg);
+}
+
+.walkthrough__box[data-side='right'] .walkthrough__arrow {
+  top: calc(50% - var(--space-2));
+  left: calc(var(--space-2) * -1 - 1px);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+.walkthrough__box[data-side='left'] .walkthrough__arrow {
+  top: calc(50% - var(--space-2));
+  right: calc(var(--space-2) * -1 - 1px);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+.walkthrough__box[data-side='below'] .walkthrough__arrow {
+  top: calc(var(--space-2) * -1 - 1px);
+  left: calc(50% - var(--space-2));
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.walkthrough__box[data-side='above'] .walkthrough__arrow {
+  bottom: calc(var(--space-2) * -1 - 1px);
+  left: calc(50% - var(--space-2));
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+.walkthrough__count {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.walkthrough__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.walkthrough__text p {
+  margin: 0 0 var(--space-2);
+}
+
+.walkthrough__line {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-label);
+}
+
+.walkthrough__line-icon {
+  flex-shrink: 0;
+  width: var(--size-icon-inline);
+  height: var(--size-icon-inline);
+  margin-top: calc((1lh - var(--size-icon-inline)) / 2);
+}
+
+.walkthrough__line--do .walkthrough__line-icon {
+  color: var(--color-success);
+}
+
+.walkthrough__line--dont .walkthrough__line-icon {
+  color: var(--color-warning);
+}
+
+.walkthrough__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+}
+
+.walkthrough__nav {
+  display: inline-flex;
+  gap: var(--space-2);
+}
