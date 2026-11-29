@@ -26,6 +26,7 @@ import { dataFolder, parseDataDirArg, runName } from './app-identity';
 import { APP_ENTRY_URL, APP_SCHEME, resolveAppFile } from './app-protocol';
 import { registerBridge } from './bridge';
 import { SAMPLE_DATA_SWITCH } from './build-flags';
+import { makePrivateFolder } from './private-folder';
 import { createBooksSession } from './books-session';
 import { contentSecurityPolicy } from './csp';
 import { createHandlers } from './handlers';
@@ -88,6 +89,11 @@ const log = createLogger(
   'main',
   fileSink === null ? consoleSink : app.isPackaged ? fileSink : teeSinks(fileSink, consoleSink),
 );
+
+// The data folder is private to this Mac user (spec 142). A refused self-check touches nothing.
+if (selfCheck.kind !== 'invalid' && !makePrivateFolder(app.getPath('userData'))) {
+  log.warn('data-folder.not-private', {});
+}
 
 // Only a development run may load from the Vite dev server.
 const devServerUrl =

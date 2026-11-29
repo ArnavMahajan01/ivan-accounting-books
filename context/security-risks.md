@@ -2,7 +2,7 @@
 
 The risks in this app, who handles each one, and when. Rules live in `security-context.md`. This file tracks what could go wrong.
 
-**Last reviewed:** 2026-11-24, after folder 05 (importing a statement file, specs 055 to 066): L3 and U1 are fixed for OFX, and U3 was added and mitigated. Before that, 2026-11-23, after folder 03 (the ledger core, specs 030 to 045): L1, L2 and L4 are fixed, and no new risk was found in the code. First written 2026-11-21 from the plan. Review again at the end of each phase, and whenever a new outside service, stored data type or dependency is added.
+**Last reviewed:** 2026-11-29, the whole-app review before go-live (spec 142): see "Review 2026-11-29" below. Before that, 2026-11-24 after folder 05, 2026-11-23 after folder 03, and first written 2026-11-21 from the plan. Review again whenever a new outside service, file type or build is added.
 
 **Severity:** High means someone could read, change or lose the client's financial records, or act in his Google account. Medium means it weakens a protection, or depends on another failure. Low means the impact is limited.
 
@@ -12,11 +12,41 @@ The risks in this app, who handles each one, and when. Rules live in `security-c
 
 ## 1. Found In The Current Code
 
-No code yet.
-
 | ID | Severity | Risk | Evidence | Fix | Status |
 |---|---|---|---|---|---|
-| | | | | | |
+| S1 | Medium | Another user account on the Mac can read the books, logs and encrypted files | The data folder was created `drwxr-xr-x` and `books.db` `-rw-r--r--` (seen 2026-11-29 in a client build's folder) | `makePrivateFolder` sets the data folder to 0700 on every launch, before anything is written | **Fixed 2026-11-29 (142)** |
+| S2 | Medium | The author's own Google test client id, once in `.env`, would be built into the client's app as a built-in id | electron-vite puts `.env`'s `MAIN_VITE_` values into the main bundle; checked with an invented id | The client's build (`--mode client`) replaces them with `undefined`; its package check fails on any real-shaped client id | **Fixed 2026-11-29 (144a)** |
+| S3 | Low | Disconnecting Google leaves the sheet links in the books unmarked (`security-context.md`, "Google Access") | Follow-up from spec 108 | Nothing reaches Google without a connection, and reconnecting to the same project finds the same files, so a mark changes nothing | Recommended for acceptance, for the author to confirm |
+| S4 | Low | Six moderate `npm audit` findings (`minimatch` inside electron-builder) | `npm audit`: 6 moderate; `npm audit --omit=dev`: 0 | Build-time only, never in the app. Recheck when electron-builder updates | Recommended for acceptance, for the author to confirm |
+
+## Review 2026-11-29 (spec 142)
+
+What was run: `npm audit` and `npm audit --omit=dev`; a search of every tracked file and the whole git history for Google keys, client ids, client secrets, refresh and access tokens, private keys and GitHub tokens (only invented test values, such as `GOCSPX-InventedForBridgeTest`); `references/` confirmed ignored and `wireframe/brain/` holding only Markdown; the window settings, the policy, navigation, permission handlers, fuses and launch guard (all in place, each with its test); links opened only as `https` (`openHttps`); every log call (events, codes and counts only, and the logger's own check); the size limits on statement, CSV and invoice files; CSV formula escaping (`=`, `+`, `-`, `@`, tab, return); `RAW` writes to Sheets.
+
+| ID | Status on 2026-11-29 |
+|---|---|
+| L1 to L4 | Fixed, as recorded |
+| L5 | Fixed (096: a locked quarter refuses every change in the posting service) |
+| L6 | Fixed (035, 094: one GST helper, BAS tests against hand-worked figures) |
+| G1 | Fixed (107: `safeStorage`, main process only, `drive.file`). Since 140j his own client id is encrypted the same way |
+| G2 | Fixed (114: full email and role, confirmed; no link sharing) |
+| G3 | Fixed (110 `RAW`, 098 CSV escaping) |
+| G4 | Fixed (116, 117: proposals accepted one by one) |
+| G5 | Fixed (115: who can see what, Stop sharing) |
+| G6 | Fixed by decision: the client owns the Google project (`decisions/google-project-owner.md`, 140j, 140k) |
+| G7 | Mitigated (118): Google's pages only, isolated, no bridge; its session now in the private data folder |
+| U1 | Fixed for OFX and CSV (5 million characters, checked before reading); invoice files 5 MB |
+| U2 | Fixed (138: checked before replacing, current file kept until it works) |
+| U3 | Fixed, as recorded |
+| D1 | **Open, for the author:** FileVault on his Mac (client question 12) and the private data folder (S1) are the protection; encryption of the books file itself (`decisions/local-data-storage.md`) is not built. Accept with FileVault confirmed at handover, or schedule encryption |
+| D2 | Built (136 to 138). A backup and a restore on his Mac at handover (151) |
+| D3 | Checked: log calls carry events, codes and counts only |
+| D4 | Fixed (010; ` Dev` name and folder) |
+| B1 | Run: see S4 |
+| B2 | Fixed (014), and the client's build also checked for a client id (144a) |
+| B3 | Accepted 2026-11-29 by the author (`decisions/go-live-delivery.md`): ad-hoc signed, so macOS may ask once after each new copy to let Plumb use its Keychain item; he chooses Always Allow |
+| K1, K2, K4 | Unchanged: Impeccable's live mode and launcher not used |
+| K3 | Fixed: `references/` is ignored and untracked; `wireframe/brain/` holds Markdown only |
 
 ## 2. The Books
 
