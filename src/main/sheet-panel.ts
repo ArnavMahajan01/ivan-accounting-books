@@ -79,7 +79,9 @@ export function createSheetPanel(getWindow: () => BrowserWindow | null): SheetPa
         await next.webContents.loadURL(url);
         return 'opened';
       } catch {
-        close();
+        // A load cancelled because a newer panel replaced this one (leaving and coming back, or
+        // React mounting the screen twice in development) must not close the newer panel.
+        if (view === next) close();
         return 'failed';
       }
     },

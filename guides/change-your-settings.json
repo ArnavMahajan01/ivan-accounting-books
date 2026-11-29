@@ -14,7 +14,7 @@
           "text": "Click Settings in the sidebar.",
           "image": {
             "file": "settings-page.png",
-            "description": "The Settings page with its cards: Backups, Google, Business, Bank accounts, Admin Dashboard, Appearance and About."
+            "description": "The Settings page with its cards: Backups, Google, Business, Bank accounts, Bank statement files, Admin Dashboard, Appearance, About, and Privacy and terms."
           }
         }
       ]

@@ -1,7 +1,7 @@
 # 118: Google Sheet Inside the App
 
 Spec: [118](../feature-specs/09-demo-7-google-sheets/118-in-app-sheet.md)
-Status: Implemented, check deferred (signing in to the test account inside the panel needs spec 106)
+Status: Done
 Date: 2026-11-27
 Branch: feature/09-demo-7-google-sheets
 
@@ -18,7 +18,9 @@ Branch: feature/09-demo-7-google-sheets
 - `navigation.test.ts`: Google's pages over https are allowed for the panel; `http`, look-alike hosts (`docs.google.com.evil.example`, `evilgoogle.com`), the app's own address and `javascript:` are not. `shared.test.tsx`: Open here only when on; the fallback and Open in Chrome; leaving closes the panel.
 - In the built app with `GOOGLE_FAKE=1` at 1100: ticked the setting, opened a sheet here; the panel's own web contents (captured from the main process) showed Google's own Sheets page, at `https://docs.google.com/spreadsheets/d/<id>/edit`, saying the file does not exist, as expected for the in-memory Google's invented id. Only that invented id left the Mac.
 
-**Not checked:** on the test account, whether Google lets him sign in inside the panel and edit, or refuses; either is to be recorded here (needs spec 106). A Google "file not found" page counts as opened, not as the fallback: the fallback is for a page that does not load.
+**Checked 2026-11-29 on the author's test account:** the sheet opened inside the panel and worked (the author's report). The first try showed the fallback: in development React mounts the screen twice, and the first, cancelled load's error closed the second panel. Reproduced with a small Electron script (open, close, open: both failed before, the second opens after) and fixed in `sheet-panel.ts` (a cancelled load closes only its own panel). This could also happen when leaving and coming back quickly. `npm run check` passes.
+
+**Was not checked:** on the test account, whether Google lets him sign in inside the panel and edit, or refuses; either is to be recorded here (needs spec 106). A Google "file not found" page counts as opened, not as the fallback: the fallback is for a page that does not load.
 
 ## Notes
 

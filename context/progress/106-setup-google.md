@@ -39,7 +39,7 @@ Good to know:
 
 | Date | What the author did | Check |
 |---|---|---|
-| | | |
+| 2026-11-29 | Set up his own test Google Cloud project, entered its client id in the app (Settings, Google), connected with his test Google account in `npm run dev`, published a sheet, and opened it in the sheet panel (spec 118) | Passed, on the author's report and the app's log (`google.status` connected, `sheets.checked` reading 1 sheet). `npm run google:check` itself was not run |
 
 ## Notes
 

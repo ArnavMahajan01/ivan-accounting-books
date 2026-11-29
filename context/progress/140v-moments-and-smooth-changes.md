@@ -20,4 +20,4 @@ Branch: feature/11a-walkthrough-and-google-setup
 - `npm run test:e2e`: 2 pass (11.5 s); the self-check now waits for Home's numbers to finish counting.
 - Looked at in the built app at 1280: Home counting with the line drawing and columns growing; a page change; a row growing into its panel; the import tick drawing; two posted rows fading in To review; Home in dark.
 
-**Not checked:** "All caught up" and the lock closing by eye in the built app (covered by the unit test, and the lock by reading the CSS); reduced motion by eye; the theme blend by eye.
+**Checked by the author, 2026-11-29:** "All caught up", the lock closing, the theme blend and reduced motion, by eye.
