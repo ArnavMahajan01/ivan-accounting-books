@@ -1,4 +1,4 @@
-import { CircleAlert, Info } from 'lucide-react';
+import { CircleAlert, Info, Signpost } from 'lucide-react';
 import { useCallback, useState, type ReactNode } from 'react';
 import type { AppInfo, DataStatus } from '@shared/bridge-contract';
 import type { BackupStatus, BankAccountsSettings, BusinessView } from '@shared/settings';
@@ -16,6 +16,7 @@ import { LegalReader } from '../legal/LegalReader';
 import { legalIdFromHash } from '../legal/legal-documents';
 import { LegalCard } from '../settings/LegalCard';
 import { useHash } from '../use-route';
+import { useWalkthrough } from '../walkthrough/Walkthrough';
 import { DeveloperCard } from './DeveloperCard';
 import { describeData, loadDataStatus, loadInfo } from './data-status';
 import { useBridge, useBridgeQuery } from './use-bridge';
@@ -52,6 +53,7 @@ function AboutCard() {
       );
     }
   };
+  const walkthrough = useWalkthrough();
   const info = useBridge<AppInfo>(loadInfo);
   const data = useBridge<DataStatus>(loadDataStatus);
   return (
@@ -93,6 +95,9 @@ function AboutCard() {
       <div className="settings-card__actions">
         <Button onClick={() => void bridge()['app.showBooksFolder']({})}>Show in Finder</Button>
         <Button onClick={() => void exportAll()}>Export all data…</Button>
+        <Button icon={Signpost} onClick={walkthrough.start}>
+          Play the walkthrough again
+        </Button>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  Signpost,
   ArrowLeft,
   BookX,
   CircleHelp,
@@ -23,6 +24,7 @@ import { searchGuides } from '../guides/search';
 import { PageToolbar } from '../layout/PageToolbar';
 import { guideHref, guideIdFromHash, routeHref } from '../routes';
 import { useHash } from '../use-route';
+import { useWalkthrough } from '../walkthrough/Walkthrough';
 import './HelpPage.css';
 
 function backToList(): void {
@@ -96,6 +98,7 @@ function GuideList({ guides }: { readonly guides: readonly Guide[] }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<string>('all');
   const [managing, setManaging] = useState(false);
+  const walkthrough = useWalkthrough();
   const { prefs } = useHelpPrefs();
   const surface = useRescueFocus();
   const filtered =
@@ -113,14 +116,19 @@ function GuideList({ guides }: { readonly guides: readonly Guide[] }) {
       <PageToolbar
         title="Help"
         actions={
-          <Button
-            icon={Tags}
-            onClick={() => {
-              setManaging(true);
-            }}
-          >
-            Manage tags
-          </Button>
+          <>
+            <Button icon={Signpost} onClick={walkthrough.start}>
+              Play the walkthrough again
+            </Button>
+            <Button
+              icon={Tags}
+              onClick={() => {
+                setManaging(true);
+              }}
+            >
+              Manage tags
+            </Button>
+          </>
         }
       />
       {managing && (

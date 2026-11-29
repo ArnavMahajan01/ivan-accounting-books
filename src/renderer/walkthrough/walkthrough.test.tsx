@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ok } from '@shared/result';
 import type { GoogleStatus } from '@shared/sheets';
 import type { Walkthrough } from '@shared/walkthrough';
+import { HelpPage } from '../pages/HelpPage';
 import { setUpGoogleStep } from '../pages/next-step-text';
+import { SettingsPage } from '../pages/SettingsPage';
 import { GoogleStateProvider } from '../sheets/google-state';
 import { installBridge, settle } from '../test-bridge';
 import { WalkthroughProvider, useWalkthrough } from './Walkthrough';
@@ -150,5 +152,25 @@ describe('the first-launch walkthrough (spec 140n)', () => {
     await show();
     await click('Play the walkthrough again');
     expect(box().textContent).toContain(`1 of ${String(TOTAL)}`);
+  });
+});
+
+describe('Play the walkthrough again (spec 140o)', () => {
+  it('is in Help and in Settings, About, and starts at the first stop', async () => {
+    for (const Page of [HelpPage, SettingsPage]) {
+      setup({ state: 'finished', googleStepsSkipped: false });
+      render(
+        <GoogleStateProvider>
+          <WalkthroughProvider>
+            <Page />
+          </WalkthroughProvider>
+        </GoogleStateProvider>,
+      );
+      await settle();
+      expect(screen.queryByRole('dialog')).toBeNull();
+      await click('Play the walkthrough again');
+      expect(screen.getByRole('dialog', { name: 'Welcome' })).toBeTruthy();
+      cleanup();
+    }
   });
 });
