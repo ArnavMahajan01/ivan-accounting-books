@@ -38,7 +38,7 @@ describe('the transactions list', () => {
     expect(bunnings).toContain('$31.10');
     expect(bunnings).toContain('$342.15');
     const smith = rows()[1]?.textContent ?? '';
-    expect(smith).toContain('Invoice payment');
+    expect(smith).toContain('Invoice');
     expect(smith).toContain('Money in');
     expect(smith).toContain('$4,950.00');
   });

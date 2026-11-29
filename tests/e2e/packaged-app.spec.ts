@@ -80,6 +80,7 @@ test('the packaged app opens new books, and loads and clears the sample data fro
     dataStatus: string;
     packaged: boolean;
     startChoiceShown: boolean;
+    walkthroughShown: boolean;
     sample: {
       labelOn: Record<string, boolean>;
       homeNumbers: string[];
@@ -110,6 +111,7 @@ test('the packaged app opens new books, and loads and clears the sample data fro
     dataStatus: expect.stringMatching(/^Schema version \d+, integrity: ok$/),
     packaged: true,
     startChoiceShown: true,
+    walkthroughShown: true,
   });
 
   // The sample data: the label on every page, real figures on Home, and both lists filled.

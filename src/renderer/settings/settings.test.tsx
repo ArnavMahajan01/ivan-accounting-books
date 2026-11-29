@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ok } from '@shared/result';
 import { BooksStateProvider } from '../books-state';
 import { SettingsPage } from '../pages/SettingsPage';
@@ -92,6 +92,13 @@ describe('Settings, Business (spec 132)', () => {
 
 describe('Settings, status cards (spec 133)', () => {
   it('says what needs attention, and puts those cards first', async () => {
+    // The sample backup is from 21/11/2026. Pin today to two days later, so the backup is not
+    // yet overdue whatever the real date is (it was, from 29/11/2026).
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-23T00:00:00.000Z'));
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     installBridge({
       'bankAccounts.settings': vi.fn(() => Promise.resolve(ok({ ...BANK_SETTINGS, accounts: [] }))),
     });

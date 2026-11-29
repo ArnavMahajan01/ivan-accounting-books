@@ -115,6 +115,8 @@ export interface SelfCheckReport {
   readonly packaged: boolean;
   /** The first launch offered the choice between sample data and his own books. */
   readonly startChoiceShown: boolean;
+  /** The first-launch walkthrough opened in the new books, and was skipped (spec 140n). */
+  readonly walkthroughShown: boolean;
   readonly sample: SampleFlowReport;
   /** Empty unless statement files were given to import. */
   readonly imports: ImportFlowReport;
@@ -158,6 +160,22 @@ const SELF_CHECK_SOURCE = `(async () => {
   const own = button('Start my own books');
   if (own) own.click();
   await until(() => document.querySelector('nav[aria-label="Main"]'));
+
+  // The first-launch walkthrough (spec 140n) covers the window in new books. Skip it as he could,
+  // and leave Google for later, so no dialog of its own is mistaken for the import sheet below.
+  const skipTour = await until(() => button('Skip walkthrough'), 5000);
+  const walkthroughShown = !!skipTour;
+  if (skipTour) {
+    skipTour.click();
+    const ask = await until(() => document.querySelector('[role="alertdialog"]'));
+    const yes = ask ? button('Skip', ask) : null;
+    if (yes) yes.click();
+    const notNow = await until(() => button('Not now'), 3000);
+    if (notNow) notNow.click();
+    const later = await until(() => button('Skip for now'), 3000);
+    if (later) later.click();
+    await until(() => !document.querySelector('[role="dialog"], [role="alertdialog"]') && 'gone', 3000);
+  }
 
   location.hash = '#/settings';
   await until(() => document.querySelector('[data-testid="app-info"]') && document.querySelector('[data-testid="data-status"]'));
@@ -385,7 +403,7 @@ const SELF_CHECK_SOURCE = `(async () => {
   const gettingStartedAfterClear = !!(await until(() => [...document.querySelectorAll('h2')].some((h) => h.textContent === 'Getting started')));
 
   return {
-    appInfo, dataStatus, startChoiceShown,
+    appInfo, dataStatus, startChoiceShown, walkthroughShown,
     sample: {
       labelOn, homeNumbers, accountsRows, transactionsRows, panelOpened, panelClosedByEscape,
       labelGoneAfterClear: !!gone, gettingStartedAfterClear,

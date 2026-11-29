@@ -6,7 +6,7 @@ import type { EntryDirection } from '@shared/views';
 /** What kind of record an entry is, in the words of his QuickBooks lists. */
 export const SOURCE_LABELS: Record<EntrySourceKind, string> = {
   'bank-line': 'Bank line',
-  invoice: 'Invoice payment',
+  invoice: 'Invoice',
   manual: 'Journal',
   'opening-balance': 'Opening balance',
   'accountant-change': 'Accountant change',
