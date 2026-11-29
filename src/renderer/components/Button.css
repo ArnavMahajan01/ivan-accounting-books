@@ -12,7 +12,14 @@
   /* A button's label is one line at any width: the row it is in wraps instead. */
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--motion-duration) var(--motion-easing);
+  /* Press feedback is quick, about 0.1 s (spec 140p, motion-design: "Corporate"). */
+  transition:
+    background-color var(--motion-duration) var(--motion-easing),
+    transform calc(var(--motion-duration) / 2) var(--motion-easing);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .button--regular {

@@ -7,6 +7,15 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
+  /* Slides in from the right edge it sits against, so it is clearly the row's detail (spec 140p). */
+  animation: side-panel-in var(--motion-duration) var(--motion-easing);
+}
+
+@keyframes side-panel-in {
+  from {
+    transform: translateX(var(--space-4));
+    opacity: 0;
+  }
 }
 
 .side-panel__head {
