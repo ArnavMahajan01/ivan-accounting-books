@@ -3,6 +3,7 @@
 // validates every input against the schema before doing anything.
 
 import { GOOGLE_SETUP_PAGE_NAMES } from './google-setup-pages';
+import { walkthroughSchema, type Walkthrough } from './walkthrough';
 import { z } from 'zod';
 import type { ReportRequest, ReportView } from './reports';
 import type {
@@ -535,6 +536,8 @@ export const bridgeContract = {
   },
   'appearance.get': { input: noInput },
   'appearance.set': { input: z.object({ appearance: z.enum(APPEARANCES) }).strict() },
+  'walkthrough.get': { input: noInput },
+  'walkthrough.set': { input: walkthroughSchema },
   /** Asks for a folder, then writes every part of the books there as CSV (spec 139). */
   'export.all': { input: noInput },
   /** Shows the books' folder in Finder. The path itself never reaches the screens. */
@@ -703,6 +706,8 @@ export interface BridgeResults {
   'help.savePrefs': HelpPrefs;
   'appearance.get': { readonly appearance: Appearance };
   'appearance.set': { readonly appearance: Appearance };
+  'walkthrough.get': Walkthrough;
+  'walkthrough.set': Walkthrough;
   'app.showBooksFolder': { readonly shown: boolean };
   /** The new folder's name, never its path; null when he cancelled. */
   'export.all': { readonly folderName: string | null; readonly files: number };

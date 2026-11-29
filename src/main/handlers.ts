@@ -114,6 +114,7 @@ import {
 import type { ConnectFailure } from '@google/connection';
 import { sheetUrl } from '@google/google-api';
 import { GOOGLE_SETUP_PAGES } from '@shared/google-setup-pages';
+import type { Walkthrough } from '@shared/walkthrough';
 import { publishWorkbook } from '@google/publish';
 import { getSheetLink } from '@services/sheet-links';
 import { previewWorkbook } from '@services/sheet-preview';
@@ -216,6 +217,9 @@ export interface HandlerDeps {
   readonly system: {
     appearance(): Appearance;
     setAppearance(appearance: Appearance): void;
+    /** The first-launch walkthrough, seen or not (spec 140l). */
+    walkthrough(): Walkthrough;
+    setWalkthrough(walkthrough: Walkthrough): void;
     helpPrefs(): HelpPrefs;
     saveHelpPrefs(prefs: HelpPrefs): void;
     showBooksFolder(): boolean;
@@ -829,6 +833,11 @@ export function createHandlers({
       return Promise.resolve(ok(prefs));
     },
     'appearance.get': () => Promise.resolve(ok({ appearance: system.appearance() })),
+    'walkthrough.get': () => Promise.resolve(ok(system.walkthrough())),
+    'walkthrough.set': (walkthrough) => {
+      system.setWalkthrough(walkthrough);
+      return Promise.resolve(ok(walkthrough));
+    },
     'appearance.set': ({ appearance }) => {
       system.setAppearance(appearance);
       return Promise.resolve(ok({ appearance }));

@@ -1146,6 +1146,13 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'google.saveClient': vi.fn(() => Promise.resolve(ok({ kind: 'saved' as const }))),
     'google.clearClient': vi.fn(() => Promise.resolve(ok({ source: 'none' as const }))),
     'google.openSetupPage': vi.fn(() => Promise.resolve(ok({ opened: true }))),
+    'walkthrough.get': vi.fn(() =>
+      Promise.resolve(ok({ state: 'finished' as const, googleStepsSkipped: false })),
+    ),
+    'walkthrough.set': vi.fn(
+      (w: { state: 'not-seen' | 'finished' | 'skipped'; googleStepsSkipped: boolean }) =>
+        Promise.resolve(ok(w)),
+    ),
     'sheets.publish': vi.fn(() =>
       Promise.resolve(
         ok({

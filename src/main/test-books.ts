@@ -57,6 +57,8 @@ export const importDeps = {
   system: {
     appearance: () => 'system' as const,
     setAppearance: () => undefined,
+    walkthrough: () => ({ state: 'finished' as const, googleStepsSkipped: false }),
+    setWalkthrough: () => undefined,
     showBooksFolder: () => true,
     saveExport: () => Promise.resolve(null),
     helpPrefs: () => ({ starred: [], tags: [] }),

@@ -515,3 +515,43 @@ describe('his own Google client id (spec 140j)', () => {
     expect(JSON.stringify(records)).not.toContain('googleusercontent');
   });
 });
+
+describe('the walkthrough, seen or not (spec 140l)', () => {
+  it('saves what the screens send, and refuses anything else', async () => {
+    let held = { state: 'not-seen' as const, googleStepsSkipped: false } as {
+      state: 'not-seen' | 'finished' | 'skipped';
+      googleStepsSkipped: boolean;
+    };
+    const handlers = createHandlers({
+      ...importDeps,
+      system: {
+        ...importDeps.system,
+        walkthrough: () => held,
+        setWalkthrough: (w) => {
+          held = w;
+        },
+      },
+      app: { getVersion: () => '1.0.0', isPackaged: true },
+      books: staticBooks(ok(createTestDatabase())),
+      clock,
+    });
+    const log = createLogger('bridge', () => undefined);
+    const send = (input: unknown) =>
+      handleBridgeCall('walkthrough.set', { senderUrl: appUrl, input }, handlers, isAllowed, log);
+    expect(await handlers['walkthrough.get']({})).toEqual(
+      ok({ state: 'not-seen', googleStepsSkipped: false }),
+    );
+    expect(await send({ state: 'skipped', googleStepsSkipped: true })).toEqual(
+      ok({ state: 'skipped', googleStepsSkipped: true }),
+    );
+    expect(held).toEqual({ state: 'skipped', googleStepsSkipped: true });
+    expect(await send({ state: 'half-way', googleStepsSkipped: true })).toEqual({
+      ok: false,
+      error: { code: 'invalid-input' },
+    });
+    expect(await send({ state: 'finished', googleStepsSkipped: false, extra: 1 })).toEqual({
+      ok: false,
+      error: { code: 'invalid-input' },
+    });
+  });
+});

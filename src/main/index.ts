@@ -30,6 +30,7 @@ import { createBooksSession } from './books-session';
 import { contentSecurityPolicy } from './csp';
 import { createHandlers } from './handlers';
 import { loadAppearance, saveAppearance } from './appearance';
+import { loadWalkthrough, saveWalkthrough } from './walkthrough';
 import { createBackupManager, localStampOf } from './backup-manager';
 import { loadHelpPrefs, saveHelpPrefs } from './help-prefs';
 import { systemClock } from './clock';
@@ -388,6 +389,10 @@ if (refusedFlags.length > 0) {
           setAppearance: (choice) => {
             saveAppearance(app.getPath('userData'), choice);
             nativeTheme.themeSource = choice;
+          },
+          walkthrough: () => loadWalkthrough(app.getPath('userData')),
+          setWalkthrough: (walkthrough) => {
+            saveWalkthrough(app.getPath('userData'), walkthrough);
           },
           helpPrefs: () => loadHelpPrefs(app.getPath('userData')),
           saveHelpPrefs: (prefs) => {
