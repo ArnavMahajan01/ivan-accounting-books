@@ -14,6 +14,8 @@ import { Sheet } from '../components/Sheet';
 import { Table, type TableColumn } from '../components/Table';
 import { plural } from '../import/import-text';
 import { routeHref } from '../routes';
+import { CountUpAmount } from '../motion/CountUp';
+import { DoneCheck } from '../motion/DoneCheck';
 
 const REFUSED = {
   'not-found': 'That account is no longer there.',
@@ -164,13 +166,15 @@ export function ReconcileSheet({
                 <Amount cents={check.booksBalance} />
               </dd>
               <dt>Difference</dt>
-              <dd>
-                <Amount cents={check.difference} />
+              <dd className={zero ? 'reconcile__difference--zero' : undefined}>
+                {/* Counts down as the balance is typed, and settles on $0.00 (spec 140v). */}
+                <CountUpAmount cents={check.difference} />
               </dd>
             </dl>
-            <p className="transfer__found">
+            <p className={zero ? 'transfer__found reconcile__agree' : 'transfer__found'}>
+              {zero && <DoneCheck size="small" />}
               {zero
-                ? `✓ Your books agree with the statement on ${formatDateAU(check.statementDate)}. Click Finish.`
+                ? `Your books agree with the statement on ${formatDateAU(check.statementDate)}. Click Finish.`
                 : check.explainedByWaiting
                   ? `They differ by ${formatCents(check.difference)}: the ${plural(check.waiting.length, 'line', 'lines')} below ${check.waiting.length === 1 ? 'is' : 'are'} on the statement but not posted yet. Post ${check.waiting.length === 1 ? 'it' : 'them'} in To review, then come back.`
                   : `They differ by ${formatCents(check.difference)}. Check the balance you typed, and look for a line missing from your books or posted to the wrong bank account.`}

@@ -16,6 +16,16 @@ export function applyAppearance(value: Appearance): void {
   else document.documentElement.dataset.theme = value;
 }
 
+/** Colours blend into the new theme instead of snapping (spec 140v, `html.theme-fade` in motion.css). */
+function blendTheme(change: () => void): void {
+  const root = document.documentElement;
+  root.classList.add('theme-fade');
+  change();
+  window.setTimeout(() => {
+    root.classList.remove('theme-fade');
+  }, 400);
+}
+
 const WORDS: Record<Appearance, string> = {
   system: 'Same as Mac',
   light: 'Light',
@@ -37,7 +47,9 @@ export function AppearanceCard() {
   const choose = async (value: Appearance) => {
     const before = choice;
     setChoice(value);
-    applyAppearance(value);
+    blendTheme(() => {
+      applyAppearance(value);
+    });
     const result = await bridge()['appearance.set']({ appearance: value });
     if (!result.ok) {
       setChoice(before);

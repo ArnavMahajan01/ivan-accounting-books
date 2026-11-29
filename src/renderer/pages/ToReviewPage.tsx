@@ -45,6 +45,8 @@ import {
   splitRuleText,
   type RowDraft,
 } from '../review/review-text';
+import { DoneCheck } from '../motion/DoneCheck';
+import { useChanges } from '../motion/use-changes';
 import { useBridgeQuery } from './use-bridge';
 import { useDebounced } from './use-debounced';
 import '../review/review.css';
@@ -105,6 +107,9 @@ export function ToReviewPage() {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set());
   const [notice, setNotice] = useState<Notice | null>(null);
+  // Lines posted while this page is open, for the moment To review is emptied (spec 140v).
+  const [postedHere, setPostedHere] = useState(0);
+  const noticeShown = useChanges(notice);
   const [busy, setBusy] = useState(false);
   const [offer, setOffer] = useState<{ lineId: string; words: string } | null>(null);
   const [sheet, setSheet] = useState<{
@@ -151,7 +156,8 @@ export function ToReviewPage() {
     setSelected((current) => new Set([...current].filter((id) => !gone.includes(id))));
     window.setTimeout(() => {
       setLeaving(new Set());
-      reload();
+      // The rows left behind slide up into place (spec 140v).
+      reload({ smooth: true });
     }, motionMs());
     refreshReviewCount();
   };
@@ -195,7 +201,10 @@ export function ToReviewPage() {
         ? { kind: 'problem', text: outcomeText(outcome) }
         : { kind: 'posted', text: outcomeText(outcome), lineIds: outcome.posted },
     );
-    if (gone.length > 0) afterChange(gone);
+    if (gone.length > 0) {
+      setPostedHere((n) => n + gone.length);
+      afterChange(gone);
+    }
   };
 
   const postRow = (line: ReviewLineView) => {
@@ -772,9 +781,10 @@ export function ToReviewPage() {
 
       {notice !== null && (
         <div
-          className={
+          key={noticeShown}
+          className={`${
             notice.kind === 'problem' ? 'review__notice review__notice--problem' : 'review__notice'
-          }
+          } motion-arrive`}
           role={notice.kind === 'problem' ? 'alert' : 'status'}
         >
           <span>{notice.text}</span>
@@ -831,7 +841,25 @@ export function ToReviewPage() {
             onRetry={reload}
           />
         )}
-        {view !== null && view.waiting === 0 && (
+        {view !== null && view.waiting === 0 && postedHere > 0 && (
+          // The moment the last line is posted (spec 140v).
+          <section className="page-surface review__done" role="status">
+            <DoneCheck />
+            <h2 className="review__done-title">All caught up</h2>
+            <p className="review__done-text">
+              {plural(postedHere, 'line', 'lines')} posted. Nothing is waiting for you.
+            </p>
+            <Button
+              size="small"
+              onClick={() => {
+                window.location.hash = pageHash('home');
+              }}
+            >
+              Back to Home
+            </Button>
+          </section>
+        )}
+        {view !== null && view.waiting === 0 && postedHere === 0 && (
           <section className="page-surface">
             <EmptyState
               icon={Inbox}
@@ -886,6 +914,7 @@ export function ToReviewPage() {
               onRowAction={postRow}
               onRowKeyDown={onRowKey}
               rowClassName={(line) => (leaving.has(line.id) ? 'review__row--leaving' : undefined)}
+              rowsSlide
             />
           </div>
         )}

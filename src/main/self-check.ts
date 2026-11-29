@@ -196,6 +196,8 @@ const SELF_CHECK_SOURCE = `(async () => {
 
   location.hash = '#/home';
   await until(() => document.querySelectorAll('.home-number').length === 4);
+  // Home's numbers count up to their value (spec 140v): read them once they have landed.
+  await wait(900);
   const homeNumbers = [...document.querySelectorAll('.home-number')].map((n) => n.innerText);
 
   // Each table is found by its own name, so rows left over from the previous page are never counted.

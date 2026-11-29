@@ -13,14 +13,7 @@
   padding: var(--space-5) var(--space-6);
 }
 
-/* A short fade and rise when a page opens (spec 140u). Off under reduced motion (the token is 1ms). */
+/* A new page fades and rises in (specs 140u, 140v), as a view transition: motion.css. */
 .app-layout__view {
-  animation: page-in var(--motion-duration) var(--motion-easing);
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-1));
-  }
+  view-transition-name: page;
 }

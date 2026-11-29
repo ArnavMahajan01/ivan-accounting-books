@@ -26,6 +26,7 @@ import type {
   DrillView,
   QuarterCloseView,
   HomeSummary,
+  HomeTrends,
   ImportLineView,
   ImportPreview,
   ReviewLineView,
@@ -50,6 +51,24 @@ export const REAL_STATE: BooksState = {
   businessName: null,
   sampleSwitch: true,
   needsStartChoice: false,
+};
+
+/** Home's charts for the invented sample books (spec 140v). */
+export const HOME_TRENDS: HomeTrends = {
+  yearLabel: 'FY 2026–27',
+  months: [
+    ['Jul 2026', '2026-07-01', '2026-07-31', 2850000, 812000],
+    ['Aug 2026', '2026-08-01', '2026-08-31', 3125000, 905000],
+    ['Sep 2026', '2026-09-01', '2026-09-30', 2990000, -120000],
+    ['Oct 2026', '2026-10-01', '2026-10-31', 3870000, 1415000],
+    ['Nov 2026', '2026-11-01', '2026-11-23', 4364235, 1233350],
+  ].map(([label, from, to, bank, profit]) => ({
+    label: label as string,
+    from: date(from as string),
+    to: date(to as string),
+    bankBalance: asCents(bank as number),
+    profit: asCents(profit as number),
+  })),
 };
 
 export const HOME: HomeSummary = {
@@ -1012,6 +1031,7 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'sample.load': vi.fn(() => Promise.resolve(ok(SAMPLE_STATE))),
     'sample.clear': vi.fn(() => Promise.resolve(ok(REAL_STATE))),
     'home.getSummary': vi.fn(() => Promise.resolve(ok(HOME))),
+    'home.getTrends': vi.fn(() => Promise.resolve(ok(HOME_TRENDS))),
     'accounts.list': vi.fn(() => Promise.resolve(ok(ACCOUNTS))),
     'transactions.list': vi.fn(() => Promise.resolve(ok(TRANSACTIONS))),
     'transactions.get': vi.fn(() => Promise.resolve(ok(DETAIL))),

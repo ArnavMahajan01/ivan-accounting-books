@@ -102,3 +102,9 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-caption);
 }
+
+.import-sheet__done {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}

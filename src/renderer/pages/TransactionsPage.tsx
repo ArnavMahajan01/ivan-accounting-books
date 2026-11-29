@@ -26,6 +26,7 @@ import { DIRECTION_LABELS, SOURCE_LABELS } from './transaction-labels';
 import { useBridge, useBridgeQuery } from './use-bridge';
 import { useDebounced } from './use-debounced';
 import './TransactionsPage.css';
+import { growFrom } from '../motion/view-transition';
 
 export const PAGE_SIZE = 100;
 
@@ -567,7 +568,13 @@ export function TransactionsPage() {
                     : {})}
                   activeRowKey={openId}
                   onRowClick={(row) => {
-                    setOpenId(row.id);
+                    // The row grows into its panel (spec 140v).
+                    growFrom(
+                      document.querySelector(`[data-row-key="${CSS.escape(row.id)}"]`),
+                      () => {
+                        setOpenId(row.id);
+                      },
+                    );
                   }}
                   onRowAction={(row) => {
                     setOpenId(row.id);

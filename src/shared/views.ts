@@ -68,6 +68,25 @@ export type NextStep =
       readonly cents: Cents;
     };
 
+/** One month of the year so far, for Home's charts (spec 140v). */
+export interface HomeTrendMonth {
+  /** `Jul 2026`. */
+  readonly label: string;
+  readonly from: CalendarDate;
+  /** The month's last day, or today for the month in progress. */
+  readonly to: CalendarDate;
+  /** Money in the bank at the end of the month (or today): the same accounts as Home's figure. */
+  readonly bankBalance: Cents;
+  /** Income less expenses for the month. */
+  readonly profit: Cents;
+}
+
+/** The financial year so far, month by month (spec 140v). Empty for books with no entries. */
+export interface HomeTrends {
+  readonly yearLabel: string;
+  readonly months: readonly HomeTrendMonth[];
+}
+
 export interface HomeSummary {
   /** No entries yet: Home shows the getting-started list instead of numbers. */
   readonly brandNew: boolean;

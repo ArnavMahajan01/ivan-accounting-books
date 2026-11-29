@@ -59,10 +59,8 @@ export function AppLayout({ title, current, counts, children }: AppLayoutProps) 
         />
         <main className="app-layout__page">
           <GoogleBanner />
-          {/* A new page fades in (spec 140u); keyed by the page, so a change inside a page does not. */}
-          <div key={current} className="app-layout__view">
-            {children}
-          </div>
+          {/* The page area, which fades and rises when the page changes (specs 140u, 140v). */}
+          <div className="app-layout__view">{children}</div>
         </main>
       </div>
     </WalkthroughProvider>

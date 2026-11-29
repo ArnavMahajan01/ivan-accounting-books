@@ -25,6 +25,9 @@
   --color-text-secondary: #43456b;
   --color-text-muted: #565880;
   --color-brand: #4f46e5;
+  /* Chart marks (spec 140v): checked with the dataviz skill's validator against the surface,
+     in its lightness band with at least 3:1 contrast, light and dark. */
+  --color-chart: #4f46e5;
   --color-on-brand: #ffffff;
   --color-accent: #ff7a59;
   --color-on-accent: #15163a;
@@ -101,6 +104,7 @@
     --color-text-secondary: #c0c2dd;
     --color-text-muted: #9698bb;
     --color-brand: #a5b4fc;
+    --color-chart: #7c7ff2;
     --color-on-brand: #0c0d1f;
     --color-accent: #ff8a6b;
     --color-on-accent: #15163a;
@@ -125,6 +129,7 @@
   --color-text-secondary: #c0c2dd;
   --color-text-muted: #9698bb;
   --color-brand: #a5b4fc;
+  --color-chart: #7c7ff2;
   --color-on-brand: #0c0d1f;
   --color-accent: #ff8a6b;
   --color-on-accent: #15163a;

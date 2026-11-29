@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { formatDateAU } from '@shared/dates';
 import type { HomeSummary } from '@shared/views';
-import { Amount } from '../components/Amount';
+import { CountUpAmount, CountUpNumber } from '../motion/CountUp';
 import { routeHref, type RouteId } from '../routes';
 import './HomePage.css';
 import { tourAnchor } from '../walkthrough/tour-anchors';
@@ -14,7 +14,7 @@ interface NumberItem {
   readonly route: RouteId;
 }
 
-// Each number opens the page that shows what it is made of. The BAS worksheet and Reports do not
+// Each number counts to its value (spec 140v), and opens the page that shows what it is made of. The BAS worksheet and Reports do not
 // exist yet, so GST owing and Profit open Accounts, where the same balances are.
 function items(summary: HomeSummary): NumberItem[] {
   const accounts = summary.bank.accountCount;
@@ -23,28 +23,28 @@ function items(summary: HomeSummary): NumberItem[] {
     {
       key: 'bank',
       label: 'Bank balance',
-      figure: <Amount cents={summary.bank.balance} />,
+      figure: <CountUpAmount cents={summary.bank.balance} rememberAs="home-bank" />,
       note: `${String(accounts)} ${accounts === 1 ? 'account' : 'accounts'}`,
       route: 'bank',
     },
     {
       key: 'review',
       label: 'Lines to review',
-      figure: <span className="amount">{count}</span>,
+      figure: <CountUpNumber value={count} rememberAs="home-review" />,
       note: oldest === null ? 'none waiting' : `oldest ${formatDateAU(oldest)}`,
       route: 'to-review',
     },
     {
       key: 'gst',
       label: `GST owing, ${summary.gst.periodLabel}`,
-      figure: <Amount cents={summary.gst.owing} />,
+      figure: <CountUpAmount cents={summary.gst.owing} rememberAs="home-gst" />,
       note: 'so far this period',
       route: 'accounts',
     },
     {
       key: 'profit',
       label: `Profit, ${summary.profit.yearLabel}`,
-      figure: <Amount cents={summary.profit.amount} />,
+      figure: <CountUpAmount cents={summary.profit.amount} rememberAs="home-profit" />,
       note: `since ${formatDateAU(summary.profit.from)}`,
       route: 'accounts',
     },

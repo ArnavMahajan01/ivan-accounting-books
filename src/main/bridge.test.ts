@@ -217,6 +217,8 @@ describe('the books screens', () => {
       ok: true,
       value: { brandNew: false, bank: { balance: 4364235 } },
     });
+    const trends = await h['home.getTrends']({});
+    expect(trends.ok && trends.value.months.at(-1)?.bankBalance).toBe(4364235);
     const accounts = await h['accounts.list']({});
     expect(accounts.ok && accounts.value.accounts).toHaveLength(40);
     const list = await h['transactions.list']({ kind: 'transfers' });

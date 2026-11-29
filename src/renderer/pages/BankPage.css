@@ -147,3 +147,16 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Reconciled (spec 140v): the difference turns green at $0.00, and a tick draws beside the words. */
+.reconcile__difference--zero {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--motion-duration) var(--motion-easing);
+}
+
+.reconcile__agree {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

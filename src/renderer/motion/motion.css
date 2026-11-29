@@ -1,0 +1,152 @@
+/* Motion shared across the app (spec 140v). Every length comes from --motion-duration, which is
+   1ms under reduced motion (tokens.css), so all of it stops there by itself. Longer moments use
+   a multiple of it. */
+
+/* ---- Page changes and shared elements (View Transitions, view-transition.ts) ---- */
+
+/* The window itself does not fade: only the page area and the named elements move. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: calc(var(--motion-duration) * 1.4);
+  animation-timing-function: var(--motion-easing);
+}
+
+/* The new page rises a little as the old one fades. */
+::view-transition-old(page) {
+  animation: vt-fade-out var(--motion-duration) var(--motion-easing) both;
+}
+
+::view-transition-new(page) {
+  animation: vt-rise-in calc(var(--motion-duration) * 1.4) var(--motion-easing) both;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---- The drawn tick (DoneCheck.tsx) ---- */
+
+.done-check {
+  flex: none;
+  width: var(--space-7);
+  height: var(--space-7);
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.done-check--small {
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.done-check__circle,
+.done-check__tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.done-check__circle {
+  animation: draw calc(var(--motion-duration) * 3) var(--motion-easing) forwards;
+}
+
+.done-check__tick {
+  animation: draw calc(var(--motion-duration) * 2) var(--motion-easing)
+    calc(var(--motion-duration) * 2.5) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---- A count that changed (the sidebar's badge, a number on Home) ---- */
+
+.motion-bump {
+  animation: bump calc(var(--motion-duration) * 2) var(--motion-easing);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+/* ---- Something arriving: a notice, Undo, a result ---- */
+
+.motion-arrive {
+  animation: arrive calc(var(--motion-duration) * 1.5) var(--motion-easing) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+/* ---- Loading: a soft light passing over a placeholder (Table.css) ---- */
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* ---- Changing between light and dark: colours blend instead of snapping ---- */
+
+html.theme-fade,
+html.theme-fade * {
+  transition:
+    background-color calc(var(--motion-duration) * 1.5) var(--motion-easing),
+    border-color calc(var(--motion-duration) * 1.5) var(--motion-easing),
+    color calc(var(--motion-duration) * 1.5) var(--motion-easing) !important;
+}
+
+/* ---- A row or figure growing into its detail (growFrom in view-transition.ts) ---- */
+
+.side-panel,
+.sheet:has(.drill) {
+  view-transition-name: detail;
+}
+
+/* While it grows, the detail's own entrance is not played as well. */
+html.growing .side-panel,
+html.growing .sheet {
+  animation: none;
+}
+
+/* ---- A number counting (CountUp.tsx) ---- */
+
+/* Holds the final value, kept for screen readers, inside the number, so it never sits outside
+   the window while the steps are shown. */
+.count-up {
+  position: relative;
+}

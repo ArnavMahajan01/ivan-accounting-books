@@ -354,6 +354,8 @@ Settings with status cards, the rest of Help from the Admin Dashboard pattern, b
 | 140s | [A More Vibrant Brand Colour](11-demo-9-settings-help-backup/140s-vibrant-brand-colour.md) |
 | 140t | [Bank Statement Files, Bank by Bank](11-demo-9-settings-help-backup/140t-bank-statement-files-by-bank.md) |
 | 140u | [Hover on Everything Clickable, and a Page Fade](11-demo-9-settings-help-backup/140u-hover-and-page-motion.md) |
+| 140v | [Moments of Done, and Smooth Changes of Place](11-demo-9-settings-help-backup/140v-moments-and-smooth-changes.md) |
+| 140w | [Home's Charts, Month by Month](11-demo-9-settings-help-backup/140w-home-charts.md) |
 | 141 | [Demo 9: Settings, Help and Backups](11-demo-9-settings-help-backup/141-demo-9.md) |
 
 ## 12-go-live: Go-Live (142–151)

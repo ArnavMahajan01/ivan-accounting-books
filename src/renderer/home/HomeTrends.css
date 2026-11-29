@@ -1,0 +1,206 @@
+/* Home's charts (spec 140v). Marks wear --color-chart; every word wears a text colour. */
+
+.home-trends {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.home-trends--loading {
+  min-height: 248px;
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface-secondary) 80%, transparent) 50%,
+      transparent 100%
+    )
+    var(--color-surface);
+  background-size: 200% 100%;
+  animation: shimmer calc(var(--motion-duration) * 7) linear infinite;
+}
+
+.home-trends__problem {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.home-trends__charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+
+.trend {
+  /* Holds the screen readers' table (visually-hidden, absolutely placed) inside the chart, so it
+     never sits below the window and makes the whole window scroll. */
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+
+.trend__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.trend__title {
+  font-weight: var(--font-weight-semibold);
+}
+
+.trend__note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.trend__plot {
+  position: relative;
+  min-width: 0;
+}
+
+.trend__plot svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Hairline, solid and recessive; the zero line a step stronger, as the baseline. */
+.trend__grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.trend__zero {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+}
+
+.trend__tick {
+  fill: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.trend__label {
+  fill: var(--color-text-primary);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  animation: arrive var(--motion-duration) var(--motion-easing) calc(var(--motion-duration) * 4)
+    both;
+}
+
+/* The line draws itself left to right, then its wash fades in under it. */
+.trend__line {
+  fill: none;
+  stroke: var(--color-chart);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw calc(var(--motion-duration) * 5) var(--motion-easing) forwards;
+}
+
+.trend__area {
+  fill: color-mix(in srgb, var(--color-chart) 10%, transparent);
+  animation: trend-fade calc(var(--motion-duration) * 2) var(--motion-easing)
+    calc(var(--motion-duration) * 3) both;
+}
+
+@keyframes trend-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The end dot, with a 2px ring in the surface colour. */
+.trend__dot {
+  fill: var(--color-chart);
+  stroke: var(--color-surface);
+  stroke-width: 2;
+  animation: trend-pop calc(var(--motion-duration) * 1.5) var(--motion-easing)
+    calc(var(--motion-duration) * 4.5) both;
+}
+
+.trend__dot--hover {
+  animation: none;
+}
+
+@keyframes trend-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+.trend__dot,
+.trend__bar {
+  transform-box: fill-box;
+}
+
+.trend__dot {
+  transform-origin: center;
+}
+
+.trend__crosshair {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+}
+
+/* Columns grow from the baseline, one after the other. */
+.trend__bar {
+  fill: var(--color-chart);
+  animation: trend-grow calc(var(--motion-duration) * 2.5) var(--motion-easing) both;
+  transition: opacity calc(var(--motion-duration) / 2) var(--motion-easing);
+}
+
+.trend__bar--up {
+  transform-origin: bottom;
+}
+
+.trend__bar--down {
+  transform-origin: top;
+}
+
+@keyframes trend-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* The other columns step back while one is pointed at. */
+.trend svg:has(.trend__bar--hover) .trend__bar:not(.trend__bar--hover) {
+  opacity: 0.45;
+}
+
+.trend__hit {
+  fill: transparent;
+  cursor: default;
+}
+
+.trend__tooltip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - var(--space-3)));
+  pointer-events: none;
+  animation: arrive calc(var(--motion-duration) / 2) var(--motion-easing);
+}
+
+.trend__tooltip-title {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.trend__tooltip-value {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}

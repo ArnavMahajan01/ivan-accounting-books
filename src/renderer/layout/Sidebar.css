@@ -108,6 +108,11 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* The highlight slides from the old page's item to the new one (spec 140v, motion.css). */
+.sidebar__item--current {
+  view-transition-name: sidebar-current;
+}
+
 .sidebar__icon {
   width: var(--size-icon-button);
   height: var(--size-icon-button);

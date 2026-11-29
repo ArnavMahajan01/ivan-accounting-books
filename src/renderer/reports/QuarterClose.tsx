@@ -23,6 +23,8 @@ export function QuarterClose() {
   const [asking, setAsking] = useState(false);
   const [done, setDone] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // Locked just now, on this page: the lock closes on screen (spec 140v).
+  const [justLocked, setJustLocked] = useState(false);
   const view = state.status === 'ready' ? state.value : null;
 
   const lock = async () => {
@@ -34,7 +36,8 @@ export function QuarterClose() {
       setNotice(
         `${view.period.label} is locked. Nothing dated on or before ${formatDateAU(result.value.lockDate)} can change.`,
       );
-      reload();
+      setJustLocked(true);
+      reload({ smooth: true });
     } else setNotice('It could not be locked. A later period may be locked already.');
   };
 
@@ -120,7 +123,12 @@ export function QuarterClose() {
           <li className="close__step">
             <h2>Lock the quarter {view.locked && <span className="close__tick">✓ Locked</span>}</h2>
             {view.locked ? (
-              <p>
+              <p className={justLocked ? 'close__locked close__locked--now' : 'close__locked'}>
+                {justLocked && (
+                  <span className="close__lock-mark" aria-hidden="true">
+                    <Lock className="close__lock-icon" />
+                  </span>
+                )}
                 Locked. Nothing dated on or before {formatDateAU(view.lockDate ?? view.period.to)}{' '}
                 can be added, changed or deleted.
               </p>

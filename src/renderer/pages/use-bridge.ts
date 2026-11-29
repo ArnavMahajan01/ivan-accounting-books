@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BridgeError } from '@shared/bridge-contract';
+import { withViewTransition } from '../motion/view-transition';
 
 export type Loaded<T> =
   | { readonly status: 'loading' }
@@ -31,11 +32,17 @@ export function useBridge<T>(load: () => Promise<BridgeResult<T>>): Loaded<T> {
 export function useBridgeQuery<T>(
   load: () => Promise<BridgeResult<T>>,
   key: string,
-): { readonly state: Loaded<T>; readonly loading: boolean; readonly reload: () => void } {
+): {
+  readonly state: Loaded<T>;
+  readonly loading: boolean;
+  /** Asks again. `smooth` blends the old list into the new one, rows sliding into place (140v). */
+  readonly reload: (options?: { readonly smooth?: boolean }) => void;
+} {
   const [state, setState] = useState<Loaded<T>>({ status: 'loading' });
   const [loading, setLoading] = useState(true);
   const [reloads, setReloads] = useState(0);
   const latest = useRef(0);
+  const smooth = useRef(false);
   const loadRef = useRef(load);
   loadRef.current = load;
 
@@ -45,16 +52,23 @@ export function useBridgeQuery<T>(
     setLoading(true);
     void loadRef.current().then((result) => {
       if (request !== latest.current) return;
-      setLoading(false);
-      setState(
-        result.ok
-          ? { status: 'ready', value: result.value }
-          : { status: 'failed', error: result.error },
-      );
+      const show = () => {
+        setLoading(false);
+        setState(
+          result.ok
+            ? { status: 'ready', value: result.value }
+            : { status: 'failed', error: result.error },
+        );
+      };
+      if (smooth.current) {
+        smooth.current = false;
+        withViewTransition(show);
+      } else show();
     });
   }, [key, reloads]);
 
-  const reload = useCallback(() => {
+  const reload = useCallback((options?: { readonly smooth?: boolean }) => {
+    smooth.current = options?.smooth === true;
     setReloads((n) => n + 1);
   }, []);
   return { state, loading, reload };

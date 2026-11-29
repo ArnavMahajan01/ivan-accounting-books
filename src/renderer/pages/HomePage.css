@@ -95,6 +95,16 @@
 
 .home-skeleton {
   min-height: calc(var(--space-7) * 3);
+  /* A soft light passes over the placeholder while Home loads (spec 140v). */
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface-secondary) 80%, transparent) 50%,
+      transparent 100%
+    )
+    var(--color-surface);
+  background-size: 200% 100%;
+  animation: shimmer calc(var(--motion-duration) * 7) linear infinite;
 }
 
 .home-section__title {

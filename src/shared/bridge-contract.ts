@@ -80,6 +80,7 @@ import {
   type CommitOutcome,
   type CsvPreviewOutcome,
   type HomeSummary,
+  type HomeTrends,
   type AccountEditOutcome,
   type DrillView,
   type LayoutSummary,
@@ -283,6 +284,7 @@ export const bridgeContract = {
   'sample.load': { input: noInput },
   'sample.clear': { input: noInput },
   'home.getSummary': { input: noInput },
+  'home.getTrends': { input: noInput },
   'accounts.list': { input: noInput },
   'transactions.list': { input: transactionFiltersSchema },
   'transactions.get': { input: z.object({ id: idText('ent') }).strict() },
@@ -587,6 +589,7 @@ export interface BridgeResults {
   'sample.load': BooksState;
   'sample.clear': BooksState;
   'home.getSummary': HomeSummary;
+  'home.getTrends': HomeTrends;
   'accounts.list': AccountsView;
   'transactions.list': TransactionsPage;
   /** Null when there is no entry with that id. */

@@ -7,6 +7,7 @@ import { ErrorMessage } from '../components/ErrorMessage';
 import { useImport } from '../import/ImportProvider';
 import { PageToolbar } from '../layout/PageToolbar';
 import { bridge } from '../bridge';
+import { HomeTrends } from '../home/HomeTrends';
 import { GettingStarted } from './GettingStarted';
 import { HomeNumbers } from './HomeNumbers';
 import { NextStepsList } from './NextStepsList';
@@ -85,6 +86,16 @@ function Overview({ summary }: { readonly summary: HomeSummary }) {
   );
 }
 
+/** The overview, then the year's charts under it (spec 140v). */
+function OverviewAndTrends({ summary }: { readonly summary: HomeSummary }) {
+  return (
+    <>
+      <Overview summary={summary} />
+      <HomeTrends />
+    </>
+  );
+}
+
 export function HomePage() {
   const summary = useBridge<HomeSummary>(loadHomeSummary);
   const { start } = useImport();
@@ -118,7 +129,7 @@ export function HomePage() {
         (summary.value.brandNew ? (
           <GettingStarted linesToReview={summary.value.linesToReview.count} />
         ) : (
-          <Overview summary={summary.value} />
+          <OverviewAndTrends summary={summary.value} />
         ))}
     </>
   );

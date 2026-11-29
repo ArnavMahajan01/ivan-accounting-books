@@ -208,6 +208,27 @@ describe('posting (specs 069, 070)', () => {
   });
 });
 
+describe('emptying To review (spec 140v)', () => {
+  it('says All caught up, with how many were posted, once the last line is posted', async () => {
+    const empty: ReviewView = {
+      ...REVIEW,
+      lines: [],
+      waiting: 0,
+      counts: { all: 0, suggested: 0, noSuggestion: 0 },
+    };
+    const list = vi.fn().mockResolvedValueOnce(ok(REVIEW)).mockResolvedValue(ok(empty));
+    installBridge({ 'review.list': list });
+    await open();
+    await userEvent.click(screen.getByRole('button', { name: 'Post all suggested (3)' }));
+    await settle();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    await settle();
+    const done = screen.getByRole('heading', { name: 'All caught up' });
+    expect(done.closest('section')?.textContent).toContain('posted. Nothing is waiting for you.');
+    expect(screen.queryByText('Nothing to review. Import a file from the Bank page.')).toBeNull();
+  });
+});
+
 describe('undo (spec 075)', () => {
   it('Undo takes the last post back', async () => {
     const api = installBridge();

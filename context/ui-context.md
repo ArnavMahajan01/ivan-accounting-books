@@ -313,9 +313,11 @@ Built at spec 047 (2026-11-23).
 
 ## Motion
 
-- About 0.2 seconds, ease-out, only in answer to an action: a sheet rising, a row leaving To review, a count changing.
-- Nothing loops. Reports, exports and anything printed are never animated.
-- Reduced motion removes movement and keeps simple fades.
+- About 0.2 seconds (`--motion-duration`), ease-out, only in answer to an action: a sheet rising, a row leaving To review, a count changing.
+- **Moments of done** may take up to about a second (multiples of the token, spec 140v, the author's request on 2026-11-29): a tick drawing when To review is emptied, an account reconciled or a file imported; the lock closing on a quarter; Home's charts drawing in; numbers counting to a new value (Home's four, a report's totals, the reconcile difference).
+- **Changes of place** use the browser's View Transitions (`src/renderer/motion/view-transition.ts`): the sidebar's highlight slides, a page fades and rises, a row grows into its panel and a figure into its lines, rows slide up when one leaves To review.
+- Nothing loops, except the soft light passing over a loading placeholder (140v). Exports and anything printed are never animated; on screen, a report's totals count only when its figures change.
+- Reduced motion removes movement and keeps simple fades: the token becomes 1ms, view transitions and counting are skipped.
 
 ## Accessibility
 

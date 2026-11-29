@@ -18,6 +18,7 @@ import { checkBooks, NOT_OPEN } from '@services/check-books';
 import { dataStatus } from '@services/data-status';
 import { getBankView, getReviewCount } from '@services/get-bank-view';
 import { getHomeSummary } from '@services/get-home-summary';
+import { getHomeTrends } from '@services/get-home-trends';
 import {
   commitImport,
   importPreviewView,
@@ -367,6 +368,7 @@ export function createHandlers({
     'sample.load': () => changed(books.loadSample()),
     'sample.clear': () => changed(books.clearSample()),
     'home.getSummary': () => open((store) => ok(getHomeSummary({ db: store.db, clock }))),
+    'home.getTrends': () => open((store) => ok(getHomeTrends({ db: store.db, clock }))),
     'accounts.list': () => open((store) => ok(listAccountsWithBalances({ db: store.db, clock }))),
     'transactions.list': (filters) =>
       open((store) => {

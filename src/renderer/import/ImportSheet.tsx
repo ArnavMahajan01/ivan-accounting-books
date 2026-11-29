@@ -21,6 +21,7 @@ import {
 import { bridge } from '../bridge';
 import { useBooksState } from '../books-state';
 import './ImportSheet.css';
+import { DoneCheck } from '../motion/DoneCheck';
 
 /** "9 lines were posted by your rules", with Undo for all of them (spec 081). */
 function RulesPostedNote({ lineIds }: { readonly lineIds: readonly string[] }) {
@@ -256,6 +257,12 @@ export function ImportSheet({ step, onClose, onConfirm, onChooseAnother }: Impor
             </>
           }
         >
+          {outcome.added > 0 && (
+            // The file is in: a tick draws itself, and the sidebar's count bumps (spec 140v).
+            <div className="import-sheet__done">
+              <DoneCheck />
+            </div>
+          )}
           <ul className="import-sheet__plain">
             <li>
               From <strong>{outcome.accountName}</strong>.

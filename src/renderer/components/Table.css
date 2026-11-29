@@ -115,6 +115,20 @@
   background: var(--color-surface-secondary);
 }
 
+/* A soft light passes over the placeholders while the rows load (spec 140v, motion.css). Under
+   reduced motion the token makes it one still frame. */
+.table__skeleton {
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-surface) 75%, transparent) 50%,
+      transparent 100%
+    )
+    var(--color-surface-secondary);
+  background-size: 200% 100%;
+  animation: shimmer calc(var(--motion-duration) * 7) linear infinite;
+}
+
 /* A heading row for a group of rows, such as an account type. It is not sticky: only the column
    headings are. */
 .table .table__group th {

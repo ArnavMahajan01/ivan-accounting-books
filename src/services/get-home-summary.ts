@@ -36,6 +36,21 @@ export const AVAILABLE_NEXT_STEPS: ReadonlySet<NextStepId> = new Set<NextStepId>
   'invoices-overdue',
 ]);
 
+/**
+ * The ledger accounts of his active bank accounts that hold money (an asset), not a credit card's,
+ * whose balance is what he owes (spec 140g). Home's bank balance and its chart use these.
+ */
+export function moneyInBankAccountIds(ctx: TodayContext): readonly string[] {
+  const assetIds = new Set(
+    listAccounts(ctx.db)
+      .filter((a) => a.type === 'asset')
+      .map((a) => a.id as string),
+  );
+  return listBankAccounts(ctx.db)
+    .filter((b) => b.active && assetIds.has(b.ledgerAccountId))
+    .map((b) => b.ledgerAccountId);
+}
+
 export function getHomeSummary(ctx: TodayContext): HomeSummary {
   const today = ctx.clock.today();
   const business = getBusiness(ctx.db);
@@ -50,14 +65,9 @@ export function getHomeSummary(ctx: TodayContext): HomeSummary {
   );
   const banks = listBankAccounts(ctx.db).filter((b) => b.active);
   // Money in the bank only: a credit card's balance is what he owes, not money he has (spec 140g).
-  const assetIds = new Set(
-    listAccounts(ctx.db)
-      .filter((a) => a.type === 'asset')
-      .map((a) => a.id as string),
-  );
-  const bankOnly = banks.filter((b) => assetIds.has(b.ledgerAccountId));
+  const bankOnly = moneyInBankAccountIds(ctx);
   const bankBalance = bankOnly.reduce(
-    (sum, b) => addCents(sum, totals.get(b.ledgerAccountId) ?? ZERO_CENTS),
+    (sum, id) => addCents(sum, totals.get(id) ?? ZERO_CENTS),
     ZERO_CENTS,
   );
 

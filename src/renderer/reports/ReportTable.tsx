@@ -4,6 +4,8 @@
 import { formatCents } from '@shared/money';
 import type { Drill, ReportRequest, ReportView } from '@shared/reports';
 import { percentText } from '@shared/percent';
+import { CountUpAmount } from '../motion/CountUp';
+import { growFrom } from '../motion/view-transition';
 
 export function ReportTable({
   view,
@@ -47,7 +49,9 @@ export function ReportTable({
                     : (event) => {
                         if ((event.target as HTMLElement).closest('button, input, a') !== null)
                           return;
-                        onDrill(drill, row.label);
+                        growFrom(event.currentTarget.querySelector('.report__figure'), () => {
+                          onDrill(drill, row.label);
+                        });
                       }
                 }
               >
@@ -77,14 +81,25 @@ export function ReportTable({
                       return (
                         <td key={column?.key ?? i} className="report__n">
                           {cell.drill === null ? (
-                            <span className="amount">{formatCents(cell.cents)}</span>
+                            row.kind === 'total' || row.kind === 'grand' ? (
+                              // Totals count to a new period's figure (spec 140v).
+                              <CountUpAmount cents={cell.cents} />
+                            ) : (
+                              <span className="amount">{formatCents(cell.cents)}</span>
+                            )
                           ) : (
                             <button
                               type="button"
                               className="report__figure amount"
                               aria-label={`${formatCents(cell.cents)}, ${row.label}, ${column?.label ?? ''}: see the lines`}
-                              onClick={() => {
-                                if (cell.drill !== null) onDrill(cell.drill, row.label);
+                              onClick={(event) => {
+                                const { drill } = cell;
+                                // The figure grows into its lines (spec 140v).
+                                if (drill !== null) {
+                                  growFrom(event.currentTarget, () => {
+                                    onDrill(drill, row.label);
+                                  });
+                                }
                               }}
                             >
                               {formatCents(cell.cents)}

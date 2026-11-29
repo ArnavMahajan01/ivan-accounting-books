@@ -1,5 +1,6 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { findShortcutById, formatShortcut, shortcutForPage } from '@shared/shortcuts';
+import { useChanges } from '../motion/use-changes';
 import { ROUTES, routeHref, type RouteId, type RouteInfo } from '../routes';
 import './Sidebar.css';
 import { tourAnchor } from '../walkthrough/tour-anchors';
@@ -31,6 +32,8 @@ function Item({
   const Icon = route.icon;
   const shortcut = shortcutForPage(route.id);
   const showCount = count !== undefined && count > 0;
+  // The badge bumps when its number changes, such as after an import (spec 140v).
+  const bumps = useChanges(count);
   return (
     <li>
       <a
@@ -47,7 +50,14 @@ function Item({
       >
         <Icon aria-hidden="true" className="sidebar__icon" />
         {!collapsed && <span className="sidebar__label">{route.label}</span>}
-        {showCount && !collapsed && <span className="sidebar__count">{count}</span>}
+        {showCount && !collapsed && (
+          <span
+            key={bumps}
+            className={bumps === 0 ? 'sidebar__count' : 'sidebar__count motion-bump'}
+          >
+            {count}
+          </span>
+        )}
         {showCount && collapsed && <span className="sidebar__dot" aria-hidden="true" />}
       </a>
     </li>

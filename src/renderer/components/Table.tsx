@@ -60,6 +60,16 @@ export interface TableProps<Row> {
   readonly onRowKeyDown?: (event: KeyboardEvent<HTMLTableRowElement>, row: Row) => void;
   /** An extra class for a row, such as one that is leaving the table. */
   readonly rowClassName?: (row: Row) => string | undefined;
+  /**
+   * Gives each row its own view-transition name, so when rows leave, the rest slide into place
+   * instead of jumping (spec 140v). Only for short lists that change in place, such as To review.
+   */
+  readonly rowsSlide?: boolean;
+}
+
+/** A row's view-transition name: its key, kept to the characters a name may hold. */
+function slideName(key: string): string {
+  return `row-${key.replace(/[^\w-]/g, '_')}`;
 }
 
 function compare(a: string | number, b: string | number): number {
@@ -83,6 +93,7 @@ export function Table<Row>({
   groupBy,
   onRowKeyDown: onOtherKey,
   rowClassName,
+  rowsSlide = false,
 }: TableProps<Row>) {
   const [sort, setSort] = useState(initialSort);
   const [focusIndex, setFocusIndex] = useState(0);
@@ -264,6 +275,8 @@ export function Table<Row>({
                       ref={(el) => {
                         rowRefs.current[index] = el;
                       }}
+                      data-row-key={key}
+                      style={rowsSlide ? { viewTransitionName: slideName(key) } : undefined}
                       tabIndex={index === Math.min(focusIndex, sorted.length - 1) ? 0 : -1}
                       aria-selected={selection === undefined ? undefined : isSelected}
                       aria-current={key === activeRowKey ? 'true' : undefined}
