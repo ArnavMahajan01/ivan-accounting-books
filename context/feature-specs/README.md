@@ -352,6 +352,7 @@ Settings with status cards, the rest of Help from the Admin Dashboard pattern, b
 | 140q | [Each Workbook Remembers Which Google Project Published It](11-demo-9-settings-help-backup/140q-workbook-project.md) |
 | 140r | [The App's Name and Icon: Plumb](11-demo-9-settings-help-backup/140r-name-and-icon-plumb.md) |
 | 140s | [A More Vibrant Brand Colour](11-demo-9-settings-help-backup/140s-vibrant-brand-colour.md) |
+| 140t | [Bank Statement Files, Bank by Bank](11-demo-9-settings-help-backup/140t-bank-statement-files-by-bank.md) |
 | 141 | [Demo 9: Settings, Help and Backups](11-demo-9-settings-help-backup/141-demo-9.md) |
 
 ## 12-go-live: Go-Live (142–151)

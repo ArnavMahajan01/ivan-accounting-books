@@ -1,7 +1,7 @@
 // Spec 139a: the app reads statement files from any bank (decisions/any-bank.md), so the screens
 // and the import path never name one bank. A bank's name is data: the bank account's own `bank`.
 // Allowed: comments, the invented sample data and test helpers, and the list of banks offered as
-// suggestions when adding a bank account.
+// suggestions when adding a bank account, and the bank-by-bank steps for a statement file (140t).
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 const ALLOWED = new Set([
   'src/renderer/settings/BankAccountsCard.tsx',
+  'src/renderer/settings/bank-files.ts',
   'src/renderer/test-bridge.ts',
   'src/services/test-review-books.ts',
 ]);

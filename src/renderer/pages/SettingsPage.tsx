@@ -9,6 +9,9 @@ import { AdminDashboardCard } from '../invoices/AdminDashboardCard';
 import { AppearanceCard } from '../settings/AppearanceCard';
 import { BackupsCard, daysSince } from '../settings/BackupsCard';
 import { BankAccountsCard } from '../settings/BankAccountsCard';
+import { BankFilesCard } from '../settings/BankFilesCard';
+import { BankFilesPage } from '../settings/BankFilesPage';
+import { isBankFilesHash } from '../settings/bank-files';
 import { BusinessCard } from '../settings/BusinessCard';
 import { GoogleCard } from '../sheets/GoogleCard';
 import { useGoogleState } from '../sheets/google-state';
@@ -103,10 +106,15 @@ function AboutCard() {
   );
 }
 
-/** Settings, or the privacy policy or terms when the address names one (`#/settings/privacy`). */
+/**
+ * Settings, or a page under it when the address names one: the privacy policy or terms
+ * (`#/settings/privacy`), or the bank statement files (`#/settings/bank-files`, spec 140t).
+ */
 export function SettingsPage() {
-  const legal = legalIdFromHash(useHash());
-  return legal === null ? <SettingsCards /> : <LegalReader key={legal} id={legal} />;
+  const hash = useHash();
+  const legal = legalIdFromHash(hash);
+  if (legal !== null) return <LegalReader key={legal} id={legal} />;
+  return isBankFilesHash(hash) ? <BankFilesPage /> : <SettingsCards />;
 }
 
 function SettingsCards() {
@@ -157,6 +165,7 @@ function SettingsCards() {
       problem: bankProblem,
       node: <BankAccountsCard view={bankView} onChanged={changed} />,
     },
+    { id: 'bank-files', problem: null, node: <BankFilesCard /> },
     { id: 'admin', problem: null, node: <AdminDashboardCard /> },
     { id: 'appearance', problem: null, node: <AppearanceCard /> },
     { id: 'about', problem: null, node: <AboutCard /> },

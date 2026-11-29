@@ -26,7 +26,8 @@ function showDate(text: string): string {
   return date.ok ? formatDateAU(date.value) : text;
 }
 
-function LinkLine({ link }: { readonly link: LegalLink }) {
+/** A page outside the app, shown as an address to copy (also used by spec 140t). */
+export function LinkLine({ link }: { readonly link: LegalLink }) {
   const [copied, setCopied] = useState<boolean | null>(null);
   const copy = async () => {
     const result = await bridge()['app.copyText']({ text: link.url });

@@ -50,6 +50,7 @@ const PAGES = [
   ['settings', '#/settings'],
   ['privacy', '#/settings/privacy'],
   ['terms', '#/settings/terms'],
+  ['bank-files', '#/settings/bank-files'],
   ['help', '#/help'],
   ['help-guide', '#/help/import-a-bank-statement'],
 ] as const;

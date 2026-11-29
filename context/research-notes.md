@@ -69,6 +69,19 @@ What each bank's own help pages say it exports. Searched on 2026-11-28; official
 
 **What this means:** OFX alone does not cover the big banks. CommBank needs CSV, and NAB CSV or QIF. CSV with a column map (specs 139c to 139e) is the route that covers every bank. A QIF reader would be a further, smaller spec if a bank offers nothing better; it is not scheduled.
 
+**Steps by bank, checked 2026-11-29 (spec 140t).** Shown in Settings, Bank statement files (`src/renderer/settings/bank-files.ts`), each with its source and date:
+
+- **CommBank:** the new NetBank reaches customers from September 2026 (CommBank newsroom). On a computer: open the account, Export; Advanced search for dates; CSV, Export transactions. The CommBank app cannot export. CommBiz (business) has its own transaction reports.
+- **NAB:** up to two years, as CSV or QIF (NAB's page). NAB Connect: Account transaction reports, Export, CSV, PDF or QIF; its CSV leaves out some details of fast and international payments.
+- **ANZ (Australia):** "Export transactions from the last 2 years (only available for open accounts)" on the statement copy page. An older ANZ page offers Excel (.xls) or CSV. OFX is listed only on ANZ New Zealand's page.
+- **Suncorp:** Transaction History, choose the account and period, Search, Download Transactions: CSV, OFX, QIF or ASCII, for lines not yet on a printed statement.
+- **Macquarie Business Online:** a transaction search exported as CSV (several accounts) or QIF (one at a time).
+- **Bendigo Bank:** Extended CSV, Microsoft Money (OFC) and two QIF formats. OFX not on Bendigo's own page.
+- **BOQ:** a transaction history export to .dat, .csv or .qif; only the lines shown on screen are exported.
+- **Not found on the banks' own pages:** St.George, Bank of Melbourne, BankSA and ING. They are covered by "Another bank" until checked.
+
+**CSV to OFX converters (looked at 2026-11-29; not shown in the app, at the author's request).** csv2ofx (Python, MIT, command line), ofxstatement (Python, a plugin per bank), and a few old or unlicensed desktop and web tools. None is suggested to the client: the app reads CSV directly, the command-line tools need Python and per-bank settings, and a web converter would send his bank file to someone else. Sources: https://pypi.org/project/csv2ofx/, https://github.com/kedder/ofxstatement.
+
 ## Open Banking (Consumer Data Right)
 
 Read on 2026-11-21 from cdr.gov.au, oaic.gov.au, basiq.io and fiskil.com search results.
@@ -114,6 +127,12 @@ From general knowledge. Each is checked on ato.gov.au at the spec that uses it, 
 - Apps Script Protection: https://developers.google.com/apps-script/reference/spreadsheet/protection
 - Sheets API scopes: https://developers.google.com/sheets/api/scopes
 - CommBank, "Features you can access another way" (OFX and QIF export removed): https://www.commbank.com.au/digital-banking/new-netbank/feature-changes.html (2026-11-28)
+- CommBank, new NetBank from September 2026: https://www.commbank.com.au/articles/newsroom/2026/09/netbank_next_refresh.html (2026-11-29)
+- ANZ, order a statement copy and export transactions: https://www.anz.com.au/support/help/how-to/order-statement-copy (2026-11-29)
+- Suncorp, transaction information for accounting software: https://www.suncorp.com.au/banking/faqs/business-banking/internet-banking/transaction-information-for-accounting-software.html (2026-11-29)
+- Macquarie, export transactions as CSV or QIF: https://macquarie.com.au/help/business/manage-your-accounts/statements-and-transactions/export-transactions-as-csv-or-qif-files.html (2026-11-29)
+- Bendigo Bank, e-banking accounts: https://www.bendigobank.com.au/support/e-banking/accounts/ (2026-11-29)
+- BOQ, accounting package integration: https://www.boq.com.au/help-and-support/online-banking/ob-faqs-and-support/faq-accounting-package (2026-11-29)
 - NAB, "Access your transaction history": https://nab.com.au/ib-content/help/account-information/transaction-history/export-transaction-history-information (2026-11-28)
 - NAB Connect, account transaction reports: https://www.nab.com.au/business/online-banking/nab-connect/help/reports/balances-transactions/account-transaction-reports (2026-11-28)
 - Suncorp, download statements into other file types: https://www.suncorpbank.com.au/help-support/faqs/business-banking/accounts/download-statements-into-other-file-type.html (2026-11-28)

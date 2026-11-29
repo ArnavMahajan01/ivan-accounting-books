@@ -1,0 +1,144 @@
+/* Bank statement files, bank by bank (spec 140t), on the Help reader's surface. */
+
+.bank-files > * {
+  max-width: calc(var(--size-reading-width) + 14rem);
+  margin-inline: auto;
+}
+
+.bank-files__header {
+  padding-bottom: var(--space-2);
+}
+
+.bank-files__every {
+  padding: var(--space-1) var(--space-4) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-secondary);
+}
+
+.bank-files__every .help-reader__heading {
+  margin-top: var(--space-3);
+}
+
+.bank-files__lines {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.bank-files__line {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.bank-files__line-icon {
+  flex-shrink: 0;
+  width: var(--size-icon-inline);
+  height: var(--size-icon-inline);
+  margin-top: calc((1lh - var(--size-icon-inline)) / 2);
+}
+
+.bank-files__lines--do .bank-files__line-icon {
+  color: var(--color-success);
+}
+
+.bank-files__lines--watch .bank-files__line-icon {
+  color: var(--color-warning);
+}
+
+.bank-files__body {
+  display: grid;
+  grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.bank-files__banks {
+  border-inline-end: 1px solid var(--color-border);
+  padding-inline-end: var(--space-3);
+}
+
+.bank-files__bank-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: sticky;
+  top: 0;
+}
+
+.bank-files__bank {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color calc(var(--motion-duration) / 2) var(--motion-easing);
+}
+
+.bank-files__bank:hover {
+  background: var(--color-surface-secondary);
+}
+
+.bank-files__bank[aria-current='true'] {
+  background: var(--color-surface-secondary);
+  color: var(--color-brand);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: inset 3px 0 0 var(--color-brand);
+}
+
+.bank-files__bank:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.bank-files__panel {
+  min-width: 0;
+  animation: bank-files-in var(--motion-duration) var(--motion-easing);
+}
+
+.bank-files__panel:focus {
+  /* The panel takes focus after a bank is chosen, for screen readers; it is not a control. */
+  outline: none;
+}
+
+@keyframes bank-files-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.bank-files__bank-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bank-files__choose {
+  margin: 0 0 var(--space-1);
+}
+
+.bank-files__offers {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.bank-files__subheading {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bank-files__checked {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
