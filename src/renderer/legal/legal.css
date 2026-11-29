@@ -145,3 +145,8 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-label);
 }
+
+.legal__contents-item:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}

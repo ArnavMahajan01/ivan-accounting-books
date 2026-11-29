@@ -133,3 +133,8 @@
      the row, so the mark is not the only way to tell which it is. */
   background: color-mix(in srgb, var(--color-brand) 10%, var(--color-surface));
 }
+
+/* A sortable column's heading deepens on hover, so it reads as a control (spec 140u). */
+.table__sort:hover {
+  color: var(--color-link-hover);
+}

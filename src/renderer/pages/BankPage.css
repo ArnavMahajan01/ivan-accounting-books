@@ -140,3 +140,10 @@
   overflow: auto;
   font-size: var(--font-size-label);
 }
+
+/* Hover (spec 140u): a deeper brand and an underline, as every text link in the app. */
+.bank__link:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

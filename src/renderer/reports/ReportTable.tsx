@@ -32,65 +32,83 @@ export function ReportTable({
           </tr>
         </thead>
         <tbody>
-          {view.rows.map((row) => (
-            <tr key={row.key} className={`report__row report__row--${row.kind}`}>
-              <th scope="row">
-                {row.code !== null && <span className="report__code">{row.code} </span>}
-                {row.label}
-              </th>
-              {row.cells.map((cell, i) => {
-                const column = view.columns[i];
-                const own = i >= ownStart ? request.ownColumns[i - ownStart] : undefined;
-                if (own?.kind === 'notes' && row.kind === 'account' && onNote !== undefined) {
-                  return (
-                    <td key={column?.key ?? i}>
-                      <input
-                        className="review-field report__note"
-                        aria-label={`${own.name} for ${row.label}`}
-                        value={own.notes[row.key] ?? ''}
-                        onChange={(e) => {
-                          onNote(i - ownStart, row.key, e.target.value);
-                        }}
-                      />
-                    </td>
-                  );
+          {view.rows.map((row) => {
+            // A click anywhere on a row opens its first figure's lines (spec 140u). The figure
+            // itself stays the button, for the keyboard and screen readers.
+            const firstDrill = row.cells.find((c) => c.kind === 'money' && c.drill !== null);
+            const drill = firstDrill?.kind === 'money' ? firstDrill.drill : null;
+            return (
+              <tr
+                key={row.key}
+                className={`report__row report__row--${row.kind}${drill === null ? '' : ' report__row--drill'}`}
+                onClick={
+                  drill === null
+                    ? undefined
+                    : (event) => {
+                        if ((event.target as HTMLElement).closest('button, input, a') !== null)
+                          return;
+                        onDrill(drill, row.label);
+                      }
                 }
-                switch (cell.kind) {
-                  case 'money':
+              >
+                <th scope="row">
+                  {row.code !== null && <span className="report__code">{row.code} </span>}
+                  {row.label}
+                </th>
+                {row.cells.map((cell, i) => {
+                  const column = view.columns[i];
+                  const own = i >= ownStart ? request.ownColumns[i - ownStart] : undefined;
+                  if (own?.kind === 'notes' && row.kind === 'account' && onNote !== undefined) {
                     return (
-                      <td key={column?.key ?? i} className="report__n">
-                        {cell.drill === null ? (
-                          <span className="amount">{formatCents(cell.cents)}</span>
-                        ) : (
-                          <button
-                            type="button"
-                            className="report__figure amount"
-                            aria-label={`${formatCents(cell.cents)}, ${row.label}, ${column?.label ?? ''}: see the lines`}
-                            onClick={() => {
-                              if (cell.drill !== null) onDrill(cell.drill, row.label);
-                            }}
-                          >
-                            {formatCents(cell.cents)}
-                          </button>
-                        )}
+                      <td key={column?.key ?? i}>
+                        <input
+                          className="review-field report__note"
+                          aria-label={`${own.name} for ${row.label}`}
+                          value={own.notes[row.key] ?? ''}
+                          onChange={(e) => {
+                            onNote(i - ownStart, row.key, e.target.value);
+                          }}
+                        />
                       </td>
                     );
-                  case 'percent':
-                    return (
-                      <td key={column?.key ?? i} className="report__n">
-                        {percentText(cell.bp)}
-                      </td>
-                    );
-                  case 'text':
-                    return <td key={column?.key ?? i}>{cell.text}</td>;
-                  case 'flag':
-                    return <td key={column?.key ?? i}>{cell.on ? 'Over' : ''}</td>;
-                  case 'empty':
-                    return <td key={column?.key ?? i} />;
-                }
-              })}
-            </tr>
-          ))}
+                  }
+                  switch (cell.kind) {
+                    case 'money':
+                      return (
+                        <td key={column?.key ?? i} className="report__n">
+                          {cell.drill === null ? (
+                            <span className="amount">{formatCents(cell.cents)}</span>
+                          ) : (
+                            <button
+                              type="button"
+                              className="report__figure amount"
+                              aria-label={`${formatCents(cell.cents)}, ${row.label}, ${column?.label ?? ''}: see the lines`}
+                              onClick={() => {
+                                if (cell.drill !== null) onDrill(cell.drill, row.label);
+                              }}
+                            >
+                              {formatCents(cell.cents)}
+                            </button>
+                          )}
+                        </td>
+                      );
+                    case 'percent':
+                      return (
+                        <td key={column?.key ?? i} className="report__n">
+                          {percentText(cell.bp)}
+                        </td>
+                      );
+                    case 'text':
+                      return <td key={column?.key ?? i}>{cell.text}</td>;
+                    case 'flag':
+                      return <td key={column?.key ?? i}>{cell.on ? 'Over' : ''}</td>;
+                    case 'empty':
+                      return <td key={column?.key ?? i} />;
+                  }
+                })}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

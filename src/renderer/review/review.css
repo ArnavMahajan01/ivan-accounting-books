@@ -355,3 +355,13 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-label);
 }
+
+.review__link:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.split__remove:hover {
+  background: var(--color-hover);
+  color: var(--color-error);
+}

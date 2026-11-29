@@ -64,6 +64,19 @@ describe('a report (specs 090, 093)', () => {
     expect(within(sheet).getByRole('button', { name: 'Open in Transactions' })).not.toBeNull();
   });
 
+  it('a click on the account name opens the same lines; a total row is not clickable (140u)', async () => {
+    await at(reportHref(plainRequest('profit-and-loss')));
+    const table = screen.getByRole('table', { name: 'Profit and loss' });
+    const row = within(table).getByText('Materials and supplies').closest('tr');
+    expect(row?.className).toContain('report__row--drill');
+    expect(within(table).getByText('Net profit').closest('tr')?.className).not.toContain(
+      'report__row--drill',
+    );
+    await userEvent.click(within(table).getByText('Materials and supplies'));
+    await settle();
+    expect(screen.getByRole('dialog').textContent).toContain('$9,812.40');
+  });
+
   it('Publish to Google Sheets opens the preview of this report (spec 110)', async () => {
     const api = installBridge();
     await at(reportHref(plainRequest('profit-and-loss')));

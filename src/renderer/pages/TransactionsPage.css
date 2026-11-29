@@ -183,3 +183,8 @@
   outline-offset: 2px;
   border-radius: var(--radius-control);
 }
+
+.transactions__change:hover {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}

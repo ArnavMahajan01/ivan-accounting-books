@@ -32,6 +32,10 @@
   --color-warning: #b45309;
   --color-error: #b3261e;
   --color-focus-ring: var(--color-brand);
+  /* Hover (spec 140u): a light brand tint behind a row or tab, and a deeper brand for a text link.
+     Worked out from the brand and surface, so the dark theme follows by itself. */
+  --color-hover: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface));
+  --color-link-hover: color-mix(in srgb, var(--color-brand) 72%, var(--color-text-primary));
   --shadow-raised: 0 8px 24px rgb(21 22 58 / 0.16);
   --color-scrim: rgb(21 22 58 / 0.24);
 
