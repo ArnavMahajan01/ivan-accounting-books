@@ -11,19 +11,19 @@
       ],
       "steps": [
         {
-          "text": "Make the project: click Open in browser, name it Accounting Books, and click Create. Do not add billing or a payment card. Nothing here costs money."
+          "text": "Make the project: click Open in browser, name it Plumb, and click Create. Do not add billing or a payment card. Nothing here costs money."
         },
         {
           "text": "Turn on Drive and Sheets: click Open Drive API and Enable, then Open Sheets API and Enable. Turn on nothing else."
         },
         {
-          "text": "Describe the app to Google: app name Accounting Books, your email. Choose Internal if your business has Google Workspace, otherwise External, and add your own email under Test users. Do not click Publish app."
+          "text": "Describe the app to Google: app name Plumb, your email. Choose Internal if your business has Google Workspace, otherwise External, and add your own email under Test users. Do not click Publish app."
         },
         {
           "text": "Allow only the app's own files: on the Data access page, click Add or remove scopes, paste the permission the app copies for you, and save. Do not add the ones without .file: they would let the app see every file in your Drive."
         },
         {
-          "text": "Make the app's key: on the Clients page, click Create client, choose Desktop app, name it Accounting Books, and click Create."
+          "text": "Make the app's key: on the Clients page, click Create client, choose Desktop app, name it Plumb, and click Create."
         },
         {
           "text": "Paste the Client ID and Client secret into the app, and click Save. They stay hidden as you paste, and the app keeps them encrypted on your Mac. It never shows them again, not even to you. Do not email them or put them in a document."
@@ -43,13 +43,13 @@
           "text": "Your web browser opens Google's sign-in page. Sign in with the same business account you made the project with. If you chose External, Google says it has not verified the app: that is expected, because the app is yours, so click Continue."
         },
         {
-          "text": "Google asks whether Accounting Books may see, edit, create and delete only the Google Drive files you use with this app. Leave that ticked, and allow it. The app cannot see any of your other files."
+          "text": "Google asks whether Plumb may see, edit, create and delete only the Google Drive files you use with this app. Leave that ticked, and allow it. The app cannot see any of your other files."
         },
         {
           "text": "Go back to the app. The Google card says Connected as, with your email address.",
           "image": {
             "file": "google-connected.png",
-            "description": "The Google card in Settings with sample data: Connected as owner@example.com, a sentence saying published sheets go in the Accounting Books folder in your Google Drive, a Disconnect button, and a tick box to open sheets inside the app."
+            "description": "The Google card in Settings with sample data: Connected as owner@example.com, a sentence saying published sheets go in the Plumb folder in your Google Drive, a Disconnect button, and a tick box to open sheets inside the app."
           }
         }
       ]

@@ -134,7 +134,7 @@ describe('the "Sample data" label', () => {
     render(<App />);
     await settle();
     expect(
-      within(screen.getByRole('complementary', { name: 'Sidebar' })).getByText('Accounting Books'),
+      within(screen.getByRole('complementary', { name: 'Sidebar' })).getByText('Plumb'),
     ).not.toBeNull();
   });
 

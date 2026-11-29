@@ -43,7 +43,7 @@ describe('the Mac menu', () => {
     const template = build(false, openPage);
     const help = (template.find((m) => m.role === 'help')?.submenu ??
       []) as MenuItemConstructorOptions[];
-    expect(help.map((i) => [i.label, i.accelerator])).toEqual([['Accounting Books Help', 'Cmd+?']]);
+    expect(help.map((i) => [i.label, i.accelerator])).toEqual([['Plumb Help', 'Cmd+?']]);
     (help[0]?.click as () => void)();
     expect(openPage).toHaveBeenCalledWith('help');
   });

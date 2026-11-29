@@ -15,7 +15,7 @@ import {
   session,
   shell,
 } from 'electron';
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { bundledMigrations, openStore, type OpenError, type Store } from '@data/database';
@@ -173,7 +173,7 @@ function createWindow(): void {
     minWidth: MIN_WIDTH,
     minHeight: MIN_HEIGHT,
     show: false,
-    title: 'Accounting Books',
+    title: 'Plumb',
     webPreferences: {
       preload: preloadPath,
       contextIsolation: true,
@@ -253,6 +253,13 @@ if (refusedFlags.length > 0) {
   });
   lockDownContents();
   void app.whenReady().then(() => {
+    // The packaged app takes its icon from the .icns in electron-builder.yml. A development run is
+    // the plain Electron binary, so its Dock icon is set here (spec 140r). The menu bar still says
+    // "Electron" in development: macOS takes that from the binary's own name.
+    const devIcon = join(app.getAppPath(), 'resources', 'plumb-dock.png');
+    if (!app.isPackaged && process.platform === 'darwin' && existsSync(devIcon)) {
+      app.dock?.setIcon(devIcon);
+    }
     Menu.setApplicationMenu(
       Menu.buildFromTemplate(
         menuTemplate({ development: !app.isPackaged, openPage: openPageInWindow }),
@@ -409,7 +416,7 @@ if (refusedFlags.length > 0) {
                 : await dialog.showOpenDialog(mainWindow, options);
             const parent = chosen.canceled ? null : (chosen.filePaths[0] ?? null);
             if (parent === null) return null;
-            const name = `Accounting Books export ${localStampOf(new Date())}`;
+            const name = `Plumb export ${localStampOf(new Date())}`;
             const folder = join(parent, name);
             mkdirSync(folder);
             for (const file of files) {

@@ -27,11 +27,11 @@ const money = (cents: number) => csvAmount(asCents(cents));
 const day = (date: string | null) => (date === null ? '' : formatDateAU(date as CalendarDate));
 const text = (value: string | null | undefined) => csvText(value ?? '');
 
-const README = `Accounting Books: all your data
+const README = `Plumb: all your data
 ================================
 
 These files hold everything in your books, so you can open them in Numbers, Excel or Google
-Sheets, or bring them into other accounting software. They were written by Accounting Books on
+Sheets, or bring them into other accounting software. They were written by Plumb on
 your Mac; nothing was sent anywhere.
 
 Amounts are plain numbers with two decimals and no dollar sign. Dates are day/month/year. A text

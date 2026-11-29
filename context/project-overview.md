@@ -1,4 +1,4 @@
-# Accounting Books
+# Plumb (formerly Accounting Books)
 
 Working title, taken from the project folder name on 2026-11-21. The real name is client question 15.
 

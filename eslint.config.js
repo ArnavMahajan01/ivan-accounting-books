@@ -53,6 +53,7 @@ export default tseslint.config(
       'out/',
       'dist/',
       'release/',
+      '.dev-app/',
       'coverage/',
       'context/',
       'wireframe/',

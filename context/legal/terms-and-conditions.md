@@ -2,7 +2,7 @@
 
 <!-- Made from src/renderer/legal/legal-documents.ts. Change the text there, then run: npx vitest run -u src/renderer/legal -->
 
-Accounting Books, Arnav Mahajan, independent developer, Australia
+Plumb, Arnav Mahajan, independent developer, Australia
 
 Status: Draft for review  
 Version: 2026-11-29.1  
@@ -10,13 +10,13 @@ Last updated: 2026-11-29
 Effective: not yet, draft for review  
 Contact: arnav.01m@gmail.com
 
-The terms for using Accounting Books, the Mac bookkeeping app made by Arnav Mahajan. A written agreement for your project comes before these general terms, and the law comes before both.
+The terms for using Plumb, the Mac bookkeeping app made by Arnav Mahajan. A written agreement for your project comes before these general terms, and the law comes before both.
 
 ### 1. About these terms
 
-These terms are between Arnav Mahajan, an independent software developer based in Australia (“I”, “me”, “the developer”), and the business that uses Accounting Books, with the people it lets use the app for the business (“you”). Contact: arnav.01m@gmail.com.
+These terms are between Arnav Mahajan, an independent software developer based in Australia (“I”, “me”, “the developer”), and the business that uses Plumb, with the people it lets use the app for the business (“you”). Contact: arnav.01m@gmail.com.
 
-They cover the Accounting Books app for the Mac, its Help and guides, these documents, and any updates I supply (together, “the app”). The Privacy policy, in the same place in Settings, explains what happens to information, and forms part of these terms.
+They cover the Plumb app for the Mac, its Help and guides, these documents, and any updates I supply (together, “the app”). The Privacy policy, in the same place in Settings, explains what happens to information, and forms part of these terms.
 
 A written agreement between us, such as a quote you accepted, a statement of work or a licence, can set the price, what is delivered, support, ownership and other details. Where it conflicts with these general terms, the written agreement wins, unless the law says otherwise. Rights the law gives you always apply.
 
@@ -49,7 +49,7 @@ If you send me ideas or feedback, I may use them to improve the app without payi
 
 ### 5. What the app is, and what it is not
 
-Accounting Books is a tool to help you keep your own books: import bank statement files, sort lines into accounts with GST codes, reconcile, see reports and a BAS worksheet, and share reports with your accountant through Google Sheets. It is not:
+Plumb is a tool to help you keep your own books: import bank statement files, sort lines into accounts with GST codes, reconcile, see reports and a BAS worksheet, and share reports with your accountant through Google Sheets. It is not:
 
 - accounting, tax, legal or financial advice, and I am not your accountant, registered tax agent or BAS agent;
 - a way to lodge anything with the Australian Taxation Office: the BAS worksheet shows figures for you or your registered agent to check and lodge;

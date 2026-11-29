@@ -178,10 +178,7 @@ export function PublishSheet({
       {done !== null && (
         <div className="publish__result" role="status">
           {done.isNew ? (
-            <p>
-              Published to a new workbook in the &quot;Accounting Books&quot; folder in your Google
-              Drive.
-            </p>
+            <p>Published to a new workbook in the &quot;Plumb&quot; folder in your Google Drive.</p>
           ) : (
             <p>
               Updated in place. {done.changes === null ? '' : changesText(done.changes)}
@@ -204,7 +201,7 @@ export function PublishSheet({
           <p className="publish__line">
             <strong>Goes to: </strong>
             {preview.target === 'new' &&
-              'a new workbook in the "Accounting Books" folder in your Google Drive.'}
+              'a new workbook in the "Plumb" folder in your Google Drive.'}
             {preview.target === 'update' &&
               `the workbook you published${preview.publishedAt === null ? '' : ` on ${formatMoment(preview.publishedAt)}`}, updated in place. The link and who it is shared with stay the same.`}
             {preview.target === 'missing' &&

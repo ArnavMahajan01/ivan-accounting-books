@@ -21,7 +21,7 @@ import type { GoogleApi } from './google-api';
 import type { GoogleFailure } from './oauth';
 
 /** The folder in his Drive that holds every workbook the app makes. */
-export const DRIVE_FOLDER = 'Accounting Books';
+export const DRIVE_FOLDER = 'Plumb';
 
 function refusal(failure: GoogleFailure): PublishRefusal {
   switch (failure) {

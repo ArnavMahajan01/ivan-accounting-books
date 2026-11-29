@@ -7,7 +7,7 @@ import { bridge } from '../bridge';
 import { Button } from '../components/Button';
 
 export const SIDE_BY_SIDE_HOW =
-  'To work side by side, hold the pointer over the green button at the top left of the Chrome window, choose Move & Resize, then Left & Right, and pick Accounting Books for the other half.';
+  'To work side by side, hold the pointer over the green button at the top left of the Chrome window, choose Move & Resize, then Left & Right, and pick Plumb for the other half.';
 
 export function SideBySide({
   linkId,

@@ -2,7 +2,7 @@
 
 <!-- Made from src/renderer/legal/legal-documents.ts. Change the text there, then run: npx vitest run -u src/renderer/legal -->
 
-Accounting Books, Arnav Mahajan, independent developer, Australia
+Plumb, Arnav Mahajan, independent developer, Australia
 
 Status: Draft for review  
 Version: 2026-11-29.1  
@@ -10,15 +10,15 @@ Last updated: 2026-11-29
 Effective: not yet, draft for review  
 Contact: arnav.01m@gmail.com
 
-How Arnav Mahajan, the developer of Accounting Books, handles personal information, and exactly what the app does with the information in your books: what it keeps, where, what leaves your Mac and when.
+How Arnav Mahajan, the developer of Plumb, handles personal information, and exactly what the app does with the information in your books: what it keeps, where, what leaves your Mac and when.
 
 ## Part A: The developer
 
 ### 1. Who this policy comes from
 
-Accounting Books is made by Arnav Mahajan, an independent software developer based in Australia. In this policy, “I”, “me” and “the developer” mean Arnav Mahajan. “You” means the business that uses the app, and anyone it lets use the app for the business. Contact: arnav.01m@gmail.com.
+Plumb is made by Arnav Mahajan, an independent software developer based in Australia. In this policy, “I”, “me” and “the developer” mean Arnav Mahajan. “You” means the business that uses the app, and anyone it lets use the app for the business. Contact: arnav.01m@gmail.com.
 
-This policy has two parts. Part A covers personal information I handle myself: when we talk about the work, when you ask for support, and when I keep business records. Part B is the data notice for Accounting Books: what the app keeps, where it is kept, and what leaves your Mac and when. Together they are the privacy policy for this app.
+This policy has two parts. Part A covers personal information I handle myself: when we talk about the work, when you ask for support, and when I keep business records. Part B is the data notice for Plumb: what the app keeps, where it is kept, and what leaves your Mac and when. Together they are the privacy policy for this app.
 
 Your business decides what goes into its books. When your books hold information about your customers, suppliers, staff or accountant, your business is responsible for handling it lawfully. Section 21 explains this.
 
@@ -103,11 +103,11 @@ A changed policy has a new version number and date, and comes with the app or is
 
 The version and dates of this policy are at the top of this page. Keep a copy of the version you agreed.
 
-## Part B: The data notice for Accounting Books
+## Part B: The data notice for Plumb
 
 ### 9. What this notice covers
 
-This notice describes Accounting Books as supplied in this version: a private Mac app that keeps one business’s books. It is not a web service. There is no server run by me, no user account, no sign-in to the app itself, no advertising, analytics, telemetry or automatic crash reporting, and no AI feature.
+This notice describes Plumb as supplied in this version: a private Mac app that keeps one business’s books. It is not a web service. There is no server run by me, no user account, no sign-in to the app itself, no advertising, analytics, telemetry or automatic crash reporting, and no AI feature.
 
 The app does not send me your books, your bank files, your contacts, your invoices or anything else from the app. I see something from your books only if you choose to show it or send it to me, and Part A covers that.
 
@@ -132,7 +132,7 @@ Beside the books the app keeps small settings files: appearance, window size, He
 
 ### 11. Where it is kept, and how it is protected
 
-The books are kept in the app’s data folder on your Mac: Library, Application Support, Accounting Books, in your home folder. Settings, About, Show in Finder opens it. Nothing is kept on a server.
+The books are kept in the app’s data folder on your Mac: Library, Application Support, Plumb, in your home folder. Settings, About, Show in Finder opens it. Nothing is kept on a server.
 
 In this version the books file is not encrypted by the app itself. It is protected by your Mac: your login password, your Mac’s file permissions, and FileVault, which encrypts the whole disk when it is on. Keep FileVault on and use a strong Mac password. Anyone who can sign in to your Mac as you can open the app and read your books.
 
@@ -162,7 +162,7 @@ While you stay connected, the app keeps Google’s sign-in encrypted on your Mac
 
 ### 14. Google: publishing and sharing
 
-Nothing is published or shared by itself. When you click Publish, after a preview of exactly what will be sent, the app sends that report or list of transactions to a spreadsheet in an “Accounting Books” folder in your Google Drive. A report holds account names and totals. A list of transactions holds dates, descriptions, amounts, accounts, GST codes and notes. Text from your bank is written as plain text, never as a formula.
+Nothing is published or shared by itself. When you click Publish, after a preview of exactly what will be sent, the app sends that report or list of transactions to a spreadsheet in an “Plumb” folder in your Google Drive. A report holds account names and totals. A list of transactions holds dates, descriptions, amounts, accounts, GST codes and notes. Text from your bank is written as plain text, never as a formula.
 
 When you share a sheet, the app shows the full email address and the access you chose (viewer, commenter or editor), and asks you to confirm. It then asks Google to share that one file with that one person. Google emails that person to tell them, and the email shows your Google account’s name and email address. The app never makes a link that anyone can open, and it never deletes a file in your Drive.
 
@@ -188,7 +188,7 @@ Google handles the information it receives under its own privacy policy, and may
 
 ### 17. Google API Services User Data Policy
 
-Accounting Books’s use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+Plumb’s use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
 
 Information from Google is used only for the features you use: publishing, sharing, showing who has access, and reading back your accountant’s changes. It is not transferred to anyone else, not sold, not used for advertising, credit checks or lending, and not used to train AI models. No person reads it, me included, unless you agree for a specific support request, it is needed for security, or the law requires it.
 
@@ -237,7 +237,7 @@ The app suggests an account and GST code for a bank line from your earlier lines
 
 Your books keep everything until you change or remove it. A posted entry is changed through the app, which keeps the history of what it was. It is never silently erased. The ATO generally expects business records to be kept for five years, so think before you remove anything, and keep backups.
 
-Removing the app from Applications does not remove your books. To remove everything: export or back up what you need; disconnect Google, and delete published sheets in Google Drive if you no longer want them; quit the app; then delete the “Accounting Books” folder in Library, Application Support, and any backups and exports you saved.
+Removing the app from Applications does not remove your books. To remove everything: export or back up what you need; disconnect Google, and delete published sheets in Google Drive if you no longer want them; quit the app; then delete the “Plumb” folder in Library, Application Support, and any backups and exports you saved.
 
 Sample data is a separate file. Clear sample data removes it without touching your own books.
 
@@ -257,4 +257,4 @@ The app gives me no remote access to your Mac, your books or your Google account
 
 If seeing your real books is truly needed to fix a problem, we will first agree in writing what I will see, how, and for how long. I will keep what I see confidential, use it only for that problem, and keep no copy.
 
-Accounting Books is a business tool. It is not meant for children, and I do not knowingly collect information about children.
+Plumb is a business tool. It is not meant for children, and I do not knowingly collect information about children.

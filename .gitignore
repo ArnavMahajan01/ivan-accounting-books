@@ -3,6 +3,8 @@ node_modules/
 out/
 dist/
 release/
+# The renamed Electron copy that `npm run dev` runs (tools/dev-app.ts)
+.dev-app/
 coverage/
 test-results/
 playwright-report/

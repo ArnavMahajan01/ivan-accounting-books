@@ -30,8 +30,12 @@ import {
 import { backupsToRemove } from './retention';
 
 export const BACKUP_EXTENSION = '.abbackup';
-/** "Accounting Books 2026-11-28 0914.abbackup", or with "sample" for the sample books. */
-const NAME = /^Accounting Books (sample )?(\d{4}-\d{2}-\d{2}) (\d{4})(?: \d+)?\.abbackup$/;
+/**
+ * "Plumb 2026-11-28 0914.abbackup", or with "sample" for the sample books. Backups made before the app
+ * was renamed (spec 140r) start "Accounting Books", and are still found, restored and kept in turn.
+ */
+const NAME =
+  /^(?:Plumb|Accounting Books) (sample )?(\d{4}-\d{2}-\d{2}) (\d{4})(?: \d+)?\.abbackup$/;
 
 export function isBackupName(name: string): boolean {
   return NAME.test(name);
@@ -66,7 +70,7 @@ export async function makeBackup(input: {
       mode: input.mode,
     };
     const sealed = sealBackup(readFileSync(plain), header, input.key, randomBytes(12));
-    const base = `Accounting Books ${input.mode === 'sample' ? 'sample ' : ''}${input.localStamp}`;
+    const base = `Plumb ${input.mode === 'sample' ? 'sample ' : ''}${input.localStamp}`;
     let fileName = `${base}.abbackup`;
     for (let n = 2; existsSync(join(input.folder, fileName)); n += 1) {
       fileName = `${base} ${String(n)}.abbackup`;

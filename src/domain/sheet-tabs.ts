@@ -74,7 +74,7 @@ function headingRows(
     [text(`${title}, ${periodText}`)],
     [
       text(
-        `Published from Accounting Books on ${formatDateAU(publishedOn)}. A copy of the books: changing it here does not change them. ` +
+        `Published from Plumb on ${formatDateAU(publishedOn)}. A copy of the books: changing it here does not change them. ` +
           `Publishing again refreshes rows 1 to ${String(rows)} of columns A to ${columnLetters(columns - 1)}; your own columns, rows below and tabs are kept.`,
       ),
     ],

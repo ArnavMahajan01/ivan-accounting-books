@@ -1,7 +1,8 @@
-# Packaging for the Mac (spec 013). `npm run package` makes release/mac-arm64/Accounting Books.app.
+# Packaging for the Mac (spec 013). `npm run package` makes release/mac-arm64/Plumb.app.
 # appId and productName decide the data folder and Keychain access: never change them after go-live.
-appId: app.accountingbooks.desktop
-productName: Accounting Books
+# Renamed from Accounting Books on 2026-11-29 (spec 140r), before go-live.
+appId: app.plumb.desktop
+productName: Plumb
 directories:
   output: release
 # A whitelist: the built app and package.json. Production dependencies are added by electron-builder.
@@ -28,6 +29,8 @@ mac:
   identity: '-'
   hardenedRuntime: false
   category: public.app-category.finance
+  # The Plumb app icon (spec 140r), from context/brand/kit/plumb-app-icon.icns.
+  icon: build/icon.icns
 # Checked against `npx @electron/fuses read` on Electron 45.4.1 (nine fuses).
 electronFuses:
   runAsNode: false

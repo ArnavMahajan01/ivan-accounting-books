@@ -3,6 +3,7 @@ node_modules/
 out/
 dist/
 release/
+.dev-app/
 coverage/
 package-lock.json
 

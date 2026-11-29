@@ -668,7 +668,7 @@ export const PREVIEW: PublishPreview = {
     {
       title: 'Ready formulas',
       columns: 1,
-      rows: [[cell('Ready formulas from Accounting Books.')]],
+      rows: [[cell('Ready formulas from Plumb.')]],
     },
   ],
   kept: [],
@@ -790,13 +790,13 @@ export const BACKUP_STATUS: BackupStatus = {
 
 export const BACKUPS: readonly BackupRow[] = [
   {
-    name: 'Accounting Books 2026-11-21 0914.abbackup',
+    name: 'Plumb 2026-11-21 0914.abbackup',
     createdAt: '2026-11-20T22:14:00.000Z',
     entries: 94,
     bytes: 120_000,
   },
   {
-    name: 'Accounting Books 2026-11-12 0914.abbackup',
+    name: 'Plumb 2026-11-12 0914.abbackup',
     createdAt: '2026-11-11T22:14:00.000Z',
     entries: 80,
     bytes: 110_000,
@@ -1239,7 +1239,7 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
       Promise.resolve(
         ok({
           kind: 'done' as const,
-          fileName: 'Accounting Books 2026-11-23 0914.abbackup',
+          fileName: 'Plumb 2026-11-23 0914.abbackup',
           at: '2026-11-22T22:14:00.000Z',
         }),
       ),
@@ -1253,7 +1253,7 @@ export function installBridge(overrides: Partial<BridgeApi> = {}): BridgeApi {
     'help.prefs': vi.fn(() => Promise.resolve(ok({ starred: [], tags: [] }))),
     'help.savePrefs': vi.fn((prefs: HelpPrefs) => Promise.resolve(ok(prefs))),
     'export.all': vi.fn(() =>
-      Promise.resolve(ok({ folderName: 'Accounting Books export 2026-11-28 1530', files: 7 })),
+      Promise.resolve(ok({ folderName: 'Plumb export 2026-11-28 1530', files: 7 })),
     ),
     'app.showBooksFolder': vi.fn(() => Promise.resolve(ok({ shown: true }))),
     'contacts.pairs': vi.fn(() => Promise.resolve(ok(CONTACT_PAIRS))),

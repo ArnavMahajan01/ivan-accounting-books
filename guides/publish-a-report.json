@@ -14,7 +14,7 @@
           "text": "Click Publish to Google Sheets. A preview shows exactly what Google will get: where it goes, its tabs, and every cell. Nothing is sent yet.",
           "image": {
             "file": "publish-preview.png",
-            "description": "The Publish to Google Sheets preview with sample data for Profit and loss, Oct to Dec 2026: it goes to a new workbook in the Accounting Books folder, with the tabs Profit and loss and Ready formulas, shown as a grid with column letters and row numbers. Cancel and Publish are at the bottom."
+            "description": "The Publish to Google Sheets preview with sample data for Profit and loss, Oct to Dec 2026: it goes to a new workbook in the Plumb folder, with the tabs Profit and loss and Ready formulas, shown as a grid with column letters and row numbers. Cancel and Publish are at the bottom."
           }
         },
         {

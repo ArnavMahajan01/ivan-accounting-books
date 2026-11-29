@@ -1,6 +1,6 @@
 {
   "name": "accounting-books",
-  "productName": "Accounting Books",
+  "productName": "Plumb",
   "version": "0.0.0",
   "private": true,
   "description": "A private accounting app for the Mac. Working title.",
@@ -10,7 +10,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "env -u ELECTRON_RUN_AS_NODE electron-vite dev",
+    "dev": "node tools/dev-app.ts && env -u ELECTRON_RUN_AS_NODE ELECTRON_EXEC_PATH=\"$PWD/.dev-app/Plumb Dev.app/Contents/MacOS/Electron\" electron-vite dev",
     "build": "electron-vite build",
     "package": "npm run build && electron-builder --mac --arm64 && node tools/check-package.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/renderer",

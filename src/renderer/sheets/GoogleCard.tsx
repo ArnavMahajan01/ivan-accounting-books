@@ -125,8 +125,8 @@ export function GoogleCard() {
             {status.email === null ? 'Connected' : `Connected as ${status.email}`}
           </p>
           <p className="settings-card__line settings-card__line--secondary">
-            Published sheets go in the &quot;Accounting Books&quot; folder in your Google Drive. The
-            app can see only the files it created.
+            Published sheets go in the &quot;Plumb&quot; folder in your Google Drive. The app can
+            see only the files it created.
           </p>
         </>
       )}

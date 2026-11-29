@@ -247,7 +247,7 @@ describe('Settings, Backups (specs 136 to 138)', () => {
     await userEvent.click(within(sheet).getByRole('button', { name: 'Restore and replace' }));
     await settle();
     expect(api['backup.restore']).toHaveBeenCalledWith({
-      name: 'Accounting Books 2026-11-21 0914.abbackup',
+      name: 'Plumb 2026-11-21 0914.abbackup',
       recoveryKey: null,
     });
     expect(screen.getByText(/Restored\. Your books are as they were at that backup/)).toBeTruthy();
@@ -298,7 +298,7 @@ describe('Export all data (spec 139)', () => {
     await settle();
     expect(api['export.all']).toHaveBeenCalled();
     expect(
-      screen.getByText('Exported 7 files to the folder "Accounting Books export 2026-11-28 1530".'),
+      screen.getByText('Exported 7 files to the folder "Plumb export 2026-11-28 1530".'),
     ).toBeTruthy();
   });
 });

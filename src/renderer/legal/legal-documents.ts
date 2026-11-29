@@ -56,7 +56,7 @@ export const LEGAL_PROFILE: LegalProfile = {
   developerName: 'Arnav Mahajan',
   contactEmail: 'arnav.01m@gmail.com',
   country: 'Australia',
-  productName: 'Accounting Books',
+  productName: 'Plumb',
   version: '2026-11-29.1',
   updatedOn: '2026-11-29',
   effectiveOn: null,

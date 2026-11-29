@@ -7,7 +7,7 @@ import { bundledMigrations, openStore, type Store } from '@data/database';
 import { getTrialBalance } from '@services/get-trial-balance';
 import { buildSampleBooks } from '@services/sample/build-sample-books';
 import { parseCalendarDate, parseTimestamp } from '@shared/dates';
-import { listBackups, makeBackup, prepareRestore, pruneBackups } from './backups';
+import { isBackupName, listBackups, makeBackup, prepareRestore, pruneBackups } from './backups';
 
 const today = parseCalendarDate('2026-11-23', 'YYYY-MM-DD');
 const now = parseTimestamp('2026-11-23T01:00:00.000Z');
@@ -60,7 +60,7 @@ describe('backing up and restoring (specs 136, 138)', () => {
   it('a backup restores to identical books', async () => {
     const made = await backup();
     if (!made.ok) throw new Error(made.error);
-    expect(made.value.fileName).toBe('Accounting Books sample 2026-11-23 0914.abbackup');
+    expect(made.value.fileName).toBe('Plumb sample 2026-11-23 0914.abbackup');
     expect(readdirSync(work).filter((n) => n.startsWith('backup-in-progress'))).toEqual([]);
     const listed = listBackups(folder);
     expect(listed).toHaveLength(1);
@@ -135,9 +135,7 @@ describe('backing up and restoring (specs 136, 138)', () => {
   it('keeps one backup a day, and never overwrites one made in the same minute', async () => {
     await backup('2026-11-23 0914');
     const second = await backup('2026-11-23 0914');
-    expect(second.ok && second.value.fileName).toBe(
-      'Accounting Books sample 2026-11-23 0914 2.abbackup',
-    );
+    expect(second.ok && second.value.fileName).toBe('Plumb sample 2026-11-23 0914 2.abbackup');
     expect(pruneBackups(folder, today.value, 'sample')).toBe(1);
     expect(listBackups(folder)).toHaveLength(1);
   });
@@ -145,5 +143,15 @@ describe('backing up and restoring (specs 136, 138)', () => {
   it('says so when the folder is gone', async () => {
     rmSync(folder, { recursive: true, force: true });
     expect(await backup()).toEqual({ ok: false, error: 'no-folder' });
+  });
+});
+
+describe('backup names across the rename (spec 140r)', () => {
+  it('names new backups Plumb, and still knows backups made as Accounting Books', () => {
+    expect(isBackupName('Plumb 2026-11-29 0914.abbackup')).toBe(true);
+    expect(isBackupName('Plumb sample 2026-11-29 0914 2.abbackup')).toBe(true);
+    expect(isBackupName('Accounting Books 2026-11-28 0914.abbackup')).toBe(true);
+    expect(isBackupName('Accounting Books sample 2026-11-28 0914.abbackup')).toBe(true);
+    expect(isBackupName('Something else 2026-11-28 0914.abbackup')).toBe(false);
   });
 });

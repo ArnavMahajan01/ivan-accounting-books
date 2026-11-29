@@ -1,4 +1,4 @@
-# Accounting Books (working title)
+# Plumb (formerly Accounting Books)
 
 This file is the contract for working in this repository. Follow it exactly. When it disagrees with your habits, or with your memory of a library, this file and the code in front of you win. If the author tells you something different in the conversation, the author wins.
 
@@ -83,7 +83,7 @@ Created at spec 001 (`context/rules/code-rules.md`, "Scripts"). Update this tabl
 | Install | `npm install` | Yes |
 | Run in development | `npm run dev` | Yes: the app with the ` Dev` name and data folder |
 | Build | `npm run build` | Yes: main, preload and renderer into `out/` |
-| Package the Mac app | `npm run package` | Yes: `release/mac-arm64/Accounting Books.app`, then the package contents check |
+| Package the Mac app | `npm run package` | Yes: `release/mac-arm64/Plumb.app`, then the package contents check |
 | Test (all) | `npm test` | Yes |
 | Test while editing | `npm run test:watch` | Yes |
 | End-to-end test of the packaged app | `npm run test:e2e` | Yes: packages first, then Playwright (`tests/e2e/`) |

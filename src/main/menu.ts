@@ -49,7 +49,7 @@ export function menuTemplate({ development, openPage }: MenuOptions): MenuItemCo
     { role: 'windowMenu' },
     {
       role: 'help',
-      submenu: help === undefined ? [] : [pageItem(help.id, 'Accounting Books Help', openPage)],
+      submenu: help === undefined ? [] : [pageItem(help.id, 'Plumb Help', openPage)],
     },
   ];
 }

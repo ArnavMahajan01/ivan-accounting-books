@@ -78,7 +78,7 @@ export function readyFormulasTab(today: CalendarDate): AppTab {
     rows: [
       [
         text(
-          'Ready formulas from Accounting Books. Copy a formula into your own tab, and change the cells it points at.',
+          'Ready formulas from Plumb. Copy a formula into your own tab, and change the cells it points at.',
         ),
       ],
       [{ kind: 'empty' }],

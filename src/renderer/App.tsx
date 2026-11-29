@@ -22,7 +22,7 @@ function Shell() {
   if (state?.needsStartChoice === true) return <StartChoice />;
   return (
     <AppLayout
-      title={state?.businessName ?? 'Accounting Books'}
+      title={state?.businessName ?? 'Plumb'}
       current={route}
       counts={{ 'to-review': reviewCount, 'accountant-changes': changesWaiting }}
     >

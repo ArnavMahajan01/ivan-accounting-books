@@ -35,9 +35,9 @@ export const GOOGLE_SETUP_STEPS: readonly GoogleSetupStep[] = [
     title: 'Make the project',
     todo: [
       'Click Open in browser. Sign in to Google with your business account if it asks.',
-      'Project name: type Accounting Books. Leave Location as it is.',
+      'Project name: type Plumb. Leave Location as it is.',
       'Click Create, and wait until Google says the project is ready.',
-      'At the top of the page, check that Accounting Books is the project shown.',
+      'At the top of the page, check that Plumb is the project shown.',
     ],
     dont: 'Do not add billing or a payment card. Nothing here costs money. If Google asks for a card, stop and ask for help.',
     page: { name: 'new-project', label: 'New project page' },
@@ -56,7 +56,7 @@ export const GOOGLE_SETUP_STEPS: readonly GoogleSetupStep[] = [
     title: 'Describe the app to Google',
     todo: [
       'Click Open in browser. If Google shows Get started, click it.',
-      'App name: Accounting Books. User support email: your email. Click Next.',
+      'App name: Plumb. User support email: your email. Click Next.',
       'Audience: choose Internal if you have Google Workspace. Otherwise choose External.',
       'Contact information: your email. Agree to the policy, then click Create.',
       'If you chose External: open Audience, find Test users, click Add users, add your own email, and click Save.',
@@ -79,7 +79,7 @@ export const GOOGLE_SETUP_STEPS: readonly GoogleSetupStep[] = [
     title: 'Make the app’s key',
     todo: [
       'Click Open in browser, then Create client.',
-      'Application type: Desktop app. Name: Accounting Books. Click Create.',
+      'Application type: Desktop app. Name: Plumb. Click Create.',
       'Google shows a Client ID and a Client secret. Leave that window open for the next step.',
     ],
     dont: 'Do not email the Client ID or secret, or put them in a document or a chat. They belong only in this app.',

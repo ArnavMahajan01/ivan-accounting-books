@@ -8,9 +8,9 @@ import { err, ok, type Result } from '@shared/result';
 /** The path the sign-in returns to. Anything else on the port gets "Not found". */
 export const CALLBACK_PATH = '/signed-in';
 
-const DONE_PAGE = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Accounting Books</title>
+const DONE_PAGE = `<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Plumb</title>
 <style>body{font:16px -apple-system,system-ui,sans-serif;margin:4rem auto;max-width:32rem;padding:0 1rem;color:#1d2a33}</style>
-</head><body><h1>You can close this tab</h1><p>Go back to Accounting Books to finish.</p></body></html>`;
+</head><body><h1>You can close this tab</h1><p>Go back to Plumb to finish.</p></body></html>`;
 
 export interface Loopback {
   /** `http://127.0.0.1:<port>/signed-in`, given to Google as the redirect address. */
