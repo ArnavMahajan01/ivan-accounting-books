@@ -4,6 +4,7 @@ import type { HomeSummary } from '@shared/views';
 import { Amount } from '../components/Amount';
 import { routeHref, type RouteId } from '../routes';
 import './HomePage.css';
+import { tourAnchor } from '../walkthrough/tour-anchors';
 
 interface NumberItem {
   readonly key: string;
@@ -52,7 +53,7 @@ function items(summary: HomeSummary): NumberItem[] {
 
 export function HomeNumbers({ summary }: { readonly summary: HomeSummary }) {
   return (
-    <ul className="home-numbers__list">
+    <ul className="home-numbers__list" {...tourAnchor('home-numbers')}>
       {items(summary).map((item) => (
         <li key={item.key}>
           <a href={routeHref(item.route)} className="home-number">

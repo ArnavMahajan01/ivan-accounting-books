@@ -10,7 +10,7 @@ import { bridge } from '../bridge';
 import { GettingStarted } from './GettingStarted';
 import { HomeNumbers } from './HomeNumbers';
 import { NextStepsList } from './NextStepsList';
-import { googleStep, invoiceFolderStep, type StepText } from './next-step-text';
+import { googleStep, setUpGoogleStep, invoiceFolderStep, type StepText } from './next-step-text';
 import { loadHomeSummary } from './data-status';
 import { useBridge } from './use-bridge';
 import './HomePage.css';
@@ -42,11 +42,17 @@ function useOutsideJobs(): readonly StepText[] {
   useEffect(() => {
     let live = true;
     const api = bridge();
-    void Promise.all([api['google.getStatus']({}), api['invoices.checkFolder']({})])
-      .then(([google, folder]) => {
+    void Promise.all([
+      api['google.getStatus']({}),
+      api['invoices.checkFolder']({}),
+      api['walkthrough.get']({}),
+    ])
+      .then(([google, folder, walkthrough]) => {
         if (!live) return;
+        const skipped = walkthrough.ok && walkthrough.value.googleStepsSkipped;
         const found = [
           google.ok ? googleStep(google.value) : null,
+          google.ok ? setUpGoogleStep(google.value, skipped) : null,
           folder.ok ? invoiceFolderStep(folder.value) : null,
         ];
         setJobs(found.filter((j): j is StepText => j !== null));

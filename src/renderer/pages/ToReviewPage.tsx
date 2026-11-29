@@ -668,6 +668,7 @@ export function ToReviewPage() {
     >
       <PageToolbar
         title="To review"
+        tour="to-review-page"
         status={
           view !== null && view.waiting > 0 ? (
             <span className="review__count">{plural(view.waiting, 'line', 'lines')}</span>

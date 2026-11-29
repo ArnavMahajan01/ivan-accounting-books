@@ -5,10 +5,13 @@ import { routeFromHash, ROUTES } from '../routes';
 import { AppLayout } from './AppLayout';
 import { PageToolbar } from './PageToolbar';
 import { Sidebar } from './Sidebar';
+import { installBridge } from '../test-bridge';
 
 afterEach(cleanup);
 beforeEach(() => {
   window.localStorage.clear();
+  // AppLayout asks whether the walkthrough was seen (spec 140n); the stand-in says it was.
+  installBridge();
 });
 
 describe('routes', () => {

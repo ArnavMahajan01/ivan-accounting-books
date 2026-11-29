@@ -6,11 +6,13 @@ import { _electron as electron, expect, test, type Page } from '@playwright/test
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { markWalkthroughSeen } from './walkthrough-seen';
 
 const go = (page: Page, hash: string) => page.evaluate(`location.hash = ${JSON.stringify(hash)}`);
 
 test('stars and tags are kept, and a guide stays on screen', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'accounting-books-help-'));
+  markWalkthroughSeen(dir);
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   const launch = () =>

@@ -91,6 +91,19 @@ export function googleStep(status: GoogleStatus): StepText | null {
   };
 }
 
+/**
+ * Google not set up, after he chose Skip for now at the end of the walkthrough (spec 140n): a
+ * reminder until it is set up. Without that choice, not being set up is not a job.
+ */
+export function setUpGoogleStep(status: GoogleStatus, skipped: boolean): StepText | null {
+  if (!skipped || status.kind !== 'not-set-up') return null;
+  return {
+    title: 'Set up Google',
+    detail: 'To publish reports and share them with your accountant. Set up Google… shows you how.',
+    action: { label: 'Open Settings', route: 'settings' },
+  };
+}
+
 /** New invoices from the Admin Dashboard waiting in the linked folder, or the folder gone (spec 140a). */
 export function invoiceFolderStep(check: FolderCheck): StepText | null {
   switch (check.kind) {

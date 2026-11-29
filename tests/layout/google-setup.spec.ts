@@ -9,6 +9,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PAGE_CHECKS } from './page-checks';
+import { markWalkthroughSeen } from './walkthrough-seen';
 
 // Invented values in Google's shape. Not a real project.
 const ID = 'invented-140k.apps.googleusercontent.com';
@@ -28,6 +29,7 @@ function allLogText(dir: string): string {
 
 test('his own Google project is set up step by step, kept encrypted, and removed', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'accounting-books-google-setup-'));
+  markWalkthroughSeen(dir);
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.GOOGLE_FAKE;

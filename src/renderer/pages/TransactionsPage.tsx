@@ -345,6 +345,7 @@ export function TransactionsPage() {
     >
       <PageToolbar
         title="Transactions"
+        tour="transactions-page"
         actions={
           <Button
             icon={Share2}

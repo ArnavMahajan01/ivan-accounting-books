@@ -6,11 +6,13 @@ import { _electron as electron, expect, test, type Page } from '@playwright/test
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { markWalkthroughSeen } from './walkthrough-seen';
 
 const go = (page: Page, hash: string) => page.evaluate(`location.hash = ${JSON.stringify(hash)}`);
 
 test('a CSV is mapped once, and the next file from that account is not', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'accounting-books-csv-'));
+  markWalkthroughSeen(dir);
   const files = mkdtempSync(join(tmpdir(), 'accounting-books-csv-files-'));
   const first = join(files, 'export-1.csv');
   const second = join(files, 'export-2.csv');

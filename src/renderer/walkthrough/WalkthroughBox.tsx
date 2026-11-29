@@ -245,7 +245,7 @@ export function WalkthroughBox({
           <p className="walkthrough__line walkthrough__line--dont">
             <OctagonAlert aria-hidden="true" className="walkthrough__line-icon" />
             <span>
-              <strong>Don’t: </strong>
+              <strong>Watch out: </strong>
               {stop.dontLine}
             </span>
           </p>

@@ -14,6 +14,7 @@ import { formatMoment } from '../pages/transaction-labels';
 import '../pages/SettingsPage.css';
 import '../review/review.css';
 import '../rules/rules.css';
+import { tourAnchor } from '../walkthrough/tour-anchors';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -268,7 +269,11 @@ export function BackupsCard({
   };
 
   return (
-    <section className="page-surface settings-card" aria-labelledby="settings-backups">
+    <section
+      className="page-surface settings-card"
+      aria-labelledby="settings-backups"
+      {...tourAnchor('settings-backups')}
+    >
       <h2 id="settings-backups" className="settings-card__title">
         <DatabaseBackup aria-hidden="true" className="settings-card__icon" />
         Backups

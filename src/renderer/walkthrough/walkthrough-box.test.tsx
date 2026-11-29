@@ -52,7 +52,7 @@ describe('the walkthrough box (spec 140m)', () => {
     const dialog = screen.getByRole('dialog', { name: 'Every page is here' });
     expect(dialog.textContent).toContain('2 of 11');
     expect(dialog.textContent).toContain('Do: Use Command-1 to 9.');
-    expect(dialog.textContent).toContain('Don’t: Do not worry about breaking anything.');
+    expect(dialog.textContent).toContain('Watch out: Do not worry about breaking anything.');
     expect(dialog.getAttribute('aria-describedby')).not.toBeNull();
   });
 

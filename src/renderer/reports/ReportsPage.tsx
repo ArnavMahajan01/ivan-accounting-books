@@ -65,6 +65,7 @@ function ReportsList() {
     <>
       <PageToolbar
         title="Reports"
+        tour="reports-page"
         mainAction={
           <Button
             variant="main"

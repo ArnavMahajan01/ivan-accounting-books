@@ -170,6 +170,7 @@ export function RulesPage() {
     <div className="rules">
       <PageToolbar
         title="Rules"
+        tour="rules-page"
         mainAction={
           view === null ? undefined : (
             <Button

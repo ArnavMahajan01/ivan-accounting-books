@@ -21,6 +21,7 @@ import { guideHref, routeHref } from '../routes';
 import { loadBank } from './data-status';
 import { useBridgeQuery } from './use-bridge';
 import './BankPage.css';
+import { tourAnchor } from '../walkthrough/tour-anchors';
 
 export const IMPORT_GUIDE_ID = 'import-a-bank-statement';
 
@@ -239,6 +240,7 @@ export function BankPage() {
           <Button
             variant="main"
             icon={Upload}
+            {...tourAnchor('bank-import')}
             onClick={() => {
               start({ kind: 'choose' });
             }}

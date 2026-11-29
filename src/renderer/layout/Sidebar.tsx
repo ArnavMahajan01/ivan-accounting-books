@@ -2,6 +2,7 @@ import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { findShortcutById, formatShortcut, shortcutForPage } from '@shared/shortcuts';
 import { ROUTES, routeHref, type RouteId, type RouteInfo } from '../routes';
 import './Sidebar.css';
+import { tourAnchor } from '../walkthrough/tour-anchors';
 
 export interface SidebarProps {
   /** The business name, or the app name until one is set (spec 030). */
@@ -36,6 +37,7 @@ function Item({
         href={routeHref(route.id)}
         className={current ? 'sidebar__item sidebar__item--current' : 'sidebar__item'}
         aria-current={current ? 'page' : undefined}
+        {...(route.id === 'help' ? tourAnchor('help-nav') : {})}
         title={
           shortcut === undefined ? route.label : `${route.label} (${formatShortcut(shortcut)})`
         }
@@ -73,7 +75,7 @@ export function Sidebar({ title, current, collapsed, onToggle, counts = {} }: Si
           <ToggleIcon aria-hidden="true" className="sidebar__icon" />
         </button>
       </div>
-      <nav aria-label="Main" className="sidebar__nav">
+      <nav aria-label="Main" className="sidebar__nav" {...tourAnchor('sidebar')}>
         <ul className="sidebar__list">
           {ROUTES.filter((r) => r.place === 'main').map((r) => (
             <Item

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { RouteId } from '../routes';
 import { GoogleBanner } from '../sheets/GoogleBanner';
+import { WalkthroughProvider } from '../walkthrough/Walkthrough';
 import { Sidebar } from './Sidebar';
 import { useShortcuts } from './use-shortcuts';
 import './AppLayout.css';
@@ -31,7 +32,10 @@ export interface AppLayoutProps {
   readonly children: ReactNode;
 }
 
-/** The frame every page sits in: the sidebar, then the page, which scrolls on its own. */
+/**
+ * The frame every page sits in: the sidebar, then the page, which scrolls on its own. The
+ * first-launch walkthrough (spec 140n) sits over it.
+ */
 export function AppLayout({ title, current, counts, children }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const toggle = () => {
@@ -44,18 +48,20 @@ export function AppLayout({ title, current, counts, children }: AppLayoutProps) 
   useShortcuts(toggle);
 
   return (
-    <div className="app-layout">
-      <Sidebar
-        title={title}
-        current={current}
-        collapsed={collapsed}
-        onToggle={toggle}
-        {...(counts === undefined ? {} : { counts })}
-      />
-      <main className="app-layout__page">
-        <GoogleBanner />
-        {children}
-      </main>
-    </div>
+    <WalkthroughProvider>
+      <div className="app-layout">
+        <Sidebar
+          title={title}
+          current={current}
+          collapsed={collapsed}
+          onToggle={toggle}
+          {...(counts === undefined ? {} : { counts })}
+        />
+        <main className="app-layout__page">
+          <GoogleBanner />
+          {children}
+        </main>
+      </div>
+    </WalkthroughProvider>
   );
 }

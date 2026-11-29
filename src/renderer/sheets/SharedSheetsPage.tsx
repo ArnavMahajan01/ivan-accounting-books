@@ -130,7 +130,12 @@ export function SharedSheetsPage() {
 
   return (
     <div className="shared">
-      <PageToolbar title="Shared sheets" actions={actions} mainAction={shareButton} />
+      <PageToolbar
+        title="Shared sheets"
+        tour="shared-sheets-page"
+        actions={actions}
+        mainAction={shareButton}
+      />
       {state.status === 'loading' && <p aria-busy="true">Asking Google who can see your sheets…</p>}
       {state.status === 'failed' && (
         <ErrorMessage message="The shared sheets could not be read. Try again." onRetry={reload} />

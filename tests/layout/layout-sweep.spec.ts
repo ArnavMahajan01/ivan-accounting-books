@@ -14,6 +14,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PAGE_CHECKS } from './page-checks';
+import { markWalkthroughSeen } from './walkthrough-seen';
 
 // The smallest the window can be, and sizes up to a large screen.
 const SIZES = [
@@ -73,6 +74,7 @@ let page: Page;
 
 test.beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'accounting-books-layout-'));
+  markWalkthroughSeen(dir);
   mkdirSync(SHOTS, { recursive: true });
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
